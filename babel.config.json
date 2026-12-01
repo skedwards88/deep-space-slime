@@ -10,10 +10,5 @@
     ],
     "@babel/preset-react",
     "@babel/preset-typescript"
-  ],
-  "plugins": [
-    // required since @skedwards88/word_lists uses
-    // the import ... assert { type: "json" } syntax
-    "@babel/plugin-syntax-import-assertions"
   ]
 }
