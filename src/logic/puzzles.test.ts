@@ -34,7 +34,7 @@ describe("puzzle validation", () => {
       expect.arrayContaining(allPuzzleIDs),
     );
     expect(pointedPuzzleIDs).not.toContain(firstPuzzleId);
-    expect(pointedPuzzleIDs.filter((i) => !i).length).toBe(1);
+    expect(pointedPuzzleIDs.filter((i) => !i)).toHaveLength(1);
     expect(allPuzzleIDs).toHaveLength(pointedPuzzleIDs.length);
   });
 
@@ -45,7 +45,7 @@ describe("puzzle validation", () => {
 
   test("last campaign puzzle ID type is campaign, and next puzzle type is bonus", () => {
     expect(puzzles[lastCampaignPuzzleId].type).toBe(mapTypes.campaign);
-    const nextPuzzleID = puzzles[lastCampaignPuzzleId].nextPuzzle as PuzzleId;
+    const nextPuzzleID = puzzles[lastCampaignPuzzleId].nextPuzzle!;
     expect(puzzles[nextPuzzleID].type).toBe(mapTypes.bonus);
   });
 
@@ -218,7 +218,7 @@ describe("puzzle validation", () => {
       if (solutions.length === 0) {
         throw new Error(`${station} ${roomName} has no solutions`);
       }
-      expect(solutions.length).not.toBe(0);
+      expect(solutions).not.toHaveLength(0);
     }
   });
 });

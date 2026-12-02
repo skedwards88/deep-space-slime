@@ -13,8 +13,8 @@ export function isValidSavedCustomBuild(
   const [roomName, encodedPuzzle, isValid, hasSolutions] = input as unknown[];
 
   if (
-    typeof roomName != "string" ||
-    typeof encodedPuzzle != "string" ||
+    typeof roomName !== "string" ||
+    typeof encodedPuzzle !== "string" ||
     typeof isValid !== "boolean" ||
     typeof hasSolutions !== "boolean"
   ) {

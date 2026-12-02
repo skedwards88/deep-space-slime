@@ -17,7 +17,7 @@ export function validateCustomPuzzle({
       message: (
         <p>
           You must include one entrance:{" "}
-          <span id="startIcon" className="smallInfoIcon"></span>
+          <span id="startIcon" className="smallInfoIcon" />
         </p>
       ),
     };
@@ -33,7 +33,7 @@ export function validateCustomPuzzle({
       message: (
         <p>
           You must include one exit:{" "}
-          <span id="exitIcon" className="smallInfoIcon"></span>
+          <span id="exitIcon" className="smallInfoIcon" />
         </p>
       ),
     };
@@ -49,7 +49,7 @@ export function validateCustomPuzzle({
       message: (
         <p>
           You must have an even number of{" "}
-          <span id="portalIcon" className="smallInfoIcon"></span>. Otherwise,
+          <span id="portalIcon" className="smallInfoIcon" />. Otherwise,
           you might get stuck outside of space and time.
         </p>
       ),
@@ -69,8 +69,8 @@ export function validateCustomPuzzle({
       message: (
         <p>
           You need an equal number of{" "}
-          <span id="doorIcon" className="smallInfoIcon"></span> and{" "}
-          <span id="keyIcon" className="smallInfoIcon"></span>
+          <span id="doorIcon" className="smallInfoIcon" /> and{" "}
+          <span id="keyIcon" className="smallInfoIcon" />
         </p>
       ),
     };
@@ -89,8 +89,8 @@ export function validateCustomPuzzle({
       message: (
         <p>
           You must have at least as many{" "}
-          <span id="podIcon" className="smallInfoIcon"></span> as{" "}
-          <span id="civilianIcon" className="smallInfoIcon"></span>
+          <span id="podIcon" className="smallInfoIcon" /> as{" "}
+          <span id="civilianIcon" className="smallInfoIcon" />
         </p>
       ),
     };
@@ -126,8 +126,8 @@ export function validateCustomPuzzle({
       isValid: false,
       message: (
         <p>
-          If you have <span id="number1Icon" className="smallInfoIcon"></span>{" "}
-          you must have <span id="number2Icon" className="smallInfoIcon"></span>
+          If you have <span id="number1Icon" className="smallInfoIcon" />{" "}
+          you must have <span id="number2Icon" className="smallInfoIcon" />
         </p>
       ),
     };
@@ -149,8 +149,8 @@ export function validateCustomPuzzle({
     isValid: true,
     message: (
       <p>
-        {`Your puzzle is valid.`} Click the{" "}
-        <span id="eyeIcon" className="smallInfoIcon"></span> to see all
+        Your puzzle is valid. Click the{" "}
+        <span id="eyeIcon" className="smallInfoIcon" /> to see all
         solutions.
       </p>
     ),

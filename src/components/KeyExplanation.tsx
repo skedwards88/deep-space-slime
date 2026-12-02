@@ -8,20 +8,20 @@ export default function KeyExplanation({
   return (
     <div className="App info">
       <div className="infoText">
-        <span id="keyIcon" className="infoIcon"></span>
+        <span id="keyIcon" className="infoIcon" />
         <p>
-          A <span id="keyIcon" className="smallInfoIcon"></span> lets you enter
-          a <span id="doorIcon" className="smallInfoIcon"></span> space.
+          A <span id="keyIcon" className="smallInfoIcon" /> lets you enter
+          a <span id="doorIcon" className="smallInfoIcon" /> space.
         </p>
         <p>Remember, the green glowing squares show you valid moves.</p>
         <p>
           When you travel to a{" "}
-          <span id="doorIcon" className="smallInfoIcon"></span>, the{" "}
-          <span id="keyIcon" className="smallInfoIcon"></span> is automatically
+          <span id="doorIcon" className="smallInfoIcon" />, the{" "}
+          <span id="keyIcon" className="smallInfoIcon" /> is automatically
           removed from your inventory.
         </p>
       </div>
-      <button className="textButton" onClick={() => setDisplay("game")}>
+      <button className="textButton" onClick={() => { setDisplay("game"); }}>
         Close
       </button>
     </div>

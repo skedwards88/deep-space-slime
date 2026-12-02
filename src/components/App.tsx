@@ -63,7 +63,7 @@ export default function App(): React.JSX.Element {
           handleInstall={handleInstall}
           userId={userId}
           sessionId={sessionId}
-        ></InstallOverview>
+         />
       );
       break;
     case "pwaInstall":
@@ -72,52 +72,52 @@ export default function App(): React.JSX.Element {
           closeAction={() => {
             setDisplay("game");
           }}
-          pwaLink={"https://deepspaceslime.com"}
+          pwaLink="https://deepspaceslime.com"
           userId={userId}
           sessionId={sessionId}
-        ></PWAInstall>
+         />
       );
       break;
     case "blasterExplanation":
       componentToRender = (
-        <BlasterExplanation setDisplay={setDisplay}></BlasterExplanation>
+        <BlasterExplanation setDisplay={setDisplay} />
       );
       break;
     case "powerExplanation":
       componentToRender = (
-        <PowerExplanation setDisplay={setDisplay}></PowerExplanation>
+        <PowerExplanation setDisplay={setDisplay} />
       );
       break;
     case "keyExplanation":
       componentToRender = (
-        <KeyExplanation setDisplay={setDisplay}></KeyExplanation>
+        <KeyExplanation setDisplay={setDisplay} />
       );
       break;
     case "builderPathfinder":
-      componentToRender = <Pathfinder setDisplay={setDisplay}></Pathfinder>;
+      componentToRender = <Pathfinder setDisplay={setDisplay} />;
       break;
     case "builder":
-      componentToRender = <Builder setDisplay={setDisplay}></Builder>;
+      componentToRender = <Builder setDisplay={setDisplay} />;
       break;
     case "builderOverview":
       componentToRender = (
-        <BuilderOverview setDisplay={setDisplay}></BuilderOverview>
+        <BuilderOverview setDisplay={setDisplay} />
       );
       break;
     case "builderLocked":
       componentToRender = (
-        <BuilderLocked setDisplay={setDisplay}></BuilderLocked>
+        <BuilderLocked setDisplay={setDisplay} />
       );
       break;
     case "customShare":
-      componentToRender = <CustomShare setDisplay={setDisplay}></CustomShare>;
+      componentToRender = <CustomShare setDisplay={setDisplay} />;
       break;
     case "confirmReset":
-      componentToRender = <ConfirmReset setDisplay={setDisplay}></ConfirmReset>;
+      componentToRender = <ConfirmReset setDisplay={setDisplay} />;
       break;
     case "confirmDelete":
       componentToRender = (
-        <ConfirmDelete setDisplay={setDisplay}></ConfirmDelete>
+        <ConfirmDelete setDisplay={setDisplay} />
       );
       break;
     case "stationIntro":
@@ -125,7 +125,7 @@ export default function App(): React.JSX.Element {
         <StationIntro
           setDisplay={setDisplay}
           audioRef={audioRef}
-        ></StationIntro>
+         />
       );
       break;
     case "campaignOver":
@@ -133,13 +133,13 @@ export default function App(): React.JSX.Element {
         <CampaignOver
           setDisplay={setDisplay}
           audioRef={audioRef}
-        ></CampaignOver>
+         />
       );
       break;
     default:
       componentToRender = (
         <div className="App" id="deep-space-slime">
-          <Game setDisplay={setDisplay} audioRef={audioRef}></Game>
+          <Game setDisplay={setDisplay} audioRef={audioRef} />
         </div>
       );
   }

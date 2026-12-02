@@ -101,7 +101,7 @@ export function gameReducer(
     // Get the new valid indexes
     const newValidNextIndexes = getValidNextIndexes({
       path: stateWithExtendedPath.path,
-      puzzle: puzzle,
+      puzzle,
       numColumns,
       numRows,
       hasKey: stateWithExtendedPath.keyCount > 0,
@@ -177,7 +177,7 @@ export function gameReducer(
 
       const newValidNextIndexes = getValidNextIndexes({
         path: updatedState.path,
-        puzzle: puzzle,
+        puzzle,
         numColumns,
         numRows,
         hasKey: updatedState.keyCount > 0,
@@ -208,19 +208,19 @@ export function gameReducer(
   } else if (payload.action === "setMouseIsActive") {
     if (currentGameState.mouseIsActive === payload.mouseIsActive) {
       return currentGameState;
-    } else {
+    } 
       return {...currentGameState, mouseIsActive: payload.mouseIsActive};
-    }
+    
   } else if (payload.action === "updateStartingTextAndMood") {
     return {
       ...currentGameState,
       startingText: payload.startingText || customStartingText,
       robotStartMood: payload.robotStartMood || customRobotMood,
     };
-  } else {
+  } 
     console.log(
       `unknown action: ${(payload as unknown as {action: string}).action}`,
     );
     return currentGameState;
-  }
+  
 }

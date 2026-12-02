@@ -17,8 +17,8 @@ export default function CampaignOver({
   // This adds a 1 second delay to prevent this.
   const [pointerIsActive, setPointerIsActive] = useState<boolean>(false);
   useEffect(() => {
-    const timeout = setTimeout(() => setPointerIsActive(true), 1000);
-    return (): void => clearTimeout(timeout);
+    const timeout = setTimeout(() => { setPointerIsActive(true); }, 1000);
+    return (): void => { clearTimeout(timeout); };
   });
 
   const {gameState, dispatchGameState} = useGameContext();
@@ -29,9 +29,9 @@ export default function CampaignOver({
       style={{pointerEvents: pointerIsActive ? "auto" : "none"}}
     >
       <div id="campaignOver">
-        <ControlBar setDisplay={setDisplay} audioRef={audioRef}></ControlBar>
+        <ControlBar setDisplay={setDisplay} audioRef={audioRef} />
 
-        <div id="botFace" className={gameState.robotEndMood}></div>
+        <div id="botFace" className={gameState.robotEndMood} />
 
         <div id="message" key={JSON.stringify(gameState.winText)}>
           {gameState.winText}
@@ -44,27 +44,27 @@ export default function CampaignOver({
             and room builder.
           </p>
           <p>
-            Tap <span id="mapIcon" className="smallInfoIcon"></span> to open the
+            Tap <span id="mapIcon" className="smallInfoIcon" /> to open the
             bonus stations.
           </p>
           <p>
-            Tap <span id="builderIcon" className="smallInfoIcon"></span> to
+            Tap <span id="builderIcon" className="smallInfoIcon" /> to
             create custom rooms to share with your friends.
           </p>
           <p>
             Please share to help us spread the game!
-            <br></br>
+            <br />
             Follow us to learn about new releases.
           </p>
           <div id="campaignOverButtons">
             <Share
               appName="Deep Space Slime"
-              text={`I beat Deep Space Slime! Try it out:`}
+              text="I beat Deep Space Slime! Try it out:"
               url="https://deepspaceslime.com"
               buttonText="Share"
               className="textButton"
               origin="campaign won"
-            ></Share>
+             />
             <a
               className="textButton"
               id="buttonLink"

@@ -59,8 +59,8 @@ export default function Audio({
       <button
         className="controlButton"
         id={isPlaying ? "muteIcon" : "unmuteIcon"}
-        onClick={() => handlePlayPause(isPlaying, audioRef, setIsPlaying)}
-      ></button>
+        onClick={() => { handlePlayPause(isPlaying, audioRef, setIsPlaying); }}
+       />
     </div>
   );
 }

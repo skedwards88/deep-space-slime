@@ -13,10 +13,10 @@ import type {GamePayload} from "../logic/gameReducer";
 
 function assembleMap(
   puzzleId: PuzzleId,
-  mapData: Map<
+  mapData = new Map<
     PuzzleType,
     Map<string, {roomName: string; puzzleID: PuzzleId}[]>
-  > = new Map(),
+  >(),
 ): Map<PuzzleType, Map<string, {roomName: string; puzzleID: PuzzleId}[]>> {
   const {type, station, roomName, nextPuzzle} = puzzles[puzzleId];
 
@@ -88,7 +88,7 @@ function TopLevelMapEntry({
           completedLevels={completedLevels}
           campaignIsComplete={campaignIsComplete}
           lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
-        ></StationLevelMapEntry>,
+         />,
       );
     }
   }
@@ -99,10 +99,9 @@ function TopLevelMapEntry({
     <div>
       <button
         className="mapTypeButton textButton"
-        onClick={() =>
-          typeOnDisplay === topLevelKey
+        onClick={() => { typeOnDisplay === topLevelKey
             ? setTypeOnDisplay(null)
-            : setTypeOnDisplay(topLevelKey)
+            : setTypeOnDisplay(topLevelKey); }
         }
         disabled={bonusIsLocked}
       >
@@ -159,7 +158,7 @@ function StationLevelMapEntry({
         campaignIsComplete={campaignIsComplete}
         lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
         isLowestUnsolvedOrLower={index <= lowestUnsolvedIndex}
-      ></RoomLevelMapEntry>
+       />
     ));
   }
 
@@ -193,10 +192,9 @@ function StationLevelMapEntry({
       <button
         className="mapStationButton textButton"
         disabled={!stationIsAvailable}
-        onClick={() =>
-          stationOnDisplay === stationName
+        onClick={() => { stationOnDisplay === stationName
             ? setStationOnDisplay(null)
-            : setStationOnDisplay(stationName)
+            : setStationOnDisplay(stationName); }
         }
       >
         {stationName}
@@ -251,7 +249,7 @@ function RoomLevelMapEntry({
       className="mapRoomButton textButton"
       disabled={!roomIsAvailable}
       onClick={() => {
-        dispatchGameState({action: "newGame", puzzleID: puzzleID});
+        dispatchGameState({action: "newGame", puzzleID});
         setDisplay("game");
       }}
     >
@@ -312,7 +310,7 @@ export default function GameMap({
         completedLevels={completedLevels}
         campaignIsComplete={campaignIsComplete}
         lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
-      ></TopLevelMapEntry>,
+       />,
     );
   }
 
@@ -320,7 +318,7 @@ export default function GameMap({
     <div id="map">
       <div className="sticky">
         <button
-          onClick={() => setDisplay("game")}
+          onClick={() => { setDisplay("game"); }}
           className="mapTypeButton textButton"
         >
           Return to current room

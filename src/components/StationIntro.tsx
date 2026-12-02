@@ -17,11 +17,11 @@ function StationIntro({
   return (
     <div className="App" id="deep-space-slime">
       <div id="game">
-        <ControlBar setDisplay={setDisplay} audioRef={audioRef}></ControlBar>
+        <ControlBar setDisplay={setDisplay} audioRef={audioRef} />
 
         <div id="location">{gameState.station}</div>
 
-        <div id="botFace" className={gameState.robotStartMood}></div>
+        <div id="botFace" className={gameState.robotStartMood} />
 
         {/* Use the message text as the key to force scrolling to top */}
         <div id="message" key={introText}>

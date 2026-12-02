@@ -75,7 +75,7 @@ function customInit({
     }
   } catch (error) {
     console.error(
-      "Error generating custom puzzle from query: " + String(error),
+      `Error generating custom puzzle from query: ${  String(error)}`,
     );
     // If couldn't generate a puzzle, use the non-custom init instead
     if (!useSaved) {

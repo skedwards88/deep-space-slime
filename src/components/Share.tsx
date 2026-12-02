@@ -39,7 +39,7 @@ export default function Share({
         {buttonText}
       </button>
     );
-  } else {
+  } 
     return <></>;
-  }
+  
 }

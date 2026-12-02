@@ -353,7 +353,7 @@ function PuzzleSquare({
           });
         },
       })}
-      onMouseUp={() => handleMouseUp(dispatchGameState)}
+      onMouseUp={() => { handleMouseUp(dispatchGameState); }}
       {...(!current &&
         feature !== features.outer && {
           onPointerEnter: (event): void => {
@@ -376,7 +376,7 @@ function PuzzleSquare({
             });
           },
         })}
-    ></div>
+     />
   );
 }
 
@@ -473,7 +473,7 @@ function CustomPuzzleSolvedButtons({
   customIndex: number;
 }): React.JSX.Element {
   const returnToMapButton = (
-    <button className="textButton" onClick={() => setDisplay("map")}>
+    <button className="textButton" onClick={() => { setDisplay("map"); }}>
       Return to map
     </button>
   );
@@ -489,7 +489,7 @@ function CustomPuzzleSolvedButtons({
             startingCivilians,
           ),
           roomName,
-          customIndex: customIndex,
+          customIndex,
         });
         setDisplay("builder");
       }}
@@ -510,7 +510,7 @@ function CustomPuzzleSolvedButtons({
       className="textButton"
       buttonText="Share"
       origin="custom won"
-    ></Share>
+     />
   );
 
   return (
@@ -621,8 +621,8 @@ function Game({
   const directions = getSlimeDirections({
     path,
     puzzle: gameState.puzzle,
-    numColumns: numColumns,
-    numRows: numRows,
+    numColumns,
+    numRows,
   });
   const isInPortal = gameState.puzzle[lastIndexInPath] === features.portal;
   const squares = gameState.puzzle.map((feature, index) => (
@@ -645,31 +645,31 @@ function Game({
       hasCivilian={currentCivilians.includes(index)}
       isInPortal={isInPortal}
       nextNumber={gameState.numberCount + 1}
-    ></PuzzleSquare>
+     />
   ));
 
   const powers = Array.from({length: gameState.powerCount}, (_, index) => (
     <button
       key={index}
       className="feature power"
-      onClick={() => setDisplay("powerExplanation")}
-    ></button>
+      onClick={() => { setDisplay("powerExplanation"); }}
+     />
   ));
 
   const keys = Array.from({length: gameState.keyCount}, (_, index) => (
     <button
       key={index}
       className="feature key"
-      onClick={() => setDisplay("keyExplanation")}
-    ></button>
+      onClick={() => { setDisplay("keyExplanation"); }}
+     />
   ));
 
   const blasters = Array.from({length: gameState.blasterCount}, (_, index) => (
     <button
       key={index}
       className="feature blaster"
-      onClick={() => setDisplay("blasterExplanation")}
-    ></button>
+      onClick={() => { setDisplay("blasterExplanation"); }}
+     />
   ));
 
   const isAtExit =
@@ -700,8 +700,8 @@ function Game({
           setMessageOverride(
             <>
               {hintMessage}
-              <br></br>
-              <br></br>
+              <br />
+              <br />
               {gameState.startingText}
             </>,
           );
@@ -710,7 +710,7 @@ function Game({
         isAtStart ? hintWaitTime * 1000 * 2 : hintWaitTime * 1000,
       );
     }
-    return (): void => clearTimeout(timeout);
+    return (): void => { clearTimeout(timeout); };
   }, [
     gameState.path,
     allGamePaths,
@@ -732,8 +732,8 @@ function Game({
     hintIndex === null;
 
   return (
-    <div id="game" onMouseUp={() => handleMouseUp(dispatchGameState)}>
-      <ControlBar setDisplay={setDisplay} audioRef={audioRef}></ControlBar>
+    <div id="game" onMouseUp={() => { handleMouseUp(dispatchGameState); }}>
+      <ControlBar setDisplay={setDisplay} audioRef={audioRef} />
 
       <div id="location">{`${gameState.station}: ${gameState.roomName}`}</div>
 
@@ -764,7 +764,7 @@ function Game({
               }
             : undefined
         }
-      ></div>
+       />
 
       {isTimeToShowAHint && !hintsRemaining && "canShare" in navigator ? (
         <div id="message">
@@ -777,7 +777,7 @@ function Game({
             id="sharePrompt"
             className="textButton"
             origin="hints"
-          ></Share>
+           />
           {
             "\n(We don't track who you share with, but we hope you help us spread the game like slime across the galaxy.)"
           }
@@ -803,7 +803,7 @@ function Game({
           roomName={gameState.roomName}
           dispatchBuilderState={dispatchBuilderState}
           customIndex={gameState.customIndex ?? savedCustomBuilds.length}
-        ></CustomPuzzleSolvedButtons>
+         />
       ) : isAtExit && gameState.puzzleID != "custom" ? ( // this is redundant with the isCustom check but it feels safer than type casting
         <PuzzleSolvedButtons
           puzzleID={gameState.puzzleID}
@@ -812,7 +812,7 @@ function Game({
           setMessageOverride={setMessageOverride}
           setRobotMoodOverride={setRobotMoodOverride}
           setDisplay={setDisplay}
-        ></PuzzleSolvedButtons>
+         />
       ) : (
         <div id="acquiredFeatures">
           {powers}

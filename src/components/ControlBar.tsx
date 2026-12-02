@@ -17,12 +17,12 @@ function ControlBar({
 
   return (
     <div id="controls">
-      <Audio audioRef={audioRef}></Audio>
+      <Audio audioRef={audioRef} />
       <button
         id="mapIcon"
         className="controlButton"
-        onClick={() => setDisplay("map")}
-      ></button>
+        onClick={() => { setDisplay("map"); }}
+       />
 
       <Share
         appName="Deep Space Slime"
@@ -32,13 +32,13 @@ function ControlBar({
         className="controlButton"
         buttonText=""
         origin="control bar"
-      ></Share>
+       />
       {!isRunningStandalone() ? (
         <button
           id="installIcon"
           className="controlButton"
-          onClick={() => setDisplay("installOverview")}
-        ></button>
+          onClick={() => { setDisplay("installOverview"); }}
+         />
       ) : (
         <></>
       )}
@@ -46,20 +46,19 @@ function ControlBar({
       <button
         id="heartIcon"
         className="controlButton"
-        onClick={() => setDisplay("heart")}
-      ></button>
+        onClick={() => { setDisplay("heart"); }}
+       />
 
       <button
         id="builderIcon"
         className={`controlButton ${
           campaignIsComplete ? "" : "pseudodisabled"
         }`}
-        onClick={() =>
-          campaignIsComplete
+        onClick={() => { campaignIsComplete
             ? setDisplay("builderOverview")
-            : setDisplay("builderLocked")
+            : setDisplay("builderLocked"); }
         }
-      ></button>
+       />
     </div>
   );
 }

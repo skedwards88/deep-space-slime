@@ -37,7 +37,7 @@ function PuzzleSquare({
       className={`puzzleSquare ${featureClass} ${current ? "person" : ""} ${
         visited ? "visited" : ""
       } ${direction ? direction : ""}`}
-    ></div>
+     />
   );
 }
 
@@ -77,7 +77,7 @@ function Pathfinder({
       visited={path.includes(index) && lastIndexInPath !== index}
       current={lastIndexInPath === index}
       direction={directions[index]}
-    ></PuzzleSquare>
+     />
   ));
 
   const hasPortals = puzzleWithCivilians.includes(features.portal);
@@ -88,17 +88,17 @@ function Pathfinder({
         <button
           className="textButton"
           id="pathfinderControls"
-          onClick={() => setDisplay("builder")}
+          onClick={() => { setDisplay("builder"); }}
         >
           Exit pathfinder
         </button>
 
         <div id="location">{`${customStationName}: ${roomName}`}</div>
 
-        <div id="botFace" className="happy"></div>
+        <div id="botFace" className="happy" />
 
         {calculatingBuilderPaths ? (
-          <div id="message">{"I'm calculating the solutions..."}</div>
+          <div id="message">I'm calculating the solutions...</div>
         ) : (
           <div id="message">{`${
             numSolutions === 1
@@ -117,7 +117,7 @@ function Pathfinder({
           <button
             className="textButton"
             disabled={currentSolution === 0 || numSolutions === 0}
-            onClick={() => setCurrentSolution(currentSolution - 1)}
+            onClick={() => { setCurrentSolution(currentSolution - 1); }}
           >
             Previous
           </button>
@@ -126,7 +126,7 @@ function Pathfinder({
             disabled={
               currentSolution === numSolutions - 1 || numSolutions === 0
             }
-            onClick={() => setCurrentSolution(currentSolution + 1)}
+            onClick={() => { setCurrentSolution(currentSolution + 1); }}
           >
             Next
           </button>

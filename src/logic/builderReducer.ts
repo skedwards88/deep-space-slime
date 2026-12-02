@@ -76,9 +76,9 @@ export function builderReducer(
   } else if (payload.action === "setMouseIsActive") {
     if (currentBuilderState.mouseIsActive === payload.mouseIsActive) {
       return currentBuilderState;
-    } else {
+    } 
       return {...currentBuilderState, mouseIsActive: payload.mouseIsActive};
-    }
+    
   } else if (payload.action === "validate") {
     const {isValid, message} = validateCustomPuzzle({
       puzzleWithCivilians: currentBuilderState.puzzleWithCivilians,
@@ -102,10 +102,10 @@ export function builderReducer(
       roomName: payload.roomName,
       customIndex: payload.customIndex,
     });
-  } else {
+  } 
     console.log(
       `unknown action: ${(payload as unknown as {action: string}).action}`,
     );
     return currentBuilderState;
-  }
+  
 }

@@ -80,14 +80,13 @@ function BuilderSquare({
     <div
       key={index}
       className={`puzzleSquare ${featureClass}`}
-      onPointerDown={(event) =>
-        handlePointerDown({event, index, feature, dispatchBuilderState})
+      onPointerDown={(event) => { handlePointerDown({event, index, feature, dispatchBuilderState}); }
       }
-      onMouseUp={() => handleMouseUp(dispatchBuilderState)}
+      onMouseUp={() => { handleMouseUp(dispatchBuilderState); }}
       onPointerEnter={(event) => {
         handlePointerEnter({event, index, feature, dispatchBuilderState});
       }}
-    ></div>
+     />
   );
 }
 
@@ -122,10 +121,9 @@ export default function Builder({
         className={`builderFeatureButton ${featureClass}${
           feature === builderState.activeFeature ? " active" : ""
         }`}
-        onClick={() =>
-          dispatchBuilderState({action: "selectFeature", newFeature: feature})
+        onClick={() => { dispatchBuilderState({action: "selectFeature", newFeature: feature}); }
         }
-      ></button>
+       />
     );
   });
 
@@ -135,7 +133,7 @@ export default function Builder({
       feature={feature}
       index={index}
       dispatchBuilderState={dispatchBuilderState}
-    ></BuilderSquare>
+     />
   ));
 
   const [nameError, setNameError] = React.useState<string>("");
@@ -144,7 +142,7 @@ export default function Builder({
     <div
       className="App info"
       id="builder"
-      onMouseUp={() => handleMouseUp(dispatchBuilderState)}
+      onMouseUp={() => { handleMouseUp(dispatchBuilderState); }}
     >
       <input
         id="location"
@@ -165,13 +163,13 @@ export default function Builder({
       />
 
       <small id="locationError">{nameError}</small>
-      <div id="botFace" className="happy"></div>
+      <div id="botFace" className="happy" />
 
       <div id="message">
         {calculatingBuilderPaths ? (
           <p>
             {`I'm calculating the solutions...`} Click the{" "}
-            <span id="cancelIcon" className="smallInfoIcon"></span> to cancel.
+            <span id="cancelIcon" className="smallInfoIcon" /> to cancel.
           </p>
         ) : builderState.isValid && allBuilderPaths.length === 0 ? (
           "I don't think your puzzle has a solution!"
@@ -184,14 +182,14 @@ export default function Builder({
           <button
             id="cancelIcon"
             className="controlButton"
-            onClick={() => dispatchBuilderState({action: "cancelValidation"})}
-          ></button>
+            onClick={() => { dispatchBuilderState({action: "cancelValidation"}); }}
+           />
         ) : (
           <button
             id="validateIcon"
             className="controlButton"
-            onClick={() => dispatchBuilderState({action: "validate"})}
-          ></button>
+            onClick={() => { dispatchBuilderState({action: "validate"}); }}
+           />
         )}
         <button
           id="playIcon"
@@ -208,7 +206,7 @@ export default function Builder({
             });
             setDisplay("game");
           }}
-        ></button>
+         />
 
         {builderState.isValid && allBuilderPaths.length > 0 ? (
           "canShare" in navigator ? (
@@ -224,7 +222,7 @@ export default function Builder({
               className="controlButton"
               buttonText=""
               origin="builder"
-            ></Share>
+             />
           ) : (
             <button
               id="shareIcon"
@@ -232,28 +230,28 @@ export default function Builder({
               onClick={() => {
                 setDisplay("customShare");
               }}
-            ></button>
+             />
           )
         ) : (
           <button
             id="shareIcon"
             className="controlButton"
-            disabled={true}
-          ></button>
+            disabled
+           />
         )}
 
         <button
           id="eyeIcon"
           disabled={!builderState.isValid}
           className="controlButton"
-          onClick={() => setDisplay("builderPathfinder")}
-        ></button>
+          onClick={() => { setDisplay("builderPathfinder"); }}
+         />
 
         <button
           id="returnIcon"
           className="controlButton"
-          onClick={() => setDisplay("builderOverview")}
-        ></button>
+          onClick={() => { setDisplay("builderOverview"); }}
+         />
       </div>
 
       <div id="puzzle">{squares}</div>

@@ -47,7 +47,7 @@ export function getReasonForMoveInvalidity({
     message = (
       <p>
         Don&apos;t step on the slime! The only way to cross the slime trail is
-        to use a <span id="blasterIcon" className="smallInfoIcon"></span> to
+        to use a <span id="blasterIcon" className="smallInfoIcon" /> to
         jump straight across the slime to a slime-free space.
       </p>
     );
@@ -58,7 +58,7 @@ export function getReasonForMoveInvalidity({
   if (puzzle[index] === features.door && currentGameState.keyCount <= 0) {
     message = (
       <p>
-        You need a <span id="keyIcon" className="smallInfoIcon"></span> for
+        You need a <span id="keyIcon" className="smallInfoIcon" /> for
         that!
       </p>
     );

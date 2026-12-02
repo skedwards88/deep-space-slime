@@ -20,17 +20,15 @@ export default function Heart({
       <h1>{appName}</h1>
       <div className="infoText">
         <p>Like this game? Share it with your friends.</p>
-        {
-          <Share
+        <Share
             appName={appName}
             text={shareText}
             url={url}
             className="textButton"
             buttonText="Share"
             origin="heart"
-          ></Share>
-        }
-        <hr></hr>
+           />
+        <hr />
         <p>
           Join our{" "}
           <a href="https://www.patreon.com/TwistedTrailGames">
@@ -38,21 +36,21 @@ export default function Heart({
           </a>{" "}
           to learn about new releases.
         </p>
-        <hr></hr>
+        <hr />
         <p>
           Want more games? See all of our puzzle games at{" "}
           <a href="https://twistedtrailgames.com/">TwistedTrailGames.com</a>.
         </p>
-        <hr></hr>
+        <hr />
         <p>Thanks to our playtesters!</p>
         <small>
           Armand R, Brian J, Clayton E, Eloise C, James E, Jenni C, Joe C, Molly
           K, Olivia C, Rudy Y
         </small>
-        <hr></hr>
+        <hr />
         <p>Music from #Uppbeat (free for Creators!):</p>
         <p>https://uppbeat.io/t/avbe/choose-your-player</p>
-        <hr></hr>
+        <hr />
         <p>
           Feedback?{" "}
           <a
@@ -62,13 +60,13 @@ export default function Heart({
           </a>{" "}
           on GitHub or email TwistedTrailGames@gmail.com.
         </p>
-        <hr></hr>
+        <hr />
         <a href="./privacy.html" className="blockElement">
           Privacy policy
         </a>
         <small>tl;dr: We collect anonymous data about game play</small>
       </div>
-      <button className="textButton" onClick={() => setDisplay("game")}>
+      <button className="textButton" onClick={() => { setDisplay("game"); }}>
         Close
       </button>
       <small id="rulesVersion">version {packageJson.version}</small>

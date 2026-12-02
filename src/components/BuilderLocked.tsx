@@ -34,8 +34,8 @@ export default function BuilderLocked({
     <div className="App info">
       <p className="infoText">
         Complete the campaign to build your own puzzles to share with friends!
-        <br></br>
-        <br></br>
+        <br />
+        <br />
         {percentComplete}% complete
       </p>
       <div id="custom-message-buttons">

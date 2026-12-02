@@ -11,7 +11,7 @@ export default function ConfirmReset({
   return (
     <div className="App info">
       <div className="infoText">
-        <p>{`Are you sure you want to reset the room?`}</p>
+        <p>Are you sure you want to reset the room?</p>
       </div>
       <div>
         <button
@@ -23,7 +23,7 @@ export default function ConfirmReset({
         >
           Yes
         </button>
-        <button className="textButton" onClick={() => setDisplay("game")}>
+        <button className="textButton" onClick={() => { setDisplay("game"); }}>
           No
         </button>
       </div>

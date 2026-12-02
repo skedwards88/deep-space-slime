@@ -47,7 +47,7 @@ function BuilderEntry({
           newSavedBuilds.splice(index, 0, savedCustomBuilds[index]);
           setSavedCustomBuilds(newSavedBuilds);
         }}
-      ></button>
+       />
 
       <button
         id="editIcon"
@@ -62,7 +62,7 @@ function BuilderEntry({
           });
           setDisplay("builder");
         }}
-      ></button>
+       />
       {isValid && hasSolutions ? (
         <button
           id="shareIcon"
@@ -88,7 +88,7 @@ function BuilderEntry({
               setDisplay("customShare");
             }
           }}
-        ></button>
+         />
       ) : (
         <button
           id="validateIcon"
@@ -104,7 +104,7 @@ function BuilderEntry({
             dispatchBuilderState({action: "validate"});
             setDisplay("builder");
           }}
-        ></button>
+         />
       )}
 
       <button
@@ -114,7 +114,7 @@ function BuilderEntry({
           setCustomBuildIndexToDelete(index);
           setDisplay("confirmDelete");
         }}
-      ></button>
+       />
     </div>
   );
 }
@@ -145,14 +145,14 @@ export default function BuilderOverview({
         setSavedCustomBuilds={setSavedCustomBuilds}
         savedCustomBuilds={savedCustomBuilds}
         setCustomBuildIndexToDelete={setCustomBuildIndexToDelete}
-      ></BuilderEntry>
+       />
     ),
   );
 
   return (
     <div className="App info" id="builderOverview">
       <div id="botCommunication">
-        <div id="botFace" className="happy"></div>
+        <div id="botFace" className="happy" />
 
         <div id="message">
           Here are all of your custom puzzles. You can create up to 400 custom
@@ -173,7 +173,7 @@ export default function BuilderOverview({
         New custom puzzle
       </button>
 
-      <button className="textButton" onClick={() => setDisplay("game")}>
+      <button className="textButton" onClick={() => { setDisplay("game"); }}>
         Return to game
       </button>
 

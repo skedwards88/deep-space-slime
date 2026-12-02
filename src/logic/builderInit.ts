@@ -21,7 +21,7 @@ export function builderInit({
 
   return {
     puzzleWithCivilians: startingPuzzle,
-    roomName: roomName,
+    roomName,
     customIndex,
     activeFeature: features.basic,
     remainingLimitedFeatures,
