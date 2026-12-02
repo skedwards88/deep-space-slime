@@ -7,6 +7,7 @@ import {useGameContext} from "./GameContextProvider";
 import Share from "./Share";
 import type {BuilderPayload} from "../logic/builderReducer";
 import type {DisplayState, FeatureValue} from "../Types";
+import {ROOM_NAME_REGEX} from "../logic/isValidSavedCustomBuild";
 
 function handlePointerDown({
   event,
@@ -151,8 +152,7 @@ export default function Builder({
         maxLength={15}
         value={builderState.roomName}
         onChange={(event) => {
-          const validationRegex = new RegExp("^[a-zA-Z0-9- ]*$");
-          if (validationRegex.test(event.target.value)) {
+          if (ROOM_NAME_REGEX.test(event.target.value)) {
             dispatchBuilderState({
               action: "editName",
               roomName: event.target.value,

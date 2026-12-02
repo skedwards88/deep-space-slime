@@ -26,7 +26,10 @@ export default function Audio({
 }: {
   audioRef: React.RefObject<HTMLAudioElement | null>;
 }): React.JSX.Element {
-  const savedIsPlaying = getFromStorage<boolean>("deepSpaceSlimeSavedAudio");
+  const savedIsPlaying = getFromStorage(
+    "deepSpaceSlimeSavedAudio",
+    (input) => typeof input === "boolean",
+  );
 
   const [isPlaying, setIsPlaying] = React.useState<boolean>(
     savedIsPlaying || false,

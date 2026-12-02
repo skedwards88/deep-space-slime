@@ -11,7 +11,7 @@ import {
 import {features, numColumns, numRows, firstPuzzleId} from "./constants";
 import type {PuzzleId} from "../Types";
 
-const validateSpy = jest.spyOn(validateSavedStateModule, "validateSavedState");
+const validateSpy = jest.spyOn(validateSavedStateModule, "savedStateValidQ");
 jest.mock("./getValidNextIndexes");
 jest.mock("./getAllValidPaths");
 

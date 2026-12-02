@@ -52,7 +52,12 @@ export default function App(): React.JSX.Element {
     case "installOverview":
       componentToRender = (
         <InstallOverview
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
+          pwaInstallAction={() => {
+            setDisplay("pwaInstall");
+          }}
           installPromptEvent={installPromptEvent}
           showInstallButton={showInstallButton}
           handleInstall={handleInstall}
@@ -64,7 +69,9 @@ export default function App(): React.JSX.Element {
     case "pwaInstall":
       componentToRender = (
         <PWAInstall
-          setDisplay={setDisplay}
+          closeAction={() => {
+            setDisplay("game");
+          }}
           pwaLink={"https://deepspaceslime.com"}
           userId={userId}
           sessionId={sessionId}

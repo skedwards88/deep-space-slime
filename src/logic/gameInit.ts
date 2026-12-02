@@ -1,6 +1,6 @@
 import {getValidNextIndexes} from "./getValidNextIndexes";
 import {puzzles} from "./puzzles";
-import {validateSavedState} from "./validateSavedState";
+import {savedStateValidQ} from "./validateSavedState";
 import {validateCustomPuzzle} from "./validateCustomPuzzle";
 import {
   convertStringToPuzzleAndCivilians,
@@ -30,10 +30,10 @@ function customInit({
 }): PreInitGameState | GameState {
   // Return the saved state if we can
   let savedState = useSaved
-    ? getFromStorage<GameState>("deepSpaceSlimeSavedState")
+    ? getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ)
     : undefined;
 
-  if (savedState && validateSavedState(savedState)) {
+  if (savedState) {
     return {
       ...savedState,
       mouseIsActive: false,
@@ -79,7 +79,7 @@ function customInit({
     );
     // If couldn't generate a puzzle, use the non-custom init instead
     if (!useSaved) {
-      savedState = getFromStorage<GameState>("deepSpaceSlimeSavedState");
+      savedState = getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ);
     }
     // The != "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
     let puzzleID: PuzzleId = firstPuzzleId;
@@ -123,14 +123,10 @@ function nonCustomInit({
 
   // Return the saved state if we can
   const savedState = useSaved
-    ? getFromStorage<GameState>("deepSpaceSlimeSavedState")
+    ? getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ)
     : undefined;
 
-  if (
-    savedState &&
-    validateSavedState(savedState) &&
-    savedState.puzzleID != "custom"
-  ) {
+  if (savedState && savedState.puzzleID != "custom") {
     return {
       ...savedState,
       mouseIsActive: false,
@@ -220,7 +216,7 @@ export function gameInit({
       puzzleID?: PuzzleId;
     }): GameState {
   const savedCustom = useSaved
-    ? getFromStorage<GameState>("deepSpaceSlimeSavedState")?.isCustom
+    ? getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ)?.isCustom
     : false;
 
   const baseState =

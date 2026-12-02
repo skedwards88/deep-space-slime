@@ -3,6 +3,10 @@ import {getSeedFromDate} from "@skedwards88/shared-components/src/logic/getSeedF
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
+import {
+  isNonNegativeInteger,
+  isYYYYMMDDString,
+} from "@skedwards88/shared-components/src/logic/validators";
 
 type ShareContextType = {
   hintsRemaining: number;
@@ -30,8 +34,9 @@ export function ShareContextProvider({
 
   const maxHints = 5;
 
-  const savedHintsLastReset = getFromStorage<string>(
+  const savedHintsLastReset = getFromStorage(
     "deepSpaceSlimeSavedHintsLastReset",
+    isYYYYMMDDString,
   );
   const today = getSeedFromDate();
 
@@ -46,8 +51,9 @@ export function ShareContextProvider({
     );
   }, [hintsLastReset]);
 
-  const savedHintsRemaining = getFromStorage<number>(
+  const savedHintsRemaining = getFromStorage(
     "deepSpaceSlimeSavedHintsRemaining",
+    isNonNegativeInteger,
   );
 
   const [hintsRemaining, setHintsRemaining] = useState<number>(

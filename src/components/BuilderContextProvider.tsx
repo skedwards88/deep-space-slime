@@ -20,8 +20,15 @@ import {
   saveToStorage,
 } from "@skedwards88/shared-components/src/logic/safeStorage";
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
+import {isArrayOf} from "@skedwards88/shared-components/src/logic/validators";
+import {isValidSavedCustomBuild} from "../logic/isValidSavedCustomBuild";
 
-export type SavedCustomBuildType = [string, string, boolean, boolean];
+export type SavedCustomBuildType = [
+  roomName: string,
+  encodedPuzzle: string,
+  isValid: boolean,
+  hasSolutions: boolean,
+];
 
 type BuilderContextType = {
   builderState: BuilderState;
@@ -46,8 +53,9 @@ export function BuilderContextProvider({
 }: {
   children: React.JSX.Element;
 }): React.JSX.Element {
-  const presavedCustomBuilds = getFromStorage<SavedCustomBuildType[]>(
+  const presavedCustomBuilds = getFromStorage(
     "deepSpaceSlimeSavedCustomBuilds",
+    (input) => isArrayOf(input, isValidSavedCustomBuild, true),
   );
 
   const [savedCustomBuilds, setSavedCustomBuilds] = useState<

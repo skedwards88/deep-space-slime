@@ -1,8 +1,8 @@
-import {validateSavedState} from "./validateSavedState";
+import {savedStateValidQ} from "./validateSavedState";
 import {puzzles} from "./puzzles";
 import {features} from "./constants";
 import {convertStringToPuzzle} from "./convertPuzzleString";
-import type {GameState, PuzzleId, PuzzleMetadata} from "../Types";
+import type {FeatureValue, GameState, PuzzleId, PuzzleMetadata} from "../Types";
 
 jest.mock("./puzzles", () => ({
   puzzles: {
@@ -44,9 +44,7 @@ jest.mock("./puzzles", () => ({
   } as Record<PuzzleId, PuzzleMetadata>,
 }));
 
-describe("validateSavedState", () => {
-  const logSpy = jest.spyOn(console, "log");
-
+describe("savedStateValidQ", () => {
   afterEach(() => {
     jest.clearAllMocks();
   });
@@ -111,43 +109,28 @@ describe("validateSavedState", () => {
   };
 
   test("returns true for a valid non-custom saved state", () => {
-    expect(validateSavedState(validNonCustomState)).toBe(true);
-    expect(logSpy).toHaveBeenCalledTimes(0);
+    expect(savedStateValidQ(validNonCustomState)).toBe(true);
   });
 
   test("returns true for a valid custom saved state", () => {
-    expect(validateSavedState(validCustomState)).toBe(true);
-    expect(logSpy).toHaveBeenCalledTimes(0);
+    expect(savedStateValidQ(validCustomState)).toBe(true);
   });
 
   test("returns true for a valid custom saved state with civilians", () => {
-    expect(validateSavedState(validNonCustomStateWithCivilians)).toBe(true);
-    expect(logSpy).toHaveBeenCalledTimes(0);
+    expect(savedStateValidQ(validNonCustomStateWithCivilians)).toBe(true);
   });
 
   test("returns false for null saved state", () => {
-    // @ts-expect-error intentionally testing null input
-    expect(validateSavedState(null)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("no saved state");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(null)).toBe(false);
   });
 
   test("returns false for non-object saved state", () => {
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState("invalid")).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("no saved state");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ("invalid")).toBe(false);
   });
 
   test("returns false for no puzzle", () => {
     const state = {...validNonCustomState, puzzle: undefined};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("no puzzle");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for puzzle of wrong dimension", () => {
@@ -155,61 +138,37 @@ describe("validateSavedState", () => {
       ...validCustomState,
       puzzle: [features.outer, features.blaster],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("wrong dimensions");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for unknown isCustom", () => {
     const state = {...validCustomState, isCustom: undefined};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("isCustom not bool");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for custom without customIndex", () => {
     const state = {...validCustomState, customIndex: undefined};
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("customIndex not defined");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for custom with invalid customIndex", () => {
     const state = {...validCustomState, customIndex: -4};
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("customIndex negative");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for non custom with customIndex", () => {
     const state = {...validNonCustomState, customIndex: 4};
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("customIndex given but not expected");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid puzzleID", () => {
     const state = {...validNonCustomState, puzzleID: "does/not/exist"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("puzzleID mismatch");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid puzzleID (for custom)", () => {
     const state = {...validCustomState, puzzleID: "not-custom"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("puzzleID not custom");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for mismatched puzzle", () => {
@@ -219,128 +178,75 @@ describe("validateSavedState", () => {
         puzzles["mocked2" as PuzzleId].puzzleStringWithCivilians,
       ),
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("puzzle not matching expected");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for puzzle with invalid feature (custom)", () => {
     const newPuzzle = [...validCustomState.puzzle];
-    // @ts-expect-error intentionally testing invalid input
-    newPuzzle[1] = "desk";
+    // casting to bypass the TS error so can test invalid input
+    newPuzzle[1] = "desk" as unknown as FeatureValue;
     const state = {...validCustomState, puzzle: newPuzzle};
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("unknown feature");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid path (non-array)", () => {
     const state = {...validNonCustomState, path: "1"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("path not array");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid path (contains non-integers)", () => {
     const state = {...validNonCustomState, path: [0, "2", 2]};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("path not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid acquired powers (non-integers)", () => {
     const state = {...validNonCustomState, powerCount: "3"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("acquired features not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid acquired keys (non-integers)", () => {
     const state = {...validNonCustomState, keyCount: "3"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("acquired features not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid acquired blasters (non-integers)", () => {
     const state = {...validNonCustomState, blasterCount: "3"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("acquired features not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid acquired terminals (non-integers)", () => {
     const state = {...validNonCustomState, numberCount: "3"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("acquired features not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid maxNumber (non-integers)", () => {
     const state = {...validNonCustomState, maxNumber: "3"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("acquired features not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid validNextIndexes (non-array)", () => {
     const state = {...validNonCustomState, validNextIndexes: "4"};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("validnext not array");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid validNextIndexes (contains non-integers)", () => {
     const state = {...validNonCustomState, validNextIndexes: [3, "4", 5]};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("validnext not ints");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilianHistory (non-array)", () => {
     const state = {...validNonCustomStateWithCivilians, civilianHistory: 20};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilianHistory not array");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilians in civilianHistory (non-array)", () => {
     const state = {...validNonCustomStateWithCivilians, civilianHistory: [20]};
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilianHistory entry not array");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for civilianHistory length not matching path length", () => {
     const state = {...validNonCustomStateWithCivilians, civilianHistory: [[2]]};
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilian history wrong length");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for civilianHistory with invalid number of civilians (added)", () => {
@@ -348,12 +254,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], [2, 4]],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith(
-      "civilians added or removed during history",
-    );
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for civilianHistory with invalid number of civilians (removed)", () => {
@@ -361,12 +262,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], []],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith(
-      "civilians added or removed during history",
-    );
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for mismatched starting civilians", () => {
@@ -374,12 +270,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[1], [2]],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith(
-      "starting civilians not matching expected",
-    );
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilians in civilianHistory (contains non-integers)", () => {
@@ -387,11 +278,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], ["18"]],
     };
-    // @ts-expect-error intentionally testing invalid input
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilian is not an int");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilians in civilianHistory (out of range)", () => {
@@ -399,10 +286,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], [63]],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilian out of range");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilians in civilianHistory (negative)", () => {
@@ -410,10 +294,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], [-2]],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilian out of range");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilians in civilianHistory (on forbidden feature)", () => {
@@ -421,10 +302,7 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], [5]],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilian on forbidden feature");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid civilians in civilianHistory (on slime space)", () => {
@@ -432,9 +310,6 @@ describe("validateSavedState", () => {
       ...validNonCustomStateWithCivilians,
       civilianHistory: [[2], [18]],
     };
-    expect(validateSavedState(state)).toBe(false);
-
-    expect(logSpy).toHaveBeenCalledWith("civilian on slime");
-    expect(logSpy).toHaveBeenCalledTimes(1);
+    expect(savedStateValidQ(state)).toBe(false);
   });
 });

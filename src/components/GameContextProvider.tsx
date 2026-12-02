@@ -11,7 +11,6 @@ import {gameReducer} from "../logic/gameReducer";
 import type {GamePayload} from "../logic/gameReducer";
 import {parseUrlQuery} from "../logic/parseUrlQuery";
 import {numColumns, numRows} from "../logic/constants";
-import {puzzles} from "../logic/puzzles";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
 import type {GameState, PuzzleId} from "../Types";
@@ -20,6 +19,8 @@ import {
   saveToStorage,
 } from "@skedwards88/shared-components/src/logic/safeStorage";
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
+import {isArrayOf} from "@skedwards88/shared-components/src/logic/validators";
+import {isPuzzleId} from "../logic/validateSavedState";
 
 type GamePathCalculationStatusType = "idle" | "calculating" | "done";
 
@@ -105,8 +106,11 @@ export function GameContextProvider({
     };
   }, [gameState.puzzle]);
 
-  const savedCompletedLevels = getFromStorage<PuzzleId[]>(
+  const savedCompletedLevels = getFromStorage(
     "deepSpaceSlimeSavedCompletedLevels",
+    (input) => isArrayOf(input, isPuzzleId, true),
+    (input) =>
+      Array.isArray(input) ? input.filter((entry) => isPuzzleId(entry)) : input,
   );
 
   const [completedLevels, setCompletedLevels] = useState<PuzzleId[]>(
@@ -136,15 +140,9 @@ export function GameContextProvider({
 
     // Save the progress locally
     // Before saving, purge any obsolete levels
-    const purgedCompletedLevels = [];
-
-    const validLevels = Object.keys(puzzles);
-
-    for (const level of completedLevels) {
-      if (validLevels.includes(level)) {
-        purgedCompletedLevels.push(level);
-      }
-    }
+    const purgedCompletedLevels = completedLevels.filter((level) =>
+      isPuzzleId(level),
+    );
 
     saveToStorage("deepSpaceSlimeSavedCompletedLevels", purgedCompletedLevels);
     // Intentionally excluding sessionId, userId
