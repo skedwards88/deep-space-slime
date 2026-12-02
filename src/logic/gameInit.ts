@@ -1,6 +1,10 @@
 import {getValidNextIndexes} from "./getValidNextIndexes";
 import {puzzles} from "./puzzles";
-import {savedStateValidQ} from "./validateSavedState";
+import {
+  hasIsCustom,
+  hasPuzzleID,
+  savedStateValidQ,
+} from "./validateSavedState";
 import {validateCustomPuzzle} from "./validateCustomPuzzle";
 import {
   convertStringToPuzzleAndCivilians,
@@ -143,18 +147,20 @@ function nonCustomInit({
 
   // If the saved state wasn't valid but we were instructed to use the saved state,
   // use the puzzleID from the saved state if possible
-  // The !== "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
-  if (
-    useSaved &&
-    savedState?.puzzleID &&
-    savedState?.puzzleID !== "custom" &&
-    savedState?.puzzleID in puzzles
-  ) {
-    try {
-      puzzleData = puzzles[savedState.puzzleID];
-      puzzleID = savedState.puzzleID;
-    } catch (error) {
-      console.warn(error);
+  if (useSaved) {
+    // only validating the puzzleID field since that's all that I'm using here
+    const savedId = getFromStorage(
+      "deepSpaceSlimeSavedState",
+      hasPuzzleID,
+    )?.puzzleID;
+
+    if (savedId != null) {
+      try {
+        puzzleData = puzzles[savedId];
+        puzzleID = savedId;
+      } catch (error) {
+        console.warn(error);
+      }
     }
   }
 
@@ -215,12 +221,14 @@ export function gameInit({
       customIndex?: number;
       puzzleID?: PuzzleId;
     }): GameState {
-  const savedCustom = useSaved
-    ? getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ)?.isCustom
+  // only validating the isCustom field since that's all that I'm using here
+  const savedIsCustom = useSaved
+    ? (getFromStorage("deepSpaceSlimeSavedState", hasIsCustom)?.isCustom ??
+      false)
     : false;
 
   const baseState =
-    (isCustom || savedCustom) && customSeed
+    (isCustom || savedIsCustom) && customSeed
       ? customInit({useSaved, customSeed, customIndex})
       : nonCustomInit({useSaved, puzzleID});
 

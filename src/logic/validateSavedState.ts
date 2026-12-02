@@ -28,6 +28,22 @@ export function isFeature(input: unknown): input is FeatureValue {
   return (Object.values(features) as readonly unknown[]).includes(input);
 }
 
+export function hasPuzzleID(input: unknown): input is {puzzleID: PuzzleId} {
+  return (
+    typeof input === "object" &&
+    input !== null &&
+    isPuzzleId((input as {puzzleID?: unknown}).puzzleID)
+  );
+}
+
+export function hasIsCustom(input: unknown): input is {isCustom: boolean} {
+  return (
+    typeof input === "object" &&
+    input !== null &&
+    typeof (input as {isCustom?: unknown}).isCustom === "boolean"
+  );
+}
+
 function optional<T>(
   input: unknown,
   guard: (input: unknown) => input is T,
