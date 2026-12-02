@@ -12,7 +12,7 @@ export function getAdjacentIndexes({
   // Error if the index is outside of the grid
   if (index >= numColumns * numRows) {
     throw new Error(
-      `Input index ${index} exceeds the array size ${numColumns * numRows}`,
+      `Input index ${String(index)} exceeds the array size ${String(numColumns * numRows)}`,
     );
   }
   const column = index % numColumns;

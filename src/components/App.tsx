@@ -63,7 +63,7 @@ export default function App(): React.JSX.Element {
           handleInstall={handleInstall}
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
       break;
     case "pwaInstall":
@@ -75,23 +75,17 @@ export default function App(): React.JSX.Element {
           pwaLink="https://deepspaceslime.com"
           userId={userId}
           sessionId={sessionId}
-         />
+        />
       );
       break;
     case "blasterExplanation":
-      componentToRender = (
-        <BlasterExplanation setDisplay={setDisplay} />
-      );
+      componentToRender = <BlasterExplanation setDisplay={setDisplay} />;
       break;
     case "powerExplanation":
-      componentToRender = (
-        <PowerExplanation setDisplay={setDisplay} />
-      );
+      componentToRender = <PowerExplanation setDisplay={setDisplay} />;
       break;
     case "keyExplanation":
-      componentToRender = (
-        <KeyExplanation setDisplay={setDisplay} />
-      );
+      componentToRender = <KeyExplanation setDisplay={setDisplay} />;
       break;
     case "builderPathfinder":
       componentToRender = <Pathfinder setDisplay={setDisplay} />;
@@ -100,14 +94,10 @@ export default function App(): React.JSX.Element {
       componentToRender = <Builder setDisplay={setDisplay} />;
       break;
     case "builderOverview":
-      componentToRender = (
-        <BuilderOverview setDisplay={setDisplay} />
-      );
+      componentToRender = <BuilderOverview setDisplay={setDisplay} />;
       break;
     case "builderLocked":
-      componentToRender = (
-        <BuilderLocked setDisplay={setDisplay} />
-      );
+      componentToRender = <BuilderLocked setDisplay={setDisplay} />;
       break;
     case "customShare":
       componentToRender = <CustomShare setDisplay={setDisplay} />;
@@ -116,32 +106,30 @@ export default function App(): React.JSX.Element {
       componentToRender = <ConfirmReset setDisplay={setDisplay} />;
       break;
     case "confirmDelete":
-      componentToRender = (
-        <ConfirmDelete setDisplay={setDisplay} />
-      );
+      componentToRender = <ConfirmDelete setDisplay={setDisplay} />;
       break;
     case "stationIntro":
       componentToRender = (
-        <StationIntro
-          setDisplay={setDisplay}
-          audioRef={audioRef}
-         />
+        <StationIntro setDisplay={setDisplay} audioRef={audioRef} />
       );
       break;
     case "campaignOver":
       componentToRender = (
-        <CampaignOver
-          setDisplay={setDisplay}
-          audioRef={audioRef}
-         />
+        <CampaignOver setDisplay={setDisplay} audioRef={audioRef} />
       );
       break;
-    default:
+    case "game":
       componentToRender = (
         <div className="App" id="deep-space-slime">
           <Game setDisplay={setDisplay} audioRef={audioRef} />
         </div>
       );
+      break;
+    default: {
+      const exhaustiveCheck: never = display;
+
+      throw new Error(`Invalid display type ${String(exhaustiveCheck)}`);
+    }
   }
 
   return (

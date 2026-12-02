@@ -110,7 +110,7 @@ describe("convertStringToPuzzle", () => {
   test("converts a string to a puzzle array correctly", () => {
     const string = "12BE1SFJPKDZYXWH13";
     const result = convertStringToPuzzle(string);
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       features.outer,
       features.outer,
       features.outer,
@@ -156,7 +156,7 @@ describe("convertStringToPuzzle", () => {
   test("integers are converted to a corresponding number of outer spaces", () => {
     const string = "1BESFJPKDZYXWH";
     const result = convertStringToPuzzle(string);
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       features.outer,
       features.basic,
       features.exit,
@@ -177,7 +177,7 @@ describe("convertStringToPuzzle", () => {
   test("converts a string with civilians to a puzzle array correctly", () => {
     const string = "1BESFJPKDZYXCH";
     const result = convertStringToPuzzle(string);
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       features.outer,
       features.basic,
       features.exit,
@@ -193,6 +193,18 @@ describe("convertStringToPuzzle", () => {
       features.civilian,
       features.ship,
     ]);
+  });
+
+  test("empty string just returns empty array", () => {
+    const string = "";
+    const result = convertStringToPuzzle(string);
+    expect(result).toStrictEqual([]);
+  });
+
+  test("empty string with space just returns empty array", () => {
+    const string = " ";
+    const result = convertStringToPuzzle(string);
+    expect(result).toStrictEqual([]);
   });
 
   test("throws an error for an unknown letter", () => {
@@ -261,7 +273,7 @@ describe("convertStringToPuzzleAndCivilians", () => {
   test("converts a string without civilians to a puzzle array and civilian array correctly", () => {
     const string = "1BESFJPKDZYXWH";
     const [puzzle, civilians] = convertStringToPuzzleAndCivilians(string);
-    expect(puzzle).toEqual([
+    expect(puzzle).toStrictEqual([
       features.outer,
       features.basic,
       features.exit,
@@ -277,13 +289,13 @@ describe("convertStringToPuzzleAndCivilians", () => {
       features.terminal4,
       features.ship,
     ]);
-    expect(civilians).toEqual([]);
+    expect(civilians).toStrictEqual([]);
   });
 
   test("converts a string with civilians to a puzzle array correctly", () => {
     const string = "1BESFCPKDZYXCH";
     const [puzzle, civilians] = convertStringToPuzzleAndCivilians(string);
-    expect(puzzle).toEqual([
+    expect(puzzle).toStrictEqual([
       features.outer,
       features.basic,
       features.exit,
@@ -300,7 +312,7 @@ describe("convertStringToPuzzleAndCivilians", () => {
       features.ship,
     ]);
 
-    expect(civilians).toEqual([5, 12]);
+    expect(civilians).toStrictEqual([5, 12]);
   });
 
   test("throws an error for an unknown letter", () => {
@@ -331,7 +343,7 @@ describe("convertPuzzleToPuzzleAndCivilians", () => {
     ];
     const [puzzle, civilians] =
       convertPuzzleToPuzzleAndCivilians(puzzleWithCivilians);
-    expect(puzzle).toEqual([
+    expect(puzzle).toStrictEqual([
       features.outer,
       features.basic,
       features.exit,
@@ -347,7 +359,7 @@ describe("convertPuzzleToPuzzleAndCivilians", () => {
       features.terminal4,
       features.ship,
     ]);
-    expect(civilians).toEqual([]);
+    expect(civilians).toStrictEqual([]);
   });
 
   test("converts a puzzle array (with civilians) to a puzzle array and a civilian array", () => {
@@ -369,7 +381,7 @@ describe("convertPuzzleToPuzzleAndCivilians", () => {
     ];
     const [puzzle, civilians] =
       convertPuzzleToPuzzleAndCivilians(puzzleWithCivilians);
-    expect(puzzle).toEqual([
+    expect(puzzle).toStrictEqual([
       features.outer,
       features.basic,
       features.exit,
@@ -385,7 +397,7 @@ describe("convertPuzzleToPuzzleAndCivilians", () => {
       features.basic,
       features.ship,
     ]);
-    expect(civilians).toEqual([1, 12]);
+    expect(civilians).toStrictEqual([1, 12]);
   });
 });
 
@@ -409,7 +421,7 @@ describe("convertPuzzleAndCiviliansToPuzzle", () => {
     ];
     const civilians: number[] = [];
     const outputPuzzle = convertPuzzleAndCiviliansToPuzzle(puzzle, civilians);
-    expect(outputPuzzle).toEqual(puzzle);
+    expect(outputPuzzle).toStrictEqual(puzzle);
   });
 
   test("converts a puzzle array (with civilians) to a puzzle array and a civilian array", () => {
@@ -431,7 +443,7 @@ describe("convertPuzzleAndCiviliansToPuzzle", () => {
     ];
     const civilians = [1, 12];
     const result = convertPuzzleAndCiviliansToPuzzle(puzzle, civilians);
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       features.outer,
       features.civilian,
       features.exit,

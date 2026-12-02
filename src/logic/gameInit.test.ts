@@ -38,7 +38,7 @@ describe("gameInit saved state usage", () => {
       puzzleID: "campaign/stasis_bay/life_support",
     });
 
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       ...savedState,
       mouseIsActive: false,
       station: puzzles[savedState.puzzleID].station,
@@ -64,7 +64,7 @@ describe("gameInit saved state usage", () => {
       puzzleID: "campaign/quarantine/entry",
     });
 
-    expect(result).not.toEqual(savedState);
+    expect(result).not.toStrictEqual(savedState);
     expect(validateSpy).toHaveBeenCalledWith(savedState);
   });
 
@@ -82,7 +82,7 @@ describe("gameInit saved state usage", () => {
       puzzleID: "campaign/quarantine/scanner",
     });
 
-    expect(result).not.toEqual(savedState);
+    expect(result).not.toStrictEqual(savedState);
     expect(result.puzzleID).toBe(savedID);
     expect(validateSpy).toHaveBeenCalledWith(savedState);
   });
@@ -125,9 +125,8 @@ describe("gameInit saved state usage", () => {
 
     const result = gameInit({useSaved: false, puzzleID});
 
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       isCustom: false,
-      customIndex: undefined,
       station: puzzles[puzzleID].station,
       roomName: puzzles[puzzleID].roomName,
       startingText: puzzles[puzzleID].startingText,
@@ -180,7 +179,7 @@ describe("gameInit saved state usage", () => {
       customSeed: `custom-Test+custom+room_${encodedPuzzle}`,
     });
 
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       isCustom: true,
       customIndex,
       station: "Custom Simulation",

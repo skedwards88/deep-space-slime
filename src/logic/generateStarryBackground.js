@@ -112,6 +112,7 @@ ${shootingStars.join("\n")}
     if (error) {
       console.error("Failed to write file:", error);
     } else {
+      // eslint-disable-next-line no-console
       console.log("SVG generated");
     }
   });

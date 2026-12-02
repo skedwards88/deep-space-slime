@@ -49,8 +49,8 @@ export function validateCustomPuzzle({
       message: (
         <p>
           You must have an even number of{" "}
-          <span id="portalIcon" className="smallInfoIcon" />. Otherwise,
-          you might get stuck outside of space and time.
+          <span id="portalIcon" className="smallInfoIcon" />. Otherwise, you
+          might get stuck outside of space and time.
         </p>
       ),
     };
@@ -63,7 +63,7 @@ export function validateCustomPuzzle({
   const numberKeys = puzzleWithCivilians.filter(
     (feature) => feature === features.key,
   ).length;
-  if (numberDoors != numberKeys) {
+  if (numberDoors !== numberKeys) {
     return {
       isValid: false,
       message: (
@@ -126,8 +126,8 @@ export function validateCustomPuzzle({
       isValid: false,
       message: (
         <p>
-          If you have <span id="number1Icon" className="smallInfoIcon" />{" "}
-          you must have <span id="number2Icon" className="smallInfoIcon" />
+          If you have <span id="number1Icon" className="smallInfoIcon" /> you
+          must have <span id="number2Icon" className="smallInfoIcon" />
         </p>
       ),
     };
@@ -150,8 +150,7 @@ export function validateCustomPuzzle({
     message: (
       <p>
         Your puzzle is valid. Click the{" "}
-        <span id="eyeIcon" className="smallInfoIcon" /> to see all
-        solutions.
+        <span id="eyeIcon" className="smallInfoIcon" /> to see all solutions.
       </p>
     ),
   };

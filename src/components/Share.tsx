@@ -18,7 +18,7 @@ export default function Share({
   className: string;
   buttonText: string;
   origin?: string;
-}): React.JSX.Element {
+}): React.JSX.Element | null {
   const {shareAndCapHints} = useShareContext();
 
   if ("canShare" in navigator) {
@@ -39,7 +39,6 @@ export default function Share({
         {buttonText}
       </button>
     );
-  } 
-    return <></>;
-  
+  }
+  return null;
 }

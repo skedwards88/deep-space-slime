@@ -21,8 +21,10 @@ function ControlBar({
       <button
         id="mapIcon"
         className="controlButton"
-        onClick={() => { setDisplay("map"); }}
-       />
+        onClick={() => {
+          setDisplay("map");
+        }}
+      />
 
       <Share
         appName="Deep Space Slime"
@@ -32,33 +34,36 @@ function ControlBar({
         className="controlButton"
         buttonText=""
         origin="control bar"
-       />
+      />
       {!isRunningStandalone() ? (
         <button
           id="installIcon"
           className="controlButton"
-          onClick={() => { setDisplay("installOverview"); }}
-         />
-      ) : (
-        <></>
-      )}
+          onClick={() => {
+            setDisplay("installOverview");
+          }}
+        />
+      ) : null}
 
       <button
         id="heartIcon"
         className="controlButton"
-        onClick={() => { setDisplay("heart"); }}
-       />
+        onClick={() => {
+          setDisplay("heart");
+        }}
+      />
 
       <button
         id="builderIcon"
         className={`controlButton ${
           campaignIsComplete ? "" : "pseudodisabled"
         }`}
-        onClick={() => { campaignIsComplete
+        onClick={() => {
+          campaignIsComplete
             ? setDisplay("builderOverview")
-            : setDisplay("builderLocked"); }
-        }
-       />
+            : setDisplay("builderLocked");
+        }}
+      />
     </div>
   );
 }

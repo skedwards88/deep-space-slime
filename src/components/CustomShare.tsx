@@ -30,11 +30,11 @@ export default function CustomShare({
           onClick={() => {
             try {
               setHintsRemaining(maxHints);
-              navigator.clipboard.writeText(link).catch((error) => {
-                console.log("Error copying", error);
+              navigator.clipboard.writeText(link).catch((error: unknown) => {
+                console.warn("Error copying", error);
               });
             } catch (error) {
-              console.log("Error copying", error);
+              console.warn("Error copying", error);
             }
           }}
         >

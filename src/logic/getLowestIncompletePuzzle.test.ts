@@ -27,7 +27,7 @@ describe("getLowestIncompleteLevel", () => {
     ];
     const omitted1 = allCampaignLevels[allCampaignLevels.length - 4];
     const result = getLowestIncompletePuzzle(incompleteCampaign);
-    expect(result).toEqual(omitted1);
+    expect(result).toStrictEqual(omitted1);
 
     // Even though Object.keys isn't guaranteed to be in order, assumes that it is
     const incompleteBonus = [
@@ -36,7 +36,7 @@ describe("getLowestIncompleteLevel", () => {
     ];
     const omitted2 = allBonusLevels[allBonusLevels.length - 4];
     const result2 = getLowestIncompletePuzzle(incompleteBonus);
-    expect(result2).toEqual(omitted2);
+    expect(result2).toStrictEqual(omitted2);
   });
 
   test("if the completed levels list has gaps, returns the first gap room", () => {
@@ -44,7 +44,7 @@ describe("getLowestIncompleteLevel", () => {
       (level) => level !== firstPuzzleId,
     );
     const result = getLowestIncompletePuzzle(completedLevelsThatLacksFirstRoom);
-    expect(result).toEqual(firstPuzzleId);
+    expect(result).toStrictEqual(firstPuzzleId);
 
     // Even though Object.keys isn't guaranteed to be in order, assumes that it is
     const completedLevelsThatLacksMiddleCampaignRoom = [
@@ -55,6 +55,6 @@ describe("getLowestIncompleteLevel", () => {
     const result2 = getLowestIncompletePuzzle(
       completedLevelsThatLacksMiddleCampaignRoom,
     );
-    expect(result2).toEqual(omitted);
+    expect(result2).toStrictEqual(omitted);
   });
 });

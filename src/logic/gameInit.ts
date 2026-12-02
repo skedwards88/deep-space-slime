@@ -75,17 +75,17 @@ function customInit({
     }
   } catch (error) {
     console.error(
-      `Error generating custom puzzle from query: ${  String(error)}`,
+      `Error generating custom puzzle from query: ${String(error)}`,
     );
     // If couldn't generate a puzzle, use the non-custom init instead
     if (!useSaved) {
       savedState = getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ);
     }
-    // The != "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
+    // The !== "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
     let puzzleID: PuzzleId = firstPuzzleId;
     if (
       savedState?.puzzleID &&
-      savedState.puzzleID != "custom" &&
+      savedState.puzzleID !== "custom" &&
       savedState.puzzleID in puzzles
     ) {
       puzzleID = savedState.puzzleID;
@@ -126,7 +126,7 @@ function nonCustomInit({
     ? getFromStorage("deepSpaceSlimeSavedState", savedStateValidQ)
     : undefined;
 
-  if (savedState && savedState.puzzleID != "custom") {
+  if (savedState && savedState.puzzleID !== "custom") {
     return {
       ...savedState,
       mouseIsActive: false,
@@ -143,18 +143,18 @@ function nonCustomInit({
 
   // If the saved state wasn't valid but we were instructed to use the saved state,
   // use the puzzleID from the saved state if possible
-  // The != "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
+  // The !== "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
   if (
     useSaved &&
     savedState?.puzzleID &&
-    savedState?.puzzleID != "custom" &&
+    savedState?.puzzleID !== "custom" &&
     savedState?.puzzleID in puzzles
   ) {
     try {
       puzzleData = puzzles[savedState.puzzleID];
       puzzleID = savedState.puzzleID;
     } catch (error) {
-      console.log(error);
+      console.warn(error);
     }
   }
 

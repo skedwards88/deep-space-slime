@@ -88,7 +88,7 @@ export function GameContextProvider({
       setAllGamePaths(event.data);
       setGamePathCalculationStatus("done");
       console.log(
-        `DONE CALCULATING game paths. Found ${event.data.length} paths.`,
+        `DONE CALCULATING game paths. Found ${String(event.data.length)} paths.`,
       );
     };
 
@@ -114,7 +114,7 @@ export function GameContextProvider({
   );
 
   const [completedLevels, setCompletedLevels] = useState<PuzzleId[]>(
-    savedCompletedLevels || [],
+    savedCompletedLevels ?? [],
   );
 
   // Store the previous state so that we can infer which analytics events to send

@@ -37,7 +37,7 @@ function PuzzleSquare({
       className={`puzzleSquare ${featureClass} ${current ? "person" : ""} ${
         visited ? "visited" : ""
       } ${direction ? direction : ""}`}
-     />
+    />
   );
 }
 
@@ -77,7 +77,7 @@ function Pathfinder({
       visited={path.includes(index) && lastIndexInPath !== index}
       current={lastIndexInPath === index}
       direction={directions[index]}
-     />
+    />
   ));
 
   const hasPortals = puzzleWithCivilians.includes(features.portal);
@@ -88,7 +88,9 @@ function Pathfinder({
         <button
           className="textButton"
           id="pathfinderControls"
-          onClick={() => { setDisplay("builder"); }}
+          onClick={() => {
+            setDisplay("builder");
+          }}
         >
           Exit pathfinder
         </button>
@@ -102,10 +104,10 @@ function Pathfinder({
         ) : (
           <div id="message">{`${
             numSolutions === 1
-              ? `There is ${numSolutions} solution.`
+              ? `There is ${String(numSolutions)} solution.`
               : `There are ${
                   numSolutions >= maxPathsToFind ? "at least " : ""
-                }${numSolutions} solutions.`
+                }${String(numSolutions)} solutions.`
           }${
             hasPortals && numSolutions > 1
               ? " Solutions with portal direction reversed will look identical."
@@ -117,7 +119,9 @@ function Pathfinder({
           <button
             className="textButton"
             disabled={currentSolution === 0 || numSolutions === 0}
-            onClick={() => { setCurrentSolution(currentSolution - 1); }}
+            onClick={() => {
+              setCurrentSolution(currentSolution - 1);
+            }}
           >
             Previous
           </button>
@@ -126,7 +130,9 @@ function Pathfinder({
             disabled={
               currentSolution === numSolutions - 1 || numSolutions === 0
             }
-            onClick={() => { setCurrentSolution(currentSolution + 1); }}
+            onClick={() => {
+              setCurrentSolution(currentSolution + 1);
+            }}
           >
             Next
           </button>

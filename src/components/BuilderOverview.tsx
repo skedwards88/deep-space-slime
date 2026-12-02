@@ -47,7 +47,7 @@ function BuilderEntry({
           newSavedBuilds.splice(index, 0, savedCustomBuilds[index]);
           setSavedCustomBuilds(newSavedBuilds);
         }}
-       />
+      />
 
       <button
         id="editIcon"
@@ -62,7 +62,7 @@ function BuilderEntry({
           });
           setDisplay("builder");
         }}
-       />
+      />
       {isValid && hasSolutions ? (
         <button
           id="shareIcon"
@@ -88,7 +88,7 @@ function BuilderEntry({
               setDisplay("customShare");
             }
           }}
-         />
+        />
       ) : (
         <button
           id="validateIcon"
@@ -104,7 +104,7 @@ function BuilderEntry({
             dispatchBuilderState({action: "validate"});
             setDisplay("builder");
           }}
-         />
+        />
       )}
 
       <button
@@ -114,7 +114,7 @@ function BuilderEntry({
           setCustomBuildIndexToDelete(index);
           setDisplay("confirmDelete");
         }}
-       />
+      />
     </div>
   );
 }
@@ -145,7 +145,7 @@ export default function BuilderOverview({
         setSavedCustomBuilds={setSavedCustomBuilds}
         savedCustomBuilds={savedCustomBuilds}
         setCustomBuildIndexToDelete={setCustomBuildIndexToDelete}
-       />
+      />
     ),
   );
 
@@ -173,7 +173,12 @@ export default function BuilderOverview({
         New custom puzzle
       </button>
 
-      <button className="textButton" onClick={() => { setDisplay("game"); }}>
+      <button
+        className="textButton"
+        onClick={() => {
+          setDisplay("game");
+        }}
+      >
         Return to game
       </button>
 

@@ -79,8 +79,7 @@ export function ShareContextProvider({
     seed,
     origin,
   }: ShareAndCapHintsParams): void {
-    const fullUrl = seed ? `${url}?id=${seed}` : url;
-    console.log(fullUrl);
+    const fullUrl = seed != null ? `${url}?id=${seed}` : url;
 
     navigator
       .share({
@@ -95,10 +94,9 @@ export function ShareContextProvider({
           sessionId,
           analyticsToLog: [{eventName: "share", eventInfo: {origin}}],
         });
-        console.log("Successful share");
       })
-      .catch((error) => {
-        console.log("Error sharing or share was canceled", error);
+      .catch((error: unknown) => {
+        console.warn("Error sharing or share was canceled", error);
       });
   }
 

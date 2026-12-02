@@ -12,7 +12,7 @@ export function builderInit({
   customIndex: number;
 }): BuilderState {
   const startingPuzzle =
-    puzzleWithCivilians ||
+    puzzleWithCivilians ??
     Array.from({length: numColumns * numRows}, () => features.outer);
 
   const remainingLimitedFeatures = limitedFeatures.filter(

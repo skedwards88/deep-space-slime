@@ -60,7 +60,7 @@ export function BuilderContextProvider({
 
   const [savedCustomBuilds, setSavedCustomBuilds] = useState<
     SavedCustomBuildType[]
-  >(presavedCustomBuilds || []);
+  >(presavedCustomBuilds ?? []);
 
   const [customBuildIndexToDelete, setCustomBuildIndexToDelete] = useState<
     number | null
@@ -112,7 +112,7 @@ export function BuilderContextProvider({
       setAllBuilderPaths(event.data);
       setCalculatingBuilderPaths(false);
       console.log(
-        `DONE CALCULATING builder paths. Found ${event.data.length} paths.`,
+        `DONE CALCULATING builder paths. Found ${String(event.data.length)} paths.`,
       );
     };
 

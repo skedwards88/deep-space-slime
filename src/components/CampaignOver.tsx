@@ -17,8 +17,12 @@ export default function CampaignOver({
   // This adds a 1 second delay to prevent this.
   const [pointerIsActive, setPointerIsActive] = useState<boolean>(false);
   useEffect(() => {
-    const timeout = setTimeout(() => { setPointerIsActive(true); }, 1000);
-    return (): void => { clearTimeout(timeout); };
+    const timeout = setTimeout(() => {
+      setPointerIsActive(true);
+    }, 1000);
+    return (): void => {
+      clearTimeout(timeout);
+    };
   });
 
   const {gameState, dispatchGameState} = useGameContext();
@@ -48,8 +52,8 @@ export default function CampaignOver({
             bonus stations.
           </p>
           <p>
-            Tap <span id="builderIcon" className="smallInfoIcon" /> to
-            create custom rooms to share with your friends.
+            Tap <span id="builderIcon" className="smallInfoIcon" /> to create
+            custom rooms to share with your friends.
           </p>
           <p>
             Please share to help us spread the game!
@@ -64,7 +68,7 @@ export default function CampaignOver({
               buttonText="Share"
               className="textButton"
               origin="campaign won"
-             />
+            />
             <a
               className="textButton"
               id="buttonLink"

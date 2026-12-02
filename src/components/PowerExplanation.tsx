@@ -11,7 +11,12 @@ export default function PowerExplanation({
         <span id="powerIcon" className="infoIcon" />
         <p>Collect all of the power cells to unlock the exit!</p>
       </div>
-      <button className="textButton" onClick={() => { setDisplay("game"); }}>
+      <button
+        className="textButton"
+        onClick={() => {
+          setDisplay("game");
+        }}
+      >
         Close
       </button>
     </div>

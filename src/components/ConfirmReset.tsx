@@ -23,7 +23,12 @@ export default function ConfirmReset({
         >
           Yes
         </button>
-        <button className="textButton" onClick={() => { setDisplay("game"); }}>
+        <button
+          className="textButton"
+          onClick={() => {
+            setDisplay("game");
+          }}
+        >
           No
         </button>
       </div>

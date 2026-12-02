@@ -32,7 +32,7 @@ export default function Audio({
   );
 
   const [isPlaying, setIsPlaying] = React.useState<boolean>(
-    savedIsPlaying || false,
+    savedIsPlaying ?? false,
   );
 
   React.useEffect(() => {
@@ -44,11 +44,11 @@ export default function Audio({
 
   React.useEffect(() => {
     if (isPlaying && audioRef.current) {
-      audioRef.current.play().catch((error) => {
-        console.log(
+      audioRef.current.play().catch((error: unknown) => {
+        console.warn(
           "Error with auto play, probably because user didn't interact first.",
         );
-        console.log(error);
+        console.warn(error);
         setIsPlaying(false);
       });
     }
@@ -59,8 +59,10 @@ export default function Audio({
       <button
         className="controlButton"
         id={isPlaying ? "muteIcon" : "unmuteIcon"}
-        onClick={() => { handlePlayPause(isPlaying, audioRef, setIsPlaying); }}
-       />
+        onClick={() => {
+          handlePlayPause(isPlaying, audioRef, setIsPlaying);
+        }}
+      />
     </div>
   );
 }

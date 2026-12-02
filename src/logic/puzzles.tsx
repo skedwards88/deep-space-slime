@@ -18,17 +18,16 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Life Support",
     startingText: (
       <p>
-        Collect the <span id="powerIcon" className="smallInfoIcon" /> to
-        power the exit hatch. Here&apos;s some movement tips for your
-        new&mdash;I mean, newly awakened&mdash;body: Tap to move to any square
-        that glows green, or drag to move faster.
+        Collect the <span id="powerIcon" className="smallInfoIcon" /> to power
+        the exit hatch. Here&apos;s some movement tips for your new&mdash;I
+        mean, newly awakened&mdash;body: Tap to move to any square that glows
+        green, or drag to move faster.
       </p>
     ),
     winText: (
       <p>
-        Good job grabbing that{" "}
-        <span id="powerIcon" className="smallInfoIcon" />! It would be a
-        shame if you were stuck in this room forever.
+        Good job grabbing that <span id="powerIcon" className="smallInfoIcon" />
+        ! It would be a shame if you were stuck in this room forever.
       </p>
     ),
     robotStartMood: "happy",
@@ -54,8 +53,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Entry",
     startingText: (
       <p>
-        You need a <span id="keyIcon" className="smallInfoIcon" /> to open
-        the <span id="doorIcon" className="smallInfoIcon" />.
+        You need a <span id="keyIcon" className="smallInfoIcon" /> to open the{" "}
+        <span id="doorIcon" className="smallInfoIcon" />.
       </p>
     ),
     winText: "Look at us. Breaking and entering.",
@@ -233,9 +232,9 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     startingText: (
       <p>
         You&apos;ll need to use two{" "}
-        <span id="blasterIcon" className="smallInfoIcon" /> to complete
-        this room. Each <span id="blasterIcon" className="smallInfoIcon" />{" "}
-        can only be used once!
+        <span id="blasterIcon" className="smallInfoIcon" /> to complete this
+        room. Each <span id="blasterIcon" className="smallInfoIcon" /> can only
+        be used once!
       </p>
     ),
     winText:
@@ -251,9 +250,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Entry",
     startingText: (
       <p>
-        You can jump from one{" "}
-        <span id="portalIcon" className="smallInfoIcon" /> to another. Give
-        it a try!
+        You can jump from one <span id="portalIcon" className="smallInfoIcon" />{" "}
+        to another. Give it a try!
       </p>
     ),
     winText:
@@ -336,10 +334,9 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Accelerator",
     startingText: (
       <p>
-        Use your <span id="blasterIcon" className="smallInfoIcon" />{" "}
-        wisely. Remember, each{" "}
-        <span id="blasterIcon" className="smallInfoIcon" /> can only be
-        used once!
+        Use your <span id="blasterIcon" className="smallInfoIcon" /> wisely.
+        Remember, each <span id="blasterIcon" className="smallInfoIcon" /> can
+        only be used once!
       </p>
     ),
     winText:
@@ -444,9 +441,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Algorithm",
     startingText: (
       <p>
-        This room has more{" "}
-        <span id="portalIcon" className="smallInfoIcon" /> than you&apos;ve
-        ever faced before. Consider your first move carefully!
+        This room has more <span id="portalIcon" className="smallInfoIcon" />{" "}
+        than you&apos;ve ever faced before. Consider your first move carefully!
       </p>
     ),
     winText: (
@@ -489,9 +485,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Lookout",
     startingText: (
       <p>
-        Push each <span id="civilianIcon" className="smallInfoIcon" />{" "}
-        (crew) to a <span id="podIcon" className="smallInfoIcon" /> (escape
-        pod).
+        Push each <span id="civilianIcon" className="smallInfoIcon" /> (crew) to
+        a <span id="podIcon" className="smallInfoIcon" /> (escape pod).
       </p>
     ),
     winText: (
@@ -513,8 +508,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
       <p>
         From here on out, we&apos;ll need to balance guiding the{" "}
         <span id="civilianIcon" className="smallInfoIcon" /> to{" "}
-        <span id="podIcon" className="smallInfoIcon" /> with other
-        objectives like collecting all the{" "}
+        <span id="podIcon" className="smallInfoIcon" /> with other objectives
+        like collecting all the{" "}
         <span id="powerIcon" className="smallInfoIcon" />.
       </p>
     ),
@@ -530,16 +525,16 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Guard",
     startingText: (
       <p>
-        The <span id="blasterIcon" className="smallInfoIcon" /> is designed
-        to blast slime but not{" "}
-        <span id="civilianIcon" className="smallInfoIcon" />.
+        The <span id="blasterIcon" className="smallInfoIcon" /> is designed to
+        blast slime but not <span id="civilianIcon" className="smallInfoIcon" />
+        .
       </p>
     ),
     winText: (
       <p>
         I wonder if the resonant frequency of the{" "}
-        <span id="blasterIcon" className="smallInfoIcon" /> could be
-        adjusted to work on humans...
+        <span id="blasterIcon" className="smallInfoIcon" /> could be adjusted to
+        work on humans...
       </p>
     ),
     robotStartMood: "happy",
@@ -553,18 +548,16 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Transporter",
     startingText: (
       <p>
-        You can&apos;t push{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> into a{" "}
-        <span id="portalIcon" className="smallInfoIcon" />, but you can
-        push <span id="civilianIcon" className="smallInfoIcon" /> as you
-        exit a <span id="portalIcon" className="smallInfoIcon" />.
+        You can&apos;t push <span id="civilianIcon" className="smallInfoIcon" />{" "}
+        into a <span id="portalIcon" className="smallInfoIcon" />, but you can
+        push <span id="civilianIcon" className="smallInfoIcon" /> as you exit a{" "}
+        <span id="portalIcon" className="smallInfoIcon" />.
       </p>
     ),
     winText: (
       <p>
-        I&apos;m sure that{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> was surprised
-        to see you pop out of the portal right on top of them!
+        I&apos;m sure that <span id="civilianIcon" className="smallInfoIcon" />{" "}
+        was surprised to see you pop out of the portal right on top of them!
       </p>
     ),
     robotStartMood: "happy",
@@ -606,17 +599,16 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Brig",
     startingText: (
       <p>
-        Figure out which <span id="keyIcon" className="smallInfoIcon" /> to
-        grab first in order to herd the{" "}
+        Figure out which <span id="keyIcon" className="smallInfoIcon" /> to grab
+        first in order to herd the{" "}
         <span id="civilianIcon" className="smallInfoIcon" /> to their{" "}
         <span id="podIcon" className="smallInfoIcon" />.
       </p>
     ),
     winText: (
       <p>
-        Even the two locked{" "}
-        <span id="doorIcon" className="smallInfoIcon" /> couldn&apos;t stop
-        us!
+        Even the two locked <span id="doorIcon" className="smallInfoIcon" />{" "}
+        couldn&apos;t stop us!
       </p>
     ),
     robotStartMood: "happy",
@@ -630,8 +622,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Theatre",
     startingText: (
       <p>
-        Gotta line these{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> up!
+        Gotta line these <span id="civilianIcon" className="smallInfoIcon" />{" "}
+        up!
       </p>
     ),
     winText: (
@@ -651,9 +643,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Mess Hall",
     startingText: (
       <p>
-        If you line the{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> up, you can
-        push one of them through a{" "}
+        If you line the <span id="civilianIcon" className="smallInfoIcon" /> up,
+        you can push one of them through a{" "}
         <span id="podIcon" className="smallInfoIcon" />!
       </p>
     ),
@@ -676,11 +667,10 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     ),
     winText: (
       <p>
-        If the <span id="civilianIcon" className="smallInfoIcon" /> scream
-        when you push them toward the{" "}
-        <span id="podIcon" className="smallInfoIcon" />, I&apos;m sure
-        it&apos;s just because they&apos;re so thrilled for you to be helping
-        them...
+        If the <span id="civilianIcon" className="smallInfoIcon" /> scream when
+        you push them toward the <span id="podIcon" className="smallInfoIcon" />
+        , I&apos;m sure it&apos;s just because they&apos;re so thrilled for you
+        to be helping them...
       </p>
     ),
     robotStartMood: "happy",
@@ -694,8 +684,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Research",
     startingText: (
       <p>
-        There is a <span id="civilianIcon" className="smallInfoIcon" />{" "}
-        hiding in the middle of these portals. Go get &apos;em!
+        There is a <span id="civilianIcon" className="smallInfoIcon" /> hiding
+        in the middle of these portals. Go get &apos;em!
       </p>
     ),
     winText:
@@ -711,16 +701,16 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Comms",
     startingText: (
       <p>
-        Do the <span id="civilianIcon" className="smallInfoIcon" /> really
-        think these security terminals will slow us down? Show them your hacking
+        Do the <span id="civilianIcon" className="smallInfoIcon" /> really think
+        these security terminals will slow us down? Show them your hacking
         skills!
       </p>
     ),
     winText: (
       <p>
         It&apos;s almost like the{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> don&apos;t
-        want us to help them.
+        <span id="civilianIcon" className="smallInfoIcon" /> don&apos;t want us
+        to help them.
       </p>
     ),
     robotStartMood: "happy",
@@ -758,8 +748,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     startingText: (
       <p>
         Hmm... just a slight difference in the placement of{" "}
-        <span id="podIcon" className="smallInfoIcon" /> means you&apos;ll
-        have to find an entirely new path.
+        <span id="podIcon" className="smallInfoIcon" /> means you&apos;ll have
+        to find an entirely new path.
       </p>
     ),
     winText:
@@ -813,18 +803,17 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Contamination",
     startingText: (
       <p>
-        Every <span id="civilianIcon" className="smallInfoIcon" /> you
-        pushed into an <span id="podIcon" className="smallInfoIcon" /> is
-        contaminated with your slime. You&apos;ll need to push another{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> to get through
-        this room and stop me, hehe!
+        Every <span id="civilianIcon" className="smallInfoIcon" /> you pushed
+        into an <span id="podIcon" className="smallInfoIcon" /> is contaminated
+        with your slime. You&apos;ll need to push another{" "}
+        <span id="civilianIcon" className="smallInfoIcon" /> to get through this
+        room and stop me, hehe!
       </p>
     ),
     winText: (
       <p>
-        The contaminated{" "}
-        <span id="civilianIcon" className="smallInfoIcon" /> will continue
-        to spread slime across the galaxy!
+        The contaminated <span id="civilianIcon" className="smallInfoIcon" />{" "}
+        will continue to spread slime across the galaxy!
       </p>
     ),
     robotStartMood: "gloating",
@@ -838,11 +827,10 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Feeding The Slime",
     startingText: (
       <p>
-        Each <span id="powerIcon" className="smallInfoIcon" /> feeds the
-        slime and helps it grow. The{" "}
-        <span id="powerIcon" className="smallInfoIcon" /> never powered the
-        exit hatches; I&apos;ve just waited to open the exit hatches until
-        you&apos;ve collected every{" "}
+        Each <span id="powerIcon" className="smallInfoIcon" /> feeds the slime
+        and helps it grow. The <span id="powerIcon" className="smallInfoIcon" />{" "}
+        never powered the exit hatches; I&apos;ve just waited to open the exit
+        hatches until you&apos;ve collected every{" "}
         <span id="powerIcon" className="smallInfoIcon" />.
       </p>
     ),
@@ -859,8 +847,8 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     roomName: "Key Mastery",
     startingText: (
       <p>
-        All these <span id="doorIcon" className="smallInfoIcon" /> should
-        keep you occupied for a long time!
+        All these <span id="doorIcon" className="smallInfoIcon" /> should keep
+        you occupied for a long time!
       </p>
     ),
     winText: "I can't believe you solved that one!",

@@ -24,9 +24,8 @@ export function getIndexBetween({
 }): number {
   if (Math.abs(indexA - indexB) === 2) {
     return 1 + Math.min(indexA, indexB);
-  } 
-    return numColumns + Math.min(indexA, indexB);
-  
+  }
+  return numColumns + Math.min(indexA, indexB);
 }
 
 export function getDirection(
@@ -45,9 +44,10 @@ export function getDirection(
     return "right";
   } else if (diff > 0) {
     return "left";
-  } 
-    throw new Error(`No diff between squares ${square1} and ${square2}`);
-  
+  }
+  throw new Error(
+    `No diff between squares ${String(square1)} and ${String(square2)}`,
+  );
 }
 
 export function getSlimeDirectionForStart(
@@ -82,14 +82,13 @@ export function getSlimeDirectionForPortal({
   if (previousFeature === features.portal) {
     const exitDirection = getDirection(currentSquare, nextSquare, numColumns);
     return `center-${exitDirection}`;
-  } 
-    const enterDirection = getDirection(
-      currentSquare,
-      previousSquare,
-      numColumns,
-    );
-    return `${enterDirection}-center`;
-  
+  }
+  const enterDirection = getDirection(
+    currentSquare,
+    previousSquare,
+    numColumns,
+  );
+  return `${enterDirection}-center`;
 }
 
 export function getStandardSlimeDirection({

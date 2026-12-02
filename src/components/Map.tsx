@@ -34,7 +34,7 @@ function assembleMap(
 
   stationList.push({roomName, puzzleID: puzzleId});
 
-  if (nextPuzzle) {
+  if (nextPuzzle != null) {
     assembleMap(nextPuzzle, mapData);
   }
 
@@ -88,7 +88,7 @@ function TopLevelMapEntry({
           completedLevels={completedLevels}
           campaignIsComplete={campaignIsComplete}
           lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
-         />,
+        />,
       );
     }
   }
@@ -99,18 +99,17 @@ function TopLevelMapEntry({
     <div>
       <button
         className="mapTypeButton textButton"
-        onClick={() => { typeOnDisplay === topLevelKey
+        onClick={() => {
+          typeOnDisplay === topLevelKey
             ? setTypeOnDisplay(null)
-            : setTypeOnDisplay(topLevelKey); }
-        }
+            : setTypeOnDisplay(topLevelKey);
+        }}
         disabled={bonusIsLocked}
       >
         {topLevelKey} Stations
         {bonusIsLocked ? (
           <small>Complete the campaign to unlock the bonus stations</small>
-        ) : (
-          <></>
-        )}
+        ) : null}
       </button>
       {stationElements}
     </div>
@@ -158,7 +157,7 @@ function StationLevelMapEntry({
         campaignIsComplete={campaignIsComplete}
         lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
         isLowestUnsolvedOrLower={index <= lowestUnsolvedIndex}
-       />
+      />
     ));
   }
 
@@ -192,10 +191,11 @@ function StationLevelMapEntry({
       <button
         className="mapStationButton textButton"
         disabled={!stationIsAvailable}
-        onClick={() => { stationOnDisplay === stationName
+        onClick={() => {
+          stationOnDisplay === stationName
             ? setStationOnDisplay(null)
-            : setStationOnDisplay(stationName); }
-        }
+            : setStationOnDisplay(stationName);
+        }}
       >
         {stationName}
         {!stationIsAvailable ? (
@@ -256,9 +256,7 @@ function RoomLevelMapEntry({
       <div>{roomName}</div>
       {!roomIsAvailable ? (
         <small>Complete the earlier levels to unlock this level</small>
-      ) : (
-        <></>
-      )}
+      ) : null}
     </button>
   );
 }
@@ -310,7 +308,7 @@ export default function GameMap({
         completedLevels={completedLevels}
         campaignIsComplete={campaignIsComplete}
         lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
-       />,
+      />,
     );
   }
 
@@ -318,7 +316,9 @@ export default function GameMap({
     <div id="map">
       <div className="sticky">
         <button
-          onClick={() => { setDisplay("game"); }}
+          onClick={() => {
+            setDisplay("game");
+          }}
           className="mapTypeButton textButton"
         >
           Return to current room
@@ -336,9 +336,7 @@ export default function GameMap({
           >
             Go to furthest unlocked room
           </button>
-        ) : (
-          <></>
-        )}
+        ) : null}
       </div>
       {mapElements}
     </div>

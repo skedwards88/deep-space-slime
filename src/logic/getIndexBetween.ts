@@ -14,12 +14,12 @@ export function getIndexBetween({
   // Error if either index is outside of the grid
   if (indexA >= numColumns * numRows) {
     throw new Error(
-      `Input index ${indexA} exceeds the array size ${numColumns * numRows}`,
+      `Input index ${String(indexA)} exceeds the array size ${String(numColumns * numRows)}`,
     );
   }
   if (indexB >= numColumns * numRows) {
     throw new Error(
-      `Input index ${indexB} exceeds the array size ${numColumns * numRows}`,
+      `Input index ${String(indexB)} exceeds the array size ${String(numColumns * numRows)}`,
     );
   }
 

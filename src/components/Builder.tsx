@@ -80,13 +80,16 @@ function BuilderSquare({
     <div
       key={index}
       className={`puzzleSquare ${featureClass}`}
-      onPointerDown={(event) => { handlePointerDown({event, index, feature, dispatchBuilderState}); }
-      }
-      onMouseUp={() => { handleMouseUp(dispatchBuilderState); }}
+      onPointerDown={(event) => {
+        handlePointerDown({event, index, feature, dispatchBuilderState});
+      }}
+      onMouseUp={() => {
+        handleMouseUp(dispatchBuilderState);
+      }}
       onPointerEnter={(event) => {
         handlePointerEnter({event, index, feature, dispatchBuilderState});
       }}
-     />
+    />
   );
 }
 
@@ -121,9 +124,10 @@ export default function Builder({
         className={`builderFeatureButton ${featureClass}${
           feature === builderState.activeFeature ? " active" : ""
         }`}
-        onClick={() => { dispatchBuilderState({action: "selectFeature", newFeature: feature}); }
-        }
-       />
+        onClick={() => {
+          dispatchBuilderState({action: "selectFeature", newFeature: feature});
+        }}
+      />
     );
   });
 
@@ -133,7 +137,7 @@ export default function Builder({
       feature={feature}
       index={index}
       dispatchBuilderState={dispatchBuilderState}
-     />
+    />
   ));
 
   const [nameError, setNameError] = React.useState<string>("");
@@ -142,7 +146,9 @@ export default function Builder({
     <div
       className="App info"
       id="builder"
-      onMouseUp={() => { handleMouseUp(dispatchBuilderState); }}
+      onMouseUp={() => {
+        handleMouseUp(dispatchBuilderState);
+      }}
     >
       <input
         id="location"
@@ -182,14 +188,18 @@ export default function Builder({
           <button
             id="cancelIcon"
             className="controlButton"
-            onClick={() => { dispatchBuilderState({action: "cancelValidation"}); }}
-           />
+            onClick={() => {
+              dispatchBuilderState({action: "cancelValidation"});
+            }}
+          />
         ) : (
           <button
             id="validateIcon"
             className="controlButton"
-            onClick={() => { dispatchBuilderState({action: "validate"}); }}
-           />
+            onClick={() => {
+              dispatchBuilderState({action: "validate"});
+            }}
+          />
         )}
         <button
           id="playIcon"
@@ -206,7 +216,7 @@ export default function Builder({
             });
             setDisplay("game");
           }}
-         />
+        />
 
         {builderState.isValid && allBuilderPaths.length > 0 ? (
           "canShare" in navigator ? (
@@ -222,7 +232,7 @@ export default function Builder({
               className="controlButton"
               buttonText=""
               origin="builder"
-             />
+            />
           ) : (
             <button
               id="shareIcon"
@@ -230,28 +240,28 @@ export default function Builder({
               onClick={() => {
                 setDisplay("customShare");
               }}
-             />
+            />
           )
         ) : (
-          <button
-            id="shareIcon"
-            className="controlButton"
-            disabled
-           />
+          <button id="shareIcon" className="controlButton" disabled />
         )}
 
         <button
           id="eyeIcon"
           disabled={!builderState.isValid}
           className="controlButton"
-          onClick={() => { setDisplay("builderPathfinder"); }}
-         />
+          onClick={() => {
+            setDisplay("builderPathfinder");
+          }}
+        />
 
         <button
           id="returnIcon"
           className="controlButton"
-          onClick={() => { setDisplay("builderOverview"); }}
-         />
+          onClick={() => {
+            setDisplay("builderOverview");
+          }}
+        />
       </div>
 
       <div id="puzzle">{squares}</div>

@@ -14,14 +14,14 @@ export function getNextAdjacentIndex({
   // Error if either index is outside of the grid
   if (index >= numColumns * numRows) {
     throw new Error(
-      `Input index ${index} exceeds the array size ${numColumns * numRows}`,
+      `Input index ${String(index)} exceeds the array size ${String(numColumns * numRows)}`,
     );
   }
   if (adjacentIndex >= numColumns * numRows) {
     throw new Error(
-      `Input index ${adjacentIndex} exceeds the array size ${
-        numColumns * numRows
-      }`,
+      `Input index ${String(adjacentIndex)} exceeds the array size ${String(
+        numColumns * numRows,
+      )}`,
     );
   }
 

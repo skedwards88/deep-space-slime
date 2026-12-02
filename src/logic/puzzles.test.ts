@@ -30,7 +30,7 @@ describe("puzzle validation", () => {
     const allPuzzleIDs = Object.keys(puzzles) as PuzzleId[];
     const pointedPuzzleIDs = allPuzzleIDs.map((id) => puzzles[id].nextPuzzle);
 
-    expect([...pointedPuzzleIDs, firstPuzzleId]).toEqual(
+    expect([...pointedPuzzleIDs, firstPuzzleId]).toStrictEqual(
       expect.arrayContaining(allPuzzleIDs),
     );
     expect(pointedPuzzleIDs).not.toContain(firstPuzzleId);
@@ -54,7 +54,7 @@ describe("puzzle validation", () => {
       const decodedPuzzle = convertStringToPuzzle(puzzleStringWithCivilians);
       const encodedPuzzle = convertPuzzleToString(decodedPuzzle);
 
-      expect(encodedPuzzle).toEqual(puzzleStringWithCivilians);
+      expect(encodedPuzzle).toStrictEqual(puzzleStringWithCivilians);
     }
   });
 
@@ -66,7 +66,7 @@ describe("puzzle validation", () => {
       const numberStarts = puzzleWithCivilians.filter(
         (feature) => feature === features.start,
       ).length;
-      expect(numberStarts).toEqual(1);
+      expect(numberStarts).toStrictEqual(1);
     }
   });
 
@@ -78,7 +78,7 @@ describe("puzzle validation", () => {
       const numberExits = puzzleWithCivilians.filter(
         (feature) => feature === features.exit || feature === features.ship,
       ).length;
-      expect(numberExits).toEqual(1);
+      expect(numberExits).toStrictEqual(1);
     }
   });
 
@@ -90,7 +90,7 @@ describe("puzzle validation", () => {
       const numberPortals = puzzleWithCivilians.filter(
         (feature) => feature === features.portal,
       ).length;
-      expect(numberPortals % 2).toEqual(0);
+      expect(numberPortals % 2).toStrictEqual(0);
     }
   });
 
@@ -151,7 +151,7 @@ describe("puzzle validation", () => {
       const numberKeys = puzzleWithCivilians.filter(
         (feature) => feature === features.key,
       ).length;
-      expect(numberDoors).toEqual(numberKeys);
+      expect(numberDoors).toStrictEqual(numberKeys);
     }
   });
 

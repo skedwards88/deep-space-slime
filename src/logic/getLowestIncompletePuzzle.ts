@@ -7,7 +7,7 @@ export function getLowestIncompletePuzzle(
 ): PuzzleId | undefined {
   let currentPuzzle: PuzzleId | undefined = firstPuzzleId;
 
-  while (currentPuzzle) {
+  while (currentPuzzle != null) {
     const currentPuzzleIsComplete = completedLevels.includes(currentPuzzle);
 
     if (!currentPuzzleIsComplete) {

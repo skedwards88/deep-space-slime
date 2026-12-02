@@ -163,8 +163,8 @@ export function getValidNextIndexes({
       if (
         !path.includes(adjacentIndex) ||
         adjacentIndex === penultimateIndexInPath ||
-        puzzle[adjacentIndex] == features.portal ||
-        puzzle[adjacentIndex] == features.start
+        puzzle[adjacentIndex] === features.portal ||
+        puzzle[adjacentIndex] === features.start
       ) {
         continue;
       }
@@ -183,8 +183,8 @@ export function getValidNextIndexes({
 
       // Can't jump to locked exit
       if (
-        (nextAdjacentFeature == features.exit ||
-          nextAdjacentFeature == features.ship) &&
+        (nextAdjacentFeature === features.exit ||
+          nextAdjacentFeature === features.ship) &&
         !exitUnlockedQ({
           numberCount,
           maxNumber,

@@ -8,7 +8,7 @@ describe("pushCivilians", () => {
       civilians: [1],
     });
 
-    expect(result).toEqual(expect.arrayContaining([2]));
+    expect(result).toStrictEqual(expect.arrayContaining([2]));
   });
 
   test("push one civilian using a blaster", () => {
@@ -18,7 +18,7 @@ describe("pushCivilians", () => {
       civilians: [2],
     });
 
-    expect(result).toEqual(expect.arrayContaining([3]));
+    expect(result).toStrictEqual(expect.arrayContaining([3]));
   });
 
   test("push a chain of civilians", () => {
@@ -28,7 +28,7 @@ describe("pushCivilians", () => {
       civilians: [1, 2],
     });
 
-    expect(result).toEqual(expect.arrayContaining([2, 3]));
+    expect(result).toStrictEqual(expect.arrayContaining([2, 3]));
   });
 
   test("unpushed civilians are not affected", () => {
@@ -38,7 +38,7 @@ describe("pushCivilians", () => {
       civilians: [1, 2, 4],
     });
 
-    expect(result).toEqual(expect.arrayContaining([2, 3, 4]));
+    expect(result).toStrictEqual(expect.arrayContaining([2, 3, 4]));
   });
 
   test("undefined civilians just return undefined", () => {
@@ -58,7 +58,7 @@ describe("pushCivilians", () => {
       civilians: [3, 2, 4],
     });
 
-    expect(result).toEqual(expect.arrayContaining([3, 2, 4]));
+    expect(result).toStrictEqual(expect.arrayContaining([3, 2, 4]));
   });
 });
 
@@ -70,7 +70,7 @@ describe("pushCivilians: pushing will not wrap", () => {
       civilians: [6],
     });
 
-    expect(result).toEqual(expect.arrayContaining([6]));
+    expect(result).toStrictEqual(expect.arrayContaining([6]));
   });
 
   test("CAUTION: Expects civilian push validation to happen before calling; otherwise, can double up civilians", () => {
@@ -80,7 +80,7 @@ describe("pushCivilians: pushing will not wrap", () => {
       civilians: [5, 6],
     });
 
-    expect(result).toEqual(expect.arrayContaining([6, 6]));
+    expect(result).toStrictEqual(expect.arrayContaining([6, 6]));
   });
 
   test("chained push across row", () => {
@@ -90,6 +90,6 @@ describe("pushCivilians: pushing will not wrap", () => {
       civilians: [6, 7, 8],
     });
 
-    expect(result).toEqual(expect.arrayContaining([6, 7, 8]));
+    expect(result).toStrictEqual(expect.arrayContaining([6, 7, 8]));
   });
 });

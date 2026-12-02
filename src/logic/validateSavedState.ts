@@ -74,7 +74,7 @@ function civiliansValidQ(
 
   // false if civilians added or removed during history
   for (const civilians of civilianHistory) {
-    if (civilians.length != civilianHistory[0].length) {
+    if (civilians.length !== civilianHistory[0].length) {
       return false;
     }
   }

@@ -31,7 +31,9 @@ export default function ConfirmDelete({
         </button>
         <button
           className="textButton"
-          onClick={() => { setDisplay("builderOverview"); }}
+          onClick={() => {
+            setDisplay("builderOverview");
+          }}
         >
           No
         </button>

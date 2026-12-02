@@ -21,13 +21,13 @@ export default function Heart({
       <div className="infoText">
         <p>Like this game? Share it with your friends.</p>
         <Share
-            appName={appName}
-            text={shareText}
-            url={url}
-            className="textButton"
-            buttonText="Share"
-            origin="heart"
-           />
+          appName={appName}
+          text={shareText}
+          url={url}
+          className="textButton"
+          buttonText="Share"
+          origin="heart"
+        />
         <hr />
         <p>
           Join our{" "}
@@ -66,7 +66,12 @@ export default function Heart({
         </a>
         <small>tl;dr: We collect anonymous data about game play</small>
       </div>
-      <button className="textButton" onClick={() => { setDisplay("game"); }}>
+      <button
+        className="textButton"
+        onClick={() => {
+          setDisplay("game");
+        }}
+      >
         Close
       </button>
       <small id="rulesVersion">version {packageJson.version}</small>
