@@ -3,7 +3,7 @@
   "displayName": "Deep Space Slime",
   "version": "3.0.54",
   "description": "",
-  "main": "index.js",
+  "main": "index.tsx",
   "scripts": {
     "test": "jest",
     "build": "webpack",
