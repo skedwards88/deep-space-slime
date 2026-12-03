@@ -2,14 +2,15 @@ import "jest-localstorage-mock";
 import {gameInit} from "./gameInit";
 import {getValidNextIndexes} from "./getValidNextIndexes";
 import {getAllValidPaths} from "./getAllValidPaths";
-import {puzzles} from "./puzzles";
+import type {PuzzleId} from "./puzzles";
+import {firstPuzzleId, puzzles} from "./puzzles";
 import * as validateSavedStateModule from "./validateSavedState";
 import {
   convertPuzzleToString,
   convertStringToPuzzle,
 } from "./convertPuzzleString";
-import {features, numColumns, numRows, firstPuzzleId} from "./constants";
-import type {PuzzleId} from "../Types";
+import {numColumns, numRows} from "./constants";
+import {features} from "./features";
 
 const validateSpy = jest.spyOn(validateSavedStateModule, "savedStateValidQ");
 jest.mock("./getValidNextIndexes");

@@ -1,6 +1,6 @@
-import {features} from "./constants";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 import type {ReactNode} from "react";
-import type {PuzzleArray} from "../Types";
 
 export function validateCustomPuzzle({
   puzzleWithCivilians,

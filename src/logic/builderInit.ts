@@ -1,6 +1,18 @@
-import {features, numColumns, numRows} from "./constants";
-import {limitedFeatures, defaultBuilderMessage} from "./constants";
-import type {BuilderState, PuzzleArray} from "../Types";
+import type {ReactNode} from "react";
+import {numColumns, numRows, defaultBuilderMessage} from "./constants";
+import type {FeatureValue, PuzzleArray} from "./features";
+import {features, limitedFeatures} from "./features";
+
+export type BuilderState = {
+  puzzleWithCivilians: PuzzleArray;
+  roomName: string;
+  customIndex: number;
+  activeFeature: FeatureValue;
+  remainingLimitedFeatures: FeatureValue[];
+  message: ReactNode;
+  isValid: boolean;
+  mouseIsActive: boolean;
+};
 
 export function builderInit({
   puzzleWithCivilians,

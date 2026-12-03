@@ -1,7 +1,7 @@
 import {getValidNextIndexes} from "./getValidNextIndexes";
 import {updateStateWithExtension} from "./updateStateWithExtension";
-import {features} from "./constants";
-import type {PuzzleArray} from "../Types";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 
 export function getAllValidPaths({
   puzzle,

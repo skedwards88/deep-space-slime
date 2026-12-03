@@ -1,13 +1,14 @@
 import React from "react";
 import {convertPuzzleToString} from "../logic/convertPuzzleString";
 import {generateSeed} from "../logic/generateSeed";
-import {unlimitedFeatures} from "../logic/constants";
+import type {FeatureValue} from "../logic/features";
+import {unlimitedFeatures} from "../logic/features";
 import {useBuilderContext} from "./BuilderContextProvider";
 import {useGameContext} from "./GameContextProvider";
 import Share from "./Share";
 import type {BuilderPayload} from "../logic/builderReducer";
-import type {DisplayState, FeatureValue} from "../Types";
 import {ROOM_NAME_REGEX} from "../logic/isValidSavedCustomBuild";
+import type {DisplayState} from "./App";
 
 function handlePointerDown({
   event,

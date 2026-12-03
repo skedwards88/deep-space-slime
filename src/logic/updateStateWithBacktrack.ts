@@ -1,6 +1,8 @@
 import {getAdjacentIndexes} from "./getAdjacentIndexes";
-import {features, numColumns, numRows} from "./constants";
-import type {GameState, PuzzleArray} from "../Types";
+import {numColumns, numRows} from "./constants";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
+import type {GameState} from "./gameInit";
 
 // To backtrack:
 // Remove the last index in the path.

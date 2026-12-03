@@ -6,7 +6,7 @@ import {
   convertPuzzleToPuzzleAndCivilians,
   convertPuzzleAndCiviliansToPuzzle,
 } from "./convertPuzzleString";
-import {features} from "./constants";
+import {features} from "./features";
 
 describe("convertPuzzleToString", () => {
   test("converts a puzzle array to a string correctly", () => {

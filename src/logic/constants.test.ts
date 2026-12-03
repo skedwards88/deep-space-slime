@@ -4,7 +4,7 @@ import {
   limitedFeatures,
   unlimitedFeatures,
   excludedFeatures,
-} from "./constants";
+} from "./features";
 
 describe("constants", () => {
   test("featureToLetterLookup should have one entry for each feature in features", () => {

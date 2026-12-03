@@ -1,6 +1,5 @@
-import {puzzles} from "./puzzles";
-import {firstPuzzleId, mapTypes} from "./constants";
-import type {PuzzleId} from "../Types";
+import type {PuzzleId} from "./puzzles";
+import {puzzles, firstPuzzleId, mapTypes} from "./puzzles";
 
 export function campaignIsCompleteQ(completedLevels: PuzzleId[]): boolean {
   let campaignIsComplete = false;

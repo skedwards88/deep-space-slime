@@ -1,6 +1,6 @@
 import {indexesAdjacentQ} from "./indexesAdjacentQ";
-import {features} from "./constants";
-import type {PuzzleArray} from "../Types";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 
 type CardinalDirections = "bottom" | "top" | "left" | "right";
 

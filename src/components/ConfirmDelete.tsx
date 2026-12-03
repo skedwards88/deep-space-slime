@@ -1,5 +1,5 @@
 import {useBuilderContext} from "./BuilderContextProvider";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 export default function ConfirmDelete({
   setDisplay,

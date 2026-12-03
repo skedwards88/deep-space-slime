@@ -1,7 +1,9 @@
+import type {BuilderState} from "./builderInit";
 import {builderInit} from "./builderInit";
 import {validateCustomPuzzle} from "./validateCustomPuzzle";
-import {limitedFeatures, features, defaultBuilderMessage} from "./constants";
-import type {BuilderState, FeatureValue, PuzzleArray} from "../Types";
+import {defaultBuilderMessage} from "./constants";
+import type {FeatureValue, PuzzleArray} from "./features";
+import {limitedFeatures, features} from "./features";
 
 export type BuilderPayload =
   | {action: "selectFeature"; newFeature: FeatureValue}

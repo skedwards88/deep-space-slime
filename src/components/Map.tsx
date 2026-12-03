@@ -1,14 +1,11 @@
 import React from "react";
+import type {PuzzleId, PuzzleType} from "../logic/puzzles";
 import {puzzles} from "../logic/puzzles";
 import {useGameContext} from "./GameContextProvider";
 import {getLowestIncompletePuzzle} from "../logic/getLowestIncompletePuzzle";
 import {campaignIsCompleteQ} from "../logic/campaignIsCompleteQ";
-import {
-  firstPuzzleId,
-  lastCampaignPuzzleId,
-  mapTypes,
-} from "../logic/constants";
-import type {DisplayState, PuzzleId, PuzzleType} from "../Types";
+import {firstPuzzleId, lastCampaignPuzzleId, mapTypes} from "../logic/puzzles";
+import type {DisplayState} from "./App";
 import type {GamePayload} from "../logic/gameReducer";
 
 function assembleMap(

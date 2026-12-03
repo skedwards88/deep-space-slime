@@ -1,6 +1,7 @@
 import {civilianPushValidQ} from "./civilianPushValidQ";
-import {features, numColumns, numRows} from "./constants";
-import type {PuzzleArray} from "../Types";
+import {numColumns, numRows} from "./constants";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 
 const allBasicPuzzle: PuzzleArray = Array.from(
   {length: numColumns * numRows},

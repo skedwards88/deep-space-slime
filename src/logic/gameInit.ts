@@ -1,5 +1,7 @@
+import type {ReactNode} from "react";
 import {getValidNextIndexes} from "./getValidNextIndexes";
-import {puzzles} from "./puzzles";
+import type {PuzzleId, RobotMood} from "./puzzles";
+import {puzzles, firstPuzzleId} from "./puzzles";
 import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
 import {validateCustomPuzzle} from "./validateCustomPuzzle";
 import {
@@ -7,17 +9,41 @@ import {
   convertPuzzleAndCiviliansToPuzzle,
 } from "./convertPuzzleString";
 import {
-  features,
   numColumns,
   numRows,
-  firstPuzzleId,
   customStationName,
   customWinText,
   customStartingText,
   customRobotMood,
 } from "./constants";
-import type {GameState, PreInitGameState, PuzzleId} from "../Types";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
+
+type PreInitGameState = {
+  isCustom: boolean;
+  customIndex?: number | undefined;
+  puzzleID: PuzzleId | "custom";
+  station: string;
+  roomName: string;
+  startingText: ReactNode;
+  winText: ReactNode;
+  robotStartMood: RobotMood;
+  robotEndMood: RobotMood;
+  puzzle: PuzzleArray;
+  civilianHistory: number[][];
+};
+
+export type GameState = PreInitGameState & {
+  powerCount: number;
+  keyCount: number;
+  blasterCount: number;
+  numberCount: number;
+  maxNumber: number;
+  validNextIndexes: number[];
+  path: number[];
+  mouseIsActive: boolean;
+};
 
 function customInit({
   useSaved,

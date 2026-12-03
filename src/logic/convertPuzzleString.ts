@@ -1,5 +1,5 @@
-import {featureToLetterLookup, features} from "./constants";
-import type {FeatureValue, PuzzleArray} from "../Types";
+import type {FeatureValue, PuzzleArray} from "./features";
+import {featureToLetterLookup, features} from "./features";
 
 const letterToFeatureLookup = Object.fromEntries(
   Object.entries(featureToLetterLookup).map(([feature, letter]) => [

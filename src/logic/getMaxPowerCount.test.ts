@@ -1,5 +1,5 @@
 import {getMaxPowerCount} from "./getMaxPowerCount";
-import {features} from "./constants";
+import {features} from "./features";
 
 const puzzleWithZeroPowers = [
   features.outer,

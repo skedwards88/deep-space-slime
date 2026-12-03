@@ -1,4 +1,4 @@
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 import {useGameContext} from "./GameContextProvider";
 
 export default function ConfirmReset({

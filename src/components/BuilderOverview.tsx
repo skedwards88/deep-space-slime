@@ -1,7 +1,7 @@
 import type {BuilderPayload} from "../logic/builderReducer";
 import {convertStringToPuzzle} from "../logic/convertPuzzleString";
 import {generateSeed} from "../logic/generateSeed";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 import {useBuilderContext} from "./BuilderContextProvider";
 import type {SavedCustomBuildType} from "./BuilderContextProvider";
 import {useShareContext} from "./ShareContextProvider";

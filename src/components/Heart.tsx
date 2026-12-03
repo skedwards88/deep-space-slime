@@ -1,6 +1,6 @@
 import Share from "./Share";
 import packageJson from "../../package.json";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 export default function Heart({
   setDisplay,

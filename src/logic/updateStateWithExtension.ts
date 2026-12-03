@@ -1,7 +1,9 @@
 import {getAdjacentIndexes} from "./getAdjacentIndexes";
-import {features, numColumns, numRows} from "./constants";
+import {numColumns, numRows} from "./constants";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 import {pushCivilians} from "./pushCivilians";
-import type {GameState, PuzzleArray} from "../Types";
+import type {GameState} from "./gameInit";
 
 type PathState = {
   civilianHistory: number[][];

@@ -1,6 +1,5 @@
-import {puzzles} from "./puzzles";
-import {firstPuzzleId} from "./constants";
-import type {PuzzleId} from "../Types";
+import type {PuzzleId} from "./puzzles";
+import {puzzles, firstPuzzleId} from "./puzzles";
 
 export function getLowestIncompletePuzzle(
   completedLevels: PuzzleId[],
@@ -17,6 +16,6 @@ export function getLowestIncompletePuzzle(
     currentPuzzle = puzzles[currentPuzzle].nextPuzzle;
   }
 
-  // If made it all the way through without finding and incomplete room, return undefined
+  // If made it all the way through without finding an incomplete room, return undefined
   return;
 }

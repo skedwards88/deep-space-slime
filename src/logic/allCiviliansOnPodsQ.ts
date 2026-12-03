@@ -1,5 +1,5 @@
-import {features} from "./constants";
-import type {PuzzleArray} from "../Types";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 
 export function allCiviliansOnPodsQ(
   puzzle: PuzzleArray,

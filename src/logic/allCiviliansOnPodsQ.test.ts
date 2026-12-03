@@ -1,5 +1,5 @@
 import {allCiviliansOnPodsQ} from "./allCiviliansOnPodsQ";
-import {features} from "./constants";
+import {features} from "./features";
 
 describe("allCiviliansOnPodsQ", () => {
   test("returns true if all civilian indexes are on a pod", () => {

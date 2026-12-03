@@ -1,6 +1,6 @@
 import {allCiviliansOnPodsQ} from "./allCiviliansOnPodsQ";
+import type {PuzzleArray} from "./features";
 import {getMaxPowerCount} from "./getMaxPowerCount";
-import type {PuzzleArray} from "../Types";
 
 export function exitUnlockedQ({
   numberCount,

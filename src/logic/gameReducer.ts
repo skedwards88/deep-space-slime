@@ -1,3 +1,4 @@
+import type {GameState} from "./gameInit";
 import {gameInit} from "./gameInit";
 import {updateStateWithBacktrack} from "./updateStateWithBacktrack";
 import {updateStateWithExtension} from "./updateStateWithExtension";
@@ -5,12 +6,12 @@ import {getValidNextIndexes} from "./getValidNextIndexes";
 import {
   customRobotMood,
   customStartingText,
-  features,
   numColumns,
   numRows,
 } from "./constants";
-import type {GameState, PuzzleId, RobotMood} from "../Types";
+import {features} from "./features";
 import type {ReactNode} from "react";
+import type {PuzzleId, RobotMood} from "./puzzles";
 
 export type GamePayload =
   | {action: "modifyPath"; index: number}

@@ -2,7 +2,7 @@ import {useState, useEffect} from "react";
 import Share from "./Share";
 import ControlBar from "./ControlBar";
 import {useGameContext} from "./GameContextProvider";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 export default function CampaignOver({
   setDisplay,

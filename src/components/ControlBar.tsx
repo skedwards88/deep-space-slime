@@ -3,7 +3,7 @@ import Audio from "./Audio";
 import {useGameContext} from "./GameContextProvider";
 import {campaignIsCompleteQ} from "../logic/campaignIsCompleteQ";
 import {isRunningStandalone} from "@skedwards88/shared-components/src/logic/isRunningStandalone";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 function ControlBar({
   setDisplay,

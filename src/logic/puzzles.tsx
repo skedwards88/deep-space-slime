@@ -1,6 +1,44 @@
-import type {PuzzleId, PuzzleMetadata} from "../Types";
+import type {ReactNode} from "react";
 
-export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
+export const firstPuzzleId: PuzzleId = "campaign/stasis_bay/stasis_pod";
+
+export const lastCampaignPuzzleId: PuzzleId = "campaign/core/docking_bay";
+
+export const mapTypes = {
+  campaign: "Campaign",
+  bonus: "Bonus",
+};
+
+export type RobotMood =
+  | "happy"
+  | "gloating"
+  | "sinister"
+  | "glitchy-sinister"
+  | "glitchy-happy"
+  | "error-sinister";
+
+export type PuzzleType = "Campaign" | "Bonus";
+
+export type PuzzleMetadata<PuzzleId extends string = string> = {
+  station: string;
+  roomName: string;
+  startingText: ReactNode;
+  winText: ReactNode;
+  robotStartMood: RobotMood;
+  robotEndMood: RobotMood;
+  puzzleStringWithCivilians: string;
+  type: PuzzleType;
+  nextPuzzle?: PuzzleId;
+};
+
+// Helper to avoid circular typing references and make errors on the nextPuzzle field in the puzzles lookup more traceable
+function definePuzzles<
+  const T extends Record<string, PuzzleMetadata<Extract<keyof T, string>>>,
+>(puzzles: T): T {
+  return puzzles;
+}
+
+const puzzlesDefined = definePuzzles({
   "campaign/stasis_bay/stasis_pod": {
     station: "Stasis Bay",
     roomName: "Stasis Pod",
@@ -2626,4 +2664,11 @@ export const puzzles: Record<PuzzleId, PuzzleMetadata> = {
     puzzleStringWithCivilians: "9BEB3FBPBB1BD1F1KBPBFJFBPBB1F1BB1BBPBB3BSB9",
     type: "Bonus",
   },
-};
+});
+
+export type PuzzleId = keyof typeof puzzlesDefined;
+
+export const puzzles: Record<
+  PuzzleId,
+  PuzzleMetadata<PuzzleId>
+> = puzzlesDefined;

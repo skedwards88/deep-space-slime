@@ -3,17 +3,16 @@ import {
   convertStringToPuzzle,
   convertPuzzleToPuzzleAndCivilians,
 } from "./convertPuzzleString";
-import {puzzles} from "./puzzles";
+import type {PuzzleId} from "./puzzles";
 import {
-  features,
-  numColumns,
-  numRows,
+  puzzles,
   firstPuzzleId,
   mapTypes,
   lastCampaignPuzzleId,
-} from "./constants";
+} from "./puzzles";
+import {numColumns, numRows} from "./constants";
+import {features} from "./features";
 import {getAllValidPaths} from "./getAllValidPaths";
-import type {PuzzleId} from "../Types";
 
 describe("puzzle validation", () => {
   let anyTestFailed = false;

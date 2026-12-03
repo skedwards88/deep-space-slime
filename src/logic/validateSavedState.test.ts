@@ -1,8 +1,10 @@
 import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
+import type {PuzzleId, PuzzleMetadata} from "./puzzles";
 import {puzzles} from "./puzzles";
-import {features} from "./constants";
+import type {FeatureValue} from "./features";
+import {features} from "./features";
 import {convertStringToPuzzle} from "./convertPuzzleString";
-import type {FeatureValue, GameState, PuzzleId, PuzzleMetadata} from "../Types";
+import type {GameState} from "./gameInit";
 
 jest.mock("./puzzles", () => ({
   puzzles: {

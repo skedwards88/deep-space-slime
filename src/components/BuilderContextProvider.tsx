@@ -14,7 +14,6 @@ import {
   convertPuzzleToString,
   convertPuzzleToPuzzleAndCivilians,
 } from "../logic/convertPuzzleString";
-import type {BuilderState} from "../Types";
 import {
   getFromStorage,
   saveToStorage,
@@ -22,6 +21,7 @@ import {
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
 import {isArrayOf} from "@skedwards88/shared-components/src/logic/validators";
 import {isValidSavedCustomBuild} from "../logic/isValidSavedCustomBuild";
+import type {BuilderState} from "../logic/builderInit";
 
 export type SavedCustomBuildType = [
   roomName: string,

@@ -1,17 +1,14 @@
+import type {PuzzleId} from "./puzzles";
 import {puzzles} from "./puzzles";
-import {
-  features,
-  numColumns,
-  numRows,
-  civilianForbiddenFeatures,
-} from "./constants";
+import {numColumns, numRows} from "./constants";
+import type {FeatureValue, PuzzleArray} from "./features";
+import {features, civilianForbiddenFeatures} from "./features";
 import {arraysMatchQ} from "@skedwards88/word_logic";
 import {
   convertPuzzleAndCiviliansToPuzzle,
   convertStringToPuzzle,
   convertStringToPuzzleAndCivilians,
 } from "./convertPuzzleString";
-import type {FeatureValue, GameState, PuzzleArray, PuzzleId} from "../Types";
 import type {Validators} from "@skedwards88/shared-components/src/logic/validators";
 import {
   isArrayOf,
@@ -19,6 +16,7 @@ import {
   isNonNegativeInteger,
   validateObject,
 } from "@skedwards88/shared-components/src/logic/validators";
+import type {GameState} from "./gameInit";
 
 export function isPuzzleId(input: unknown): input is PuzzleId {
   return typeof input === "string" && Object.hasOwn(puzzles, input);

@@ -1,6 +1,7 @@
-import {numColumns, numRows, civilianForbiddenFeatures} from "./constants";
+import {numColumns, numRows} from "./constants";
+import type {FeatureValue, PuzzleArray} from "./features";
+import {civilianForbiddenFeatures} from "./features";
 import {getNextAdjacentIndex} from "./getNextAdjacentIndex";
-import type {FeatureValue, PuzzleArray} from "../Types";
 
 export function civilianPushValidQ({
   pushedCivilian,

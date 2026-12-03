@@ -1,7 +1,7 @@
 import {useGameContext} from "./GameContextProvider";
 import {puzzles} from "../logic/puzzles";
-import {firstPuzzleId, mapTypes} from "../logic/constants";
-import type {DisplayState} from "../Types";
+import {firstPuzzleId, mapTypes} from "../logic/puzzles";
+import type {DisplayState} from "./App";
 
 function getNumberOfCampaignLevels(): number {
   let reachedEndOfCampaign = false;

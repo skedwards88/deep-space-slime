@@ -19,7 +19,25 @@ import CustomShare from "./CustomShare";
 import musicFile from "../music/compressed.mp3";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 import StationIntro from "./StationIntro";
-import type {DisplayState} from "../Types";
+
+export type DisplayState =
+  | "blasterExplanation"
+  | "builder"
+  | "builderLocked"
+  | "builderOverview"
+  | "builderPathfinder"
+  | "campaignOver"
+  | "confirmDelete"
+  | "confirmReset"
+  | "customShare"
+  | "game"
+  | "heart"
+  | "installOverview"
+  | "keyExplanation"
+  | "map"
+  | "powerExplanation"
+  | "pwaInstall"
+  | "stationIntro";
 
 export default function App(): React.JSX.Element {
   const {userId, sessionId} = useMetadataContext();

@@ -1,14 +1,11 @@
 import React from "react";
 import {getSlimeDirections} from "../logic/getSlimeDirection";
 import type {AllDirections} from "../logic/getSlimeDirection";
-import {
-  features,
-  numColumns,
-  numRows,
-  customStationName,
-} from "../logic/constants";
+import {numColumns, numRows, customStationName} from "../logic/constants";
+import type {FeatureValue} from "../logic/features";
+import {features} from "../logic/features";
 import {useBuilderContext} from "./BuilderContextProvider";
-import type {DisplayState, FeatureValue} from "../Types";
+import type {DisplayState} from "./App";
 
 function PuzzleSquare({
   feature,

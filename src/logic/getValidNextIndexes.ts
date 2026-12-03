@@ -1,9 +1,9 @@
 import {getAdjacentIndexes} from "./getAdjacentIndexes";
 import {getNextAdjacentIndex} from "./getNextAdjacentIndex";
-import {features} from "./constants";
+import type {PuzzleArray} from "./features";
+import {features} from "./features";
 import {civilianPushValidQ} from "./civilianPushValidQ";
 import {exitUnlockedQ} from "./exitUnlockedQ";
-import type {PuzzleArray} from "../Types";
 
 export function getValidNextIndexes({
   path,

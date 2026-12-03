@@ -1,5 +1,5 @@
+import type {PuzzleArray} from "../logic/features";
 import {getAllValidPaths} from "../logic/getAllValidPaths";
-import type {PuzzleArray} from "../Types";
 
 type WorkerRequest = {
   puzzle: PuzzleArray;

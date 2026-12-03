@@ -1,7 +1,8 @@
 import React from "react";
 import type {ReactNode} from "react";
 import ControlBar from "./ControlBar";
-import {puzzles} from "../logic/puzzles";
+import type {PuzzleId, RobotMood} from "../logic/puzzles";
+import {mapTypes, puzzles} from "../logic/puzzles";
 import {getSlimeDirections} from "../logic/getSlimeDirection";
 import type {AllDirections} from "../logic/getSlimeDirection";
 import {generateSeed} from "../logic/generateSeed";
@@ -10,13 +11,13 @@ import {
   convertPuzzleAndCiviliansToString,
 } from "../logic/convertPuzzleString";
 import {
-  features,
   numColumns,
   numRows,
-  mapTypes,
   customStartingText,
   customRobotMood,
 } from "../logic/constants";
+import type {FeatureValue, PuzzleArray} from "../logic/features";
+import {features} from "../logic/features";
 import Share from "./Share";
 import {useGameContext} from "./GameContextProvider";
 import {useBuilderContext} from "./BuilderContextProvider";
@@ -28,16 +29,10 @@ import {exitUnlockedQ} from "../logic/exitUnlockedQ";
 import {stationIntros} from "../logic/stationIntros";
 import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
-import type {
-  DisplayState,
-  FeatureValue,
-  GameState,
-  PuzzleArray,
-  PuzzleId,
-  RobotMood,
-} from "../Types";
 import type {GamePayload} from "../logic/gameReducer";
 import type {BuilderPayload} from "../logic/builderReducer";
+import type {GameState} from "../logic/gameInit";
+import type {DisplayState} from "./App";
 
 function isAtEndOfCampaign(puzzleID: PuzzleId): boolean {
   const nextPuzzleID = puzzles[puzzleID].nextPuzzle;

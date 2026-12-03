@@ -1,7 +1,7 @@
 import ControlBar from "./ControlBar";
 import {useGameContext} from "./GameContextProvider";
 import {stationIntros} from "../logic/stationIntros";
-import type {DisplayState} from "../Types";
+import type {DisplayState} from "./App";
 
 function StationIntro({
   setDisplay,

@@ -1,10 +1,11 @@
 import {indexesAdjacentQ} from "./indexesAdjacentQ";
-import {features, numColumns, numRows} from "./constants";
+import {numColumns, numRows} from "./constants";
+import {features} from "./features";
 import {allCiviliansOnPodsQ} from "./allCiviliansOnPodsQ";
 import {civilianPushValidQ} from "./civilianPushValidQ";
 import {getMaxPowerCount} from "./getMaxPowerCount";
-import type {GameState} from "../Types";
 import type {ReactNode} from "react";
+import type {GameState} from "./gameInit";
 
 export function getReasonForMoveInvalidity({
   index,
