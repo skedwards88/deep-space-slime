@@ -1,8 +1,4 @@
-import {
-  hasIsCustom,
-  hasPuzzleID,
-  savedStateValidQ,
-} from "./validateSavedState";
+import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
 import {puzzles} from "./puzzles";
 import {features} from "./constants";
 import {convertStringToPuzzle} from "./convertPuzzleString";

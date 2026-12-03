@@ -40,14 +40,12 @@ import type {GamePayload} from "../logic/gameReducer";
 import type {BuilderPayload} from "../logic/builderReducer";
 
 function isAtEndOfCampaign(puzzleID: PuzzleId): boolean {
-  const nextPuzzleID = puzzles[puzzleID]?.nextPuzzle;
+  const nextPuzzleID = puzzles[puzzleID].nextPuzzle;
 
-  const nextPuzzleExists = nextPuzzleID && nextPuzzleID in puzzles;
-
-  const currentPuzzleIsCampaign = puzzles[puzzleID]?.type === mapTypes.campaign;
+  const currentPuzzleIsCampaign = puzzles[puzzleID].type === mapTypes.campaign;
 
   const nextPuzzleIsCampaign =
-    nextPuzzleExists &&
+    nextPuzzleID != null &&
     currentPuzzleIsCampaign &&
     puzzles[nextPuzzleID].type === mapTypes.campaign;
 
@@ -330,7 +328,7 @@ function PuzzleSquare({
       key={index}
       className={`puzzleSquare ${featureClass} ${current ? "person" : ""} ${
         visited ? "visited" : ""
-      } ${direction ? direction : ""} ${validNext ? "validNext" : ""} ${
+      } ${direction ?? ""} ${validNext ? "validNext" : ""} ${
         index === hintIndex ? "hint" : ""
       }${index === errorIndex ? "error" : ""} ${hasCivilian ? "civilian" : ""}`}
       {...(feature !== features.outer && {
@@ -382,7 +380,7 @@ function PuzzleSquare({
   );
 }
 
-function PuzzleSolvedButtons({
+function NonCustomPuzzleSolvedButtons({
   puzzleID,
   dispatchGameState,
   setHintWaitIsOver,
@@ -397,16 +395,16 @@ function PuzzleSolvedButtons({
   setRobotMoodOverride: React.Dispatch<React.SetStateAction<RobotMood | null>>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
-  const nextPuzzleID = puzzles[puzzleID]?.nextPuzzle;
+  const nextPuzzleID = puzzles[puzzleID].nextPuzzle;
 
   let nextLevelButton;
   // If this was the last puzzle in a bonus station,
   // or the last puzzle ever,
   // return to map
   if (
-    !nextPuzzleID ||
+    nextPuzzleID == null ||
     (puzzles[puzzleID].type === mapTypes.bonus &&
-      puzzles[nextPuzzleID]?.station !== puzzles[puzzleID]?.station)
+      puzzles[nextPuzzleID].station !== puzzles[puzzleID].station)
   ) {
     nextLevelButton = (
       <button
@@ -423,17 +421,23 @@ function PuzzleSolvedButtons({
     const isEnteringNewCampaignStation =
       puzzles[puzzleID].type === mapTypes.campaign &&
       puzzles[nextPuzzleID].type === mapTypes.campaign &&
-      puzzles[nextPuzzleID]?.station !== puzzles[puzzleID]?.station;
+      puzzles[nextPuzzleID].station !== puzzles[puzzleID].station;
 
     const isEnteringFirstBonusStation =
       puzzles[puzzleID].type === mapTypes.campaign &&
       puzzles[nextPuzzleID].type === mapTypes.bonus;
 
-    const buttonText = isEnteringNewCampaignStation
-      ? "Next Station"
-      : isEnteringFirstBonusStation
-        ? "First Bonus Level"
-        : "Next Level";
+    const buttonText = ((): string => {
+      if (isEnteringNewCampaignStation) {
+        return "Next Station";
+      }
+
+      if (isEnteringFirstBonusStation) {
+        return "First Bonus Level";
+      }
+
+      return "Next Level";
+    })();
 
     nextLevelButton = (
       <button
@@ -445,7 +449,7 @@ function PuzzleSolvedButtons({
           dispatchGameState({action: "newGame", puzzleID: nextPuzzleID});
           if (
             isEnteringNewCampaignStation &&
-            stationIntros[puzzles[nextPuzzleID]?.station]
+            stationIntros[puzzles[nextPuzzleID].station]
           ) {
             setDisplay("stationIntro");
           }
@@ -634,7 +638,7 @@ function Game({
   const isInPortal = gameState.puzzle[lastIndexInPath] === features.portal;
   const squares = gameState.puzzle.map((feature, index) => (
     <PuzzleSquare
-      key={index}
+      key={`${String(index)}-${feature}`}
       feature={feature}
       index={index}
       visited={path.includes(index) && lastIndexInPath !== index}
@@ -746,6 +750,43 @@ function Game({
     !isAtExit &&
     hintIndex === null;
 
+  const featuresSolvedBar = ((): React.JSX.Element => {
+    if (gameState.isCustom && (isAtExit || isAtStart)) {
+      return (
+        <CustomPuzzleSolvedButtons
+          puzzle={gameState.puzzle}
+          startingCivilians={gameState.civilianHistory[0]}
+          setDisplay={setDisplay}
+          roomName={gameState.roomName}
+          dispatchBuilderState={dispatchBuilderState}
+          customIndex={gameState.customIndex ?? savedCustomBuilds.length}
+        />
+      );
+    }
+
+    if (isAtExit && gameState.puzzleID !== "custom") {
+      // this is redundant with the isCustom check but it feels safer than type casting
+      return (
+        <NonCustomPuzzleSolvedButtons
+          puzzleID={gameState.puzzleID}
+          dispatchGameState={dispatchGameState}
+          setHintWaitIsOver={setHintWaitIsOver}
+          setMessageOverride={setMessageOverride}
+          setRobotMoodOverride={setRobotMoodOverride}
+          setDisplay={setDisplay}
+        />
+      );
+    }
+
+    return (
+      <div id="acquiredFeatures">
+        {powers}
+        {keys}
+        {blasters}
+      </div>
+    );
+  })();
+
   return (
     <div
       id="game"
@@ -759,7 +800,7 @@ function Game({
 
       <div
         id="botFace"
-        className={`${robotMoodOverride || gameState.robotStartMood}${
+        className={`${robotMoodOverride ?? gameState.robotStartMood}${
           isTimeToShowAHint ? " idea" : ""
         }`}
         onClick={
@@ -815,31 +856,7 @@ function Game({
         </div>
       )}
 
-      {gameState.isCustom && (isAtExit || isAtStart) ? (
-        <CustomPuzzleSolvedButtons
-          puzzle={gameState.puzzle}
-          startingCivilians={gameState.civilianHistory[0]}
-          setDisplay={setDisplay}
-          roomName={gameState.roomName}
-          dispatchBuilderState={dispatchBuilderState}
-          customIndex={gameState.customIndex ?? savedCustomBuilds.length}
-        />
-      ) : isAtExit && gameState.puzzleID !== "custom" ? ( // this is redundant with the isCustom check but it feels safer than type casting
-        <PuzzleSolvedButtons
-          puzzleID={gameState.puzzleID}
-          dispatchGameState={dispatchGameState}
-          setHintWaitIsOver={setHintWaitIsOver}
-          setMessageOverride={setMessageOverride}
-          setRobotMoodOverride={setRobotMoodOverride}
-          setDisplay={setDisplay}
-        />
-      ) : (
-        <div id="acquiredFeatures">
-          {powers}
-          {keys}
-          {blasters}
-        </div>
-      )}
+      {featuresSolvedBar}
 
       <div id="puzzle">{squares}</div>
     </div>

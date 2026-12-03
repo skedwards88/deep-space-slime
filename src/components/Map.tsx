@@ -18,7 +18,14 @@ function assembleMap(
     Map<string, {roomName: string; puzzleID: PuzzleId}[]>
   >(),
 ): Map<PuzzleType, Map<string, {roomName: string; puzzleID: PuzzleId}[]>> {
-  const {type, station, roomName, nextPuzzle} = puzzles[puzzleId];
+  const puzzle = puzzles[puzzleId];
+
+  // should never get hit but is required for TS
+  if (puzzle == null) {
+    throw new Error("Puzzle not found");
+  }
+
+  const {type, station, roomName, nextPuzzle} = puzzle;
 
   let typeMap = mapData.get(type);
   if (!typeMap) {
@@ -100,9 +107,11 @@ function TopLevelMapEntry({
       <button
         className="mapTypeButton textButton"
         onClick={() => {
-          typeOnDisplay === topLevelKey
-            ? setTypeOnDisplay(null)
-            : setTypeOnDisplay(topLevelKey);
+          if (typeOnDisplay === topLevelKey) {
+            setTypeOnDisplay(null);
+          } else {
+            setTypeOnDisplay(topLevelKey);
+          }
         }}
         disabled={bonusIsLocked}
       >
@@ -148,7 +157,7 @@ function StationLevelMapEntry({
 
     roomElements = roomDatas.map((roomData, index) => (
       <RoomLevelMapEntry
-        key={`${stationName}-${index}`}
+        key={`${stationName}-${roomData.roomName}`}
         roomName={roomData.roomName}
         puzzleID={roomData.puzzleID}
         setDisplay={setDisplay}
@@ -192,9 +201,11 @@ function StationLevelMapEntry({
         className="mapStationButton textButton"
         disabled={!stationIsAvailable}
         onClick={() => {
-          stationOnDisplay === stationName
-            ? setStationOnDisplay(null)
-            : setStationOnDisplay(stationName);
+          if (stationOnDisplay === stationName) {
+            setStationOnDisplay(null);
+          } else {
+            setStationOnDisplay(stationName);
+          }
         }}
       >
         {stationName}
@@ -271,7 +282,7 @@ export default function GameMap({
   // If current station is custom, then the map will be fully collapsed
   const currentStation = gameState.station;
   const currentStationType =
-    gameState.puzzleID === "custom" ? null : puzzles[gameState.puzzleID]?.type;
+    gameState.puzzleID === "custom" ? null : puzzles[gameState.puzzleID].type;
 
   const [stationOnDisplay, setStationOnDisplay] = React.useState<string | null>(
     currentStation,
@@ -323,7 +334,7 @@ export default function GameMap({
         >
           Return to current room
         </button>
-        {lowestUnsolvedCampaignRoom ? (
+        {lowestUnsolvedCampaignRoom != null ? (
           <button
             onClick={() => {
               dispatchGameState({

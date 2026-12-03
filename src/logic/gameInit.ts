@@ -1,10 +1,6 @@
 import {getValidNextIndexes} from "./getValidNextIndexes";
 import {puzzles} from "./puzzles";
-import {
-  hasIsCustom,
-  hasPuzzleID,
-  savedStateValidQ,
-} from "./validateSavedState";
+import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
 import {validateCustomPuzzle} from "./validateCustomPuzzle";
 import {
   convertStringToPuzzleAndCivilians,
@@ -56,12 +52,13 @@ function customInit({
   let customEncodedPuzzle;
   let puzzle;
   let startingCivilians;
+  let resolvedCustomSeed = customSeed;
   try {
-    if (!customSeed.startsWith("custom-")) {
+    if (!resolvedCustomSeed.startsWith("custom-")) {
       throw new Error("Custom seed did not start with 'custom-'");
     }
-    customSeed = customSeed.substring("custom-".length);
-    [customName, customEncodedPuzzle] = customSeed.split("_");
+    resolvedCustomSeed = resolvedCustomSeed.substring("custom-".length);
+    [customName, customEncodedPuzzle] = resolvedCustomSeed.split("_");
     customName = customName.replaceAll("+", " ");
     [puzzle, startingCivilians] =
       convertStringToPuzzleAndCivilians(customEncodedPuzzle);
@@ -119,11 +116,13 @@ function nonCustomInit({
   useSaved: boolean;
   puzzleID?: PuzzleId | undefined;
 }): PreInitGameState | GameState {
-  if (!puzzleID || !(puzzleID in puzzles)) {
-    puzzleID = firstPuzzleId;
+  let resolvedPuzzleID = puzzleID;
+
+  if (resolvedPuzzleID == null || !(resolvedPuzzleID in puzzles)) {
+    resolvedPuzzleID = firstPuzzleId;
   }
 
-  let puzzleData = puzzles[puzzleID];
+  let puzzleData = puzzles[resolvedPuzzleID];
 
   // Return the saved state if we can
   const savedState = useSaved
@@ -157,7 +156,7 @@ function nonCustomInit({
     if (savedId != null) {
       try {
         puzzleData = puzzles[savedId];
-        puzzleID = savedId;
+        resolvedPuzzleID = savedId;
       } catch (error) {
         console.warn(error);
       }
@@ -169,7 +168,7 @@ function nonCustomInit({
   );
   return {
     isCustom: false,
-    puzzleID,
+    puzzleID: resolvedPuzzleID,
     station: puzzleData.station,
     roomName: puzzleData.roomName,
     startingText: puzzleData.startingText,
@@ -228,7 +227,7 @@ export function gameInit({
     : false;
 
   const baseState =
-    (isCustom || savedIsCustom) && customSeed
+    (isCustom || savedIsCustom) && customSeed != null
       ? customInit({useSaved, customSeed, customIndex})
       : nonCustomInit({useSaved, puzzleID});
 

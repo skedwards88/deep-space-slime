@@ -41,14 +41,14 @@ describe("pushCivilians", () => {
     expect(result).toStrictEqual(expect.arrayContaining([2, 3, 4]));
   });
 
-  test("undefined civilians just return undefined", () => {
-    // @ts-expect-error intentionally testing invalid input
+  test("empty civilians just return empty array", () => {
     const result = pushCivilians({
       pushedFrom: 0,
       pushedCivilian: 1,
+      civilians: [],
     });
 
-    expect(result).toBe(undefined);
+    expect(result).toStrictEqual([]);
   });
 
   test("returns original civilians if none in push range", () => {

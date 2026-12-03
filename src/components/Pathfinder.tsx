@@ -36,7 +36,7 @@ function PuzzleSquare({
       key={index}
       className={`puzzleSquare ${featureClass} ${current ? "person" : ""} ${
         visited ? "visited" : ""
-      } ${direction ? direction : ""}`}
+      } ${direction ?? ""}`}
     />
   );
 }
@@ -71,7 +71,7 @@ function Pathfinder({
   });
   const squares = puzzleWithCivilians.map((feature, index) => (
     <PuzzleSquare
-      key={index}
+      key={`${String(index)}-${feature}`}
       feature={feature}
       index={index}
       visited={path.includes(index) && lastIndexInPath !== index}
@@ -100,7 +100,7 @@ function Pathfinder({
         <div id="botFace" className="happy" />
 
         {calculatingBuilderPaths ? (
-          <div id="message">I'm calculating the solutions...</div>
+          <div id="message">I&apos;m calculating the solutions...</div>
         ) : (
           <div id="message">{`${
             numSolutions === 1

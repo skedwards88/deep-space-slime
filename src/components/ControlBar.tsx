@@ -59,9 +59,11 @@ function ControlBar({
           campaignIsComplete ? "" : "pseudodisabled"
         }`}
         onClick={() => {
-          campaignIsComplete
-            ? setDisplay("builderOverview")
-            : setDisplay("builderLocked");
+          if (campaignIsComplete) {
+            setDisplay("builderOverview");
+          } else {
+            setDisplay("builderLocked");
+          }
         }}
       />
     </div>

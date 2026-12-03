@@ -34,7 +34,7 @@ describe("puzzle validation", () => {
       expect.arrayContaining(allPuzzleIDs),
     );
     expect(pointedPuzzleIDs).not.toContain(firstPuzzleId);
-    expect(pointedPuzzleIDs.filter((i) => !i)).toHaveLength(1);
+    expect(pointedPuzzleIDs.filter((i) => i == null)).toHaveLength(1);
     expect(allPuzzleIDs).toHaveLength(pointedPuzzleIDs.length);
   });
 

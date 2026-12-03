@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import {
   convertPuzzleToString,
   convertStringToPuzzle,
@@ -15,6 +16,7 @@ function getPuzzleForColin({
 }) {
   const [, query] = url.split("?id=");
 
+  // eslint-disable-next-line prefer-const
   let [customName, customEncodedPuzzle] = query
     .substring("custom-".length)
     .split("_");

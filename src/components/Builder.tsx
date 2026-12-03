@@ -110,7 +110,7 @@ export default function Builder({
   const featureButtons = [
     ...unlimitedFeatures,
     ...builderState.remainingLimitedFeatures,
-  ].map((feature, index) => {
+  ].map((feature) => {
     let featureClass;
     if (Number.isInteger(Number.parseInt(feature))) {
       featureClass = `numbered number${feature}`;
@@ -120,7 +120,7 @@ export default function Builder({
 
     return (
       <button
-        key={index}
+        key={feature}
         className={`builderFeatureButton ${featureClass}${
           feature === builderState.activeFeature ? " active" : ""
         }`}
@@ -133,7 +133,7 @@ export default function Builder({
 
   const squares = builderState.puzzleWithCivilians.map((feature, index) => (
     <BuilderSquare
-      key={index}
+      key={`${String(index)}-${feature}`}
       feature={feature}
       index={index}
       dispatchBuilderState={dispatchBuilderState}
@@ -141,6 +141,57 @@ export default function Builder({
   ));
 
   const [nameError, setNameError] = React.useState<string>("");
+
+  const messageContent = ((): React.ReactNode => {
+    if (calculatingBuilderPaths) {
+      return (
+        <p>
+          I&apos;m calculating the solutions... Click the{" "}
+          <span id="cancelIcon" className="smallInfoIcon" /> to cancel.
+        </p>
+      );
+    }
+
+    if (builderState.isValid && allBuilderPaths.length === 0) {
+      return "I don't think your puzzle has a solution!";
+    }
+
+    return builderState.message;
+  })();
+
+  const shareButton = ((): React.JSX.Element => {
+    if (!builderState.isValid || allBuilderPaths.length === 0) {
+      return <button id="shareIcon" className="controlButton" disabled />;
+    }
+
+    if ("canShare" in navigator) {
+      return (
+        <Share
+          appName="Deep Space Slime"
+          text="I created this custom Deep Space Slime puzzle. Give it a try!"
+          url="https://deepspaceslime.com"
+          seed={generateSeed(
+            builderState.roomName,
+            convertPuzzleToString(builderState.puzzleWithCivilians),
+          )}
+          id="shareIcon"
+          className="controlButton"
+          buttonText=""
+          origin="builder"
+        />
+      );
+    }
+
+    return (
+      <button
+        id="shareIcon"
+        className="controlButton"
+        onClick={() => {
+          setDisplay("customShare");
+        }}
+      />
+    );
+  })();
 
   return (
     <div
@@ -171,18 +222,7 @@ export default function Builder({
       <small id="locationError">{nameError}</small>
       <div id="botFace" className="happy" />
 
-      <div id="message">
-        {calculatingBuilderPaths ? (
-          <p>
-            {`I'm calculating the solutions...`} Click the{" "}
-            <span id="cancelIcon" className="smallInfoIcon" /> to cancel.
-          </p>
-        ) : builderState.isValid && allBuilderPaths.length === 0 ? (
-          "I don't think your puzzle has a solution!"
-        ) : (
-          builderState.message
-        )}
-      </div>
+      <div id="message">{messageContent}</div>
       <div id="builderButtons">
         {calculatingBuilderPaths ? (
           <button
@@ -218,33 +258,7 @@ export default function Builder({
           }}
         />
 
-        {builderState.isValid && allBuilderPaths.length > 0 ? (
-          "canShare" in navigator ? (
-            <Share
-              appName="Deep Space Slime"
-              text="I created this custom Deep Space Slime puzzle. Give it a try!"
-              url="https://deepspaceslime.com"
-              seed={generateSeed(
-                builderState.roomName,
-                convertPuzzleToString(builderState.puzzleWithCivilians),
-              )}
-              id="shareIcon"
-              className="controlButton"
-              buttonText=""
-              origin="builder"
-            />
-          ) : (
-            <button
-              id="shareIcon"
-              className="controlButton"
-              onClick={() => {
-                setDisplay("customShare");
-              }}
-            />
-          )
-        ) : (
-          <button id="shareIcon" className="controlButton" disabled />
-        )}
+        {shareButton}
 
         <button
           id="eyeIcon"

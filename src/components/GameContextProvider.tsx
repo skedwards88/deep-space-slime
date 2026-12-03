@@ -45,9 +45,10 @@ export function GameContextProvider({
   const customSeed = parseUrlQuery();
 
   // as const is required to keep typescript from widening true/false to boolean
-  const initParameters = customSeed
-    ? {customSeed, isCustom: true as const, useSaved: false as const}
-    : {isCustom: false as const};
+  const initParameters =
+    customSeed != null
+      ? {customSeed, isCustom: true as const, useSaved: false as const}
+      : {isCustom: false as const};
 
   const [gameState, dispatchGameState] = useReducer(
     gameReducer,

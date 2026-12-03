@@ -12,7 +12,7 @@ export function pushCivilians({
   pushedCivilian: number;
   civilians: number[];
 }): number[] {
-  if (!civilians) {
+  if (!civilians.length) {
     return civilians;
   }
 
@@ -21,31 +21,33 @@ export function pushCivilians({
   }
 
   const newCivilians = [...civilians];
+  let resolvedPushedFrom = pushedFrom;
+  let resolvedPushedCivilian = pushedCivilian;
 
   let pushingComplete = false;
   while (!pushingComplete) {
     // assume that the push uses a blaster if the indexes are not adjacent (ignoring the portal case since civilians can't be on portals)
     const isBlasterPush = !indexesAdjacentQ({
-      indexA: pushedFrom,
-      indexB: pushedCivilian,
+      indexA: resolvedPushedFrom,
+      indexB: resolvedPushedCivilian,
       numColumns,
       numRows,
     });
 
     if (isBlasterPush) {
       const indexBetween = getIndexBetween({
-        indexA: pushedFrom,
-        indexB: pushedCivilian,
+        indexA: resolvedPushedFrom,
+        indexB: resolvedPushedCivilian,
         numColumns,
         numRows,
       });
 
-      pushedFrom = indexBetween;
+      resolvedPushedFrom = indexBetween;
     }
 
     const civilianEndIndex = getNextAdjacentIndex({
-      index: pushedFrom,
-      adjacentIndex: pushedCivilian,
+      index: resolvedPushedFrom,
+      adjacentIndex: resolvedPushedCivilian,
       numColumns,
       numRows,
     });
@@ -54,13 +56,13 @@ export function pushCivilians({
       return newCivilians;
     }
 
-    const civilianPositionToUpdate = civilians.indexOf(pushedCivilian);
+    const civilianPositionToUpdate = civilians.indexOf(resolvedPushedCivilian);
     newCivilians[civilianPositionToUpdate] = civilianEndIndex;
 
     const civilianDomino = civilians.includes(civilianEndIndex);
     if (civilianDomino) {
-      pushedFrom = pushedCivilian;
-      pushedCivilian = civilianEndIndex;
+      resolvedPushedFrom = pushedCivilian;
+      resolvedPushedCivilian = civilianEndIndex;
     } else {
       pushingComplete = true;
     }
