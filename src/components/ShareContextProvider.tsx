@@ -1,4 +1,11 @@
-import {createContext, useContext, useState, useEffect} from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+} from "react";
 import {getSeedFromDate} from "@skedwards88/shared-components/src/logic/getSeedFromDate";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
@@ -72,45 +79,43 @@ export function ShareContextProvider({
     setHintsRemaining(maxHints);
   }
 
-  function shareAndCapHints({
-    appName,
-    text,
-    url,
-    seed,
-    origin,
-  }: ShareAndCapHintsParams): void {
-    const fullUrl = seed != null ? `${url}?id=${seed}` : url;
+  const shareAndCapHints = useCallback(
+    ({appName, text, url, seed, origin}: ShareAndCapHintsParams): void => {
+      const fullUrl = seed != null ? `${url}?id=${seed}` : url;
 
-    navigator
-      .share({
-        title: appName,
-        text: `${text}\n\n`,
-        url: fullUrl,
-      })
-      .then(() => {
-        setHintsRemaining(maxHints);
-        sendAnalyticsCF({
-          userId,
-          sessionId,
-          analyticsToLog: [{eventName: "share", eventInfo: {origin}}],
+      navigator
+        .share({
+          title: appName,
+          text: `${text}\n\n`,
+          url: fullUrl,
+        })
+        .then(() => {
+          setHintsRemaining(maxHints);
+          sendAnalyticsCF({
+            userId,
+            sessionId,
+            analyticsToLog: [{eventName: "share", eventInfo: {origin}}],
+          });
+        })
+        .catch((error: unknown) => {
+          console.warn("Error sharing or share was canceled", error);
         });
-      })
-      .catch((error: unknown) => {
-        console.warn("Error sharing or share was canceled", error);
-      });
-  }
+    },
+    [sessionId, userId],
+  );
+
+  const value = useMemo(
+    () => ({
+      hintsRemaining,
+      setHintsRemaining,
+      shareAndCapHints,
+      maxHints,
+    }),
+    [hintsRemaining, setHintsRemaining, shareAndCapHints, maxHints],
+  );
 
   return (
-    <ShareContext.Provider
-      value={{
-        hintsRemaining,
-        setHintsRemaining,
-        shareAndCapHints,
-        maxHints,
-      }}
-    >
-      {children}
-    </ShareContext.Provider>
+    <ShareContext.Provider value={value}>{children}</ShareContext.Provider>
   );
 }
 

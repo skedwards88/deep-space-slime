@@ -17,11 +17,6 @@ function assembleMap(
 ): Map<PuzzleType, Map<string, {roomName: string; puzzleID: PuzzleId}[]>> {
   const puzzle = puzzles[puzzleId];
 
-  // should never get hit but is required for TS
-  if (puzzle == null) {
-    throw new Error("Puzzle not found");
-  }
-
   const {type, station, roomName, nextPuzzle} = puzzle;
 
   let typeMap = mapData.get(type);

@@ -8,6 +8,7 @@ import {
 
 describe("constants", () => {
   test("featureToLetterLookup should have one entry for each feature in features", () => {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
     const featureKeys = Object.keys(features) as (keyof typeof features)[];
     featureKeys.forEach((feature) => {
       expect(featureToLetterLookup).toHaveProperty(features[feature]);

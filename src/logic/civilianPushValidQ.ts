@@ -47,6 +47,11 @@ export function civilianPushValidQ({
 
   const civilianEndFeature = puzzle[civilianEndIndex];
 
+  // Shouldn't get hit but required for TS
+  if (civilianEndFeature == null) {
+    throw new Error("civilianEndIndex out of range");
+  }
+
   return !(civilianForbiddenFeatures as readonly FeatureValue[]).includes(
     civilianEndFeature,
   );

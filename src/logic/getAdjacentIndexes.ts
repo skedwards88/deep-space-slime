@@ -18,7 +18,7 @@ export function getAdjacentIndexes({
   const column = index % numColumns;
   const row = Math.floor(index / numColumns);
 
-  const rowColDiffs = [
+  const rowColDiffs: [number, number][] = [
     [1, 0],
     [-1, 0],
     [0, 1],

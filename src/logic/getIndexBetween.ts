@@ -27,10 +27,6 @@ export function getIndexBetween({
     throw new Error("Input indexes must be non-negative.");
   }
 
-  if (indexA === undefined || indexB === undefined) {
-    throw new Error("Input indexes must be defined.");
-  }
-
   const rowA = Math.floor(indexA / numColumns);
   const columnA = indexA % numColumns;
 

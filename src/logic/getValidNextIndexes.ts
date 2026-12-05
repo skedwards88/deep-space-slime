@@ -53,28 +53,35 @@ export function getValidNextIndexes({
 
   const validIndexes = [];
 
-  const lastIndexInPath = path[path.length - 1];
+  const lastIndexInPath = path.at(-1);
   const penultimateIndexInPath = path[path.length - 2];
+
+  // should never get hit but required for TS
+  if (lastIndexInPath == null) {
+    throw new Error("empty path");
+  }
+
+  const featureAtLastIndex = puzzle[lastIndexInPath];
 
   if (allowBacktracking && penultimateIndexInPath !== undefined) {
     validIndexes.push(penultimateIndexInPath);
   }
 
-  if (allowStart && puzzle[lastIndexInPath] !== features.start) {
+  if (allowStart && featureAtLastIndex !== features.start) {
     const startIndex = puzzle.indexOf(features.start);
     validIndexes.push(startIndex);
   }
 
   // Return early if you are on the exit
   if (
-    puzzle[lastIndexInPath] === features.exit ||
-    puzzle[lastIndexInPath] === features.ship
+    featureAtLastIndex === features.exit ||
+    featureAtLastIndex === features.ship
   ) {
     return validIndexes;
   }
 
   let numberPortalsVisited = 0;
-  if (puzzle[lastIndexInPath] === features.portal) {
+  if (featureAtLastIndex === features.portal) {
     path.forEach((index) => {
       const feature = puzzle[index];
       if (feature === features.portal) {
@@ -103,6 +110,11 @@ export function getValidNextIndexes({
 
   for (const adjacentIndex of adjacentIndexes) {
     const feature = puzzle[adjacentIndex];
+
+    // should never get hit but required for TS
+    if (feature == null) {
+      throw new Error("index out of range");
+    }
 
     if (feature === features.outer) {
       continue;
@@ -180,6 +192,11 @@ export function getValidNextIndexes({
       }
 
       const nextAdjacentFeature = puzzle[nextAdjacentIndex];
+
+      // should never get hit but required for TS
+      if (nextAdjacentFeature == null) {
+        throw new Error("index out of range");
+      }
 
       // Can't jump to locked exit
       if (

@@ -12,7 +12,14 @@ function StationIntro({
 }): React.JSX.Element {
   const {gameState} = useGameContext();
 
-  const {introText, art} = stationIntros[gameState.station];
+  const stationIntroInfo = stationIntros[gameState.station];
+
+  // shouldn't get hit because I do a check before changing to this display, but check again to satisfy TS
+  if (stationIntroInfo == null) {
+    throw new Error("called StationIntro with no intro");
+  }
+
+  const {introText, art} = stationIntroInfo;
 
   return (
     <div className="App" id="deep-space-slime">

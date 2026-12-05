@@ -115,7 +115,13 @@ function handleMovement({
       setDisplay("campaignOver");
     }
   } else {
-    const currentIndex = gameState.path[gameState.path.length - 1];
+    const currentIndex = gameState.path.at(-1);
+
+    // should never get hit but required for TS
+    if (currentIndex == null) {
+      throw new Error("path empty");
+    }
+
     const isCurrentlyAtExit =
       gameState.puzzle[currentIndex] === features.exit ||
       gameState.puzzle[currentIndex] === features.ship;
@@ -549,9 +555,16 @@ function Game({
   const {userId, sessionId} = useMetadataContext();
 
   const path = gameState.path;
-  const lastIndexInPath = path[path.length - 1];
-  const currentCivilians =
-    gameState.civilianHistory[gameState.civilianHistory.length - 1];
+
+  const lastIndexInPath = path.at(-1);
+
+  // should never get hit but required for TS
+  if (lastIndexInPath == null) {
+    throw new Error("path empty");
+  }
+
+  const currentCivilians = gameState.civilianHistory.at(-1) ?? [];
+
   const exitUnlocked = exitUnlockedQ({
     numberCount: gameState.numberCount,
     maxNumber: gameState.maxNumber,
@@ -570,36 +583,41 @@ function Game({
   React.useEffect(() => {
     if (!gameState.isCustom) return;
 
-    if (gamePathCalculationStatus === "idle") {
-      dispatchGameState({
-        action: "updateStartingTextAndMood",
-        startingText: customStartingText,
-        robotStartMood: customRobotMood,
-      });
-    } else if (gamePathCalculationStatus === "calculating") {
-      dispatchGameState({
-        action: "updateStartingTextAndMood",
-        startingText: `I'm calculating solutions... \n\n${customStartingText}`,
-        robotStartMood: customRobotMood,
-      });
-    } else if (
-      gamePathCalculationStatus === "done" &&
-      allGamePaths.length === 0
-    ) {
-      dispatchGameState({
-        action: "updateStartingTextAndMood",
-        startingText: `WARNING: I don't think there is a solution to this custom puzzle. \n\n${customStartingText}`,
-        robotStartMood: "sinister",
-      });
-    } else if (
-      gamePathCalculationStatus === "done" &&
-      allGamePaths.length > 0
-    ) {
-      dispatchGameState({
-        action: "updateStartingTextAndMood",
-        startingText: customStartingText,
-        robotStartMood: customRobotMood,
-      });
+    switch (gamePathCalculationStatus) {
+      case "idle":
+        dispatchGameState({
+          action: "updateStartingTextAndMood",
+          startingText: customStartingText,
+          robotStartMood: customRobotMood,
+        });
+        break;
+
+      case "calculating":
+        dispatchGameState({
+          action: "updateStartingTextAndMood",
+          startingText: `I'm calculating solutions... \n\n${customStartingText}`,
+          robotStartMood: customRobotMood,
+        });
+        break;
+
+      case "done":
+        if (allGamePaths.length === 0) {
+          dispatchGameState({
+            action: "updateStartingTextAndMood",
+            startingText: `WARNING: I don't think there is a solution to this custom puzzle. \n\n${customStartingText}`,
+            robotStartMood: "sinister",
+          });
+        } else if (allGamePaths.length > 0) {
+          dispatchGameState({
+            action: "updateStartingTextAndMood",
+            startingText: customStartingText,
+            robotStartMood: customRobotMood,
+          });
+        }
+        break;
+
+      default:
+        break;
     }
   }, [
     allGamePaths.length,
@@ -630,7 +648,9 @@ function Game({
     numColumns,
     numRows,
   });
+
   const isInPortal = gameState.puzzle[lastIndexInPath] === features.portal;
+
   const squares = gameState.puzzle.map((feature, index) => (
     <PuzzleSquare
       key={`${String(index)}-${feature}`}
@@ -639,7 +659,7 @@ function Game({
       visited={path.includes(index) && lastIndexInPath !== index}
       current={lastIndexInPath === index}
       exitUnlocked={exitUnlocked}
-      direction={directions[index]}
+      direction={directions[index] ?? null} // the null coercion for the undefined case shouldn't get hit but is required for TS
       setDisplay={setDisplay}
       setHintWaitIsOver={setHintWaitIsOver}
       setMessageOverride={setMessageOverride}
@@ -745,12 +765,18 @@ function Game({
     !isAtExit &&
     hintIndex === null;
 
+  const messageRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    messageRef.current?.scrollTo({top: 0});
+  }, [messageOverride, gameState.startingText]);
+
   const featuresSolvedBar = ((): React.JSX.Element => {
     if (gameState.isCustom && (isAtExit || isAtStart)) {
       return (
         <CustomPuzzleSolvedButtons
           puzzle={gameState.puzzle}
-          startingCivilians={gameState.civilianHistory[0]}
+          startingCivilians={gameState.civilianHistory[0] ?? []}
           setDisplay={setDisplay}
           roomName={gameState.roomName}
           dispatchBuilderState={dispatchBuilderState}
@@ -839,14 +865,8 @@ function Game({
           }
         </div>
       ) : (
-        // Use the message as the key to force the text to scroll back to the top upon rerender
-        <div
-          id="message"
-          key={
-            (messageOverride && JSON.stringify(messageOverride)) ??
-            JSON.stringify(gameState.startingText)
-          }
-        >
+        // Use the ref to force the text to scroll back to the top upon rerender
+        <div id="message" ref={messageRef}>
           {messageOverride ?? gameState.startingText}
         </div>
       )}

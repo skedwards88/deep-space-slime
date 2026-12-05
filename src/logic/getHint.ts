@@ -17,6 +17,11 @@ export function getHint(
   currentPath: number[],
   possiblePaths: number[][],
 ): [number[], number] {
+  // Shouldn't get hit based on calling circumstances
+  if (possiblePaths.length === 0) {
+    throw new Error("No paths");
+  }
+
   // For each possible path, calculate how many indexes
   // match the current path before the paths diverge
   const scores = possiblePaths.map((comparisonPath) =>
@@ -37,6 +42,12 @@ export function getHint(
   // If the max score equals the current path length, just extend the current path by 1
   // Otherwise, backtrack to where the paths diverged, and then add 1
   const newPath = bestMatch.slice(0, maxScore);
-  const hint = bestMatch[maxScore];
-  return [newPath, hint];
+  const hintIndex = bestMatch[maxScore];
+
+  // Shouldn't get hit based on calling circumstances
+  if (hintIndex == null) {
+    throw new Error("no hint to give");
+  }
+
+  return [newPath, hintIndex];
 }

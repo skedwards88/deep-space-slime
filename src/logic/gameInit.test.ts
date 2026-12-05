@@ -1,20 +1,19 @@
 import "jest-localstorage-mock";
 import {gameInit} from "./gameInit";
-import {getValidNextIndexes} from "./getValidNextIndexes";
-import {getAllValidPaths} from "./getAllValidPaths";
 import type {PuzzleId} from "./puzzles";
 import {firstPuzzleId, puzzles} from "./puzzles";
-import * as validateSavedStateModule from "./validateSavedState";
 import {
   convertPuzzleToString,
   convertStringToPuzzle,
 } from "./convertPuzzleString";
 import {numColumns, numRows} from "./constants";
 import {features} from "./features";
+// for mocks:
+import * as getValidNextIndexes from "./getValidNextIndexes";
+import * as getAllValidPaths from "./getAllValidPaths";
+import * as validateSavedStateModule from "./validateSavedState";
 
 const validateSpy = jest.spyOn(validateSavedStateModule, "savedStateValidQ");
-jest.mock("./getValidNextIndexes");
-jest.mock("./getAllValidPaths");
 
 describe("gameInit saved state usage", () => {
   beforeEach(() => {
@@ -27,6 +26,7 @@ describe("gameInit saved state usage", () => {
       puzzleID: "campaign/quarantine/entry" as PuzzleId,
       isCustom: false,
       powerCount: 5,
+      fullyInitialized: true,
     };
     localStorage.setItem(
       "deepSpaceSlimeSavedState",
@@ -48,6 +48,7 @@ describe("gameInit saved state usage", () => {
       winText: puzzles[savedState.puzzleID].winText,
       robotStartMood: puzzles[savedState.puzzleID].robotStartMood,
       robotEndMood: puzzles[savedState.puzzleID].robotEndMood,
+      fullyInitialized: true,
     });
     expect(validateSpy).toHaveBeenCalledWith(savedState);
   });
@@ -122,7 +123,9 @@ describe("gameInit saved state usage", () => {
     const maxNumber = numbers.length ? Math.max(...numbers) : 0;
     const validNextIndexes = [1, 2, 3]; // Mocked value
 
-    (getValidNextIndexes as jest.Mock).mockReturnValue(validNextIndexes);
+    const getValidNextIndexesSpy = jest
+      .spyOn(getValidNextIndexes, "getValidNextIndexes")
+      .mockReturnValue(validNextIndexes);
 
     const result = gameInit({useSaved: false, puzzleID});
 
@@ -145,8 +148,9 @@ describe("gameInit saved state usage", () => {
       mouseIsActive: false,
       puzzleID,
       civilianHistory: [[]],
+      fullyInitialized: true,
     });
-    expect(getValidNextIndexes).toHaveBeenCalledWith({
+    expect(getValidNextIndexesSpy).toHaveBeenCalledWith({
       path,
       puzzle,
       numColumns,
@@ -170,8 +174,10 @@ describe("gameInit saved state usage", () => {
 
     const customIndex = 4;
 
-    (getValidNextIndexes as jest.Mock).mockReturnValue(validNextIndexes);
-    (getAllValidPaths as jest.Mock).mockReturnValue([1, 2]);
+    const getValidNextIndexesSpy = jest
+      .spyOn(getValidNextIndexes, "getValidNextIndexes")
+      .mockReturnValue(validNextIndexes);
+    jest.spyOn(getAllValidPaths, "getAllValidPaths").mockReturnValue([[1, 2]]);
 
     const result = gameInit({
       useSaved: false,
@@ -201,8 +207,9 @@ describe("gameInit saved state usage", () => {
       mouseIsActive: false,
       puzzleID: "custom",
       civilianHistory: [[]],
+      fullyInitialized: true,
     });
-    expect(getValidNextIndexes).toHaveBeenCalledWith({
+    expect(getValidNextIndexesSpy).toHaveBeenCalledWith({
       path,
       puzzle,
       numColumns,

@@ -58,8 +58,8 @@ function Pathfinder({
 
   const [currentSolution, setCurrentSolution] = React.useState<number>(0);
 
-  const path = allBuilderPaths[currentSolution] || [];
-  const lastIndexInPath = path[path.length - 1];
+  const path = allBuilderPaths[currentSolution] ?? [];
+  const lastIndexInPath = path.at(-1);
   const directions = getSlimeDirections({
     path,
     puzzle: puzzleWithCivilians,
@@ -73,7 +73,7 @@ function Pathfinder({
       index={index}
       visited={path.includes(index) && lastIndexInPath !== index}
       current={lastIndexInPath === index}
-      direction={directions[index]}
+      direction={directions[index] ?? null} // the null coercion for the undefined case shouldn't get hit but is required for TS
     />
   ));
 

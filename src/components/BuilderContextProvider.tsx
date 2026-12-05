@@ -5,8 +5,8 @@ import {
   useState,
   useEffect,
   useCallback,
+  useMemo,
 } from "react";
-import React from "react";
 import {builderReducer} from "../logic/builderReducer";
 import type {BuilderPayload} from "../logic/builderReducer";
 import {numColumns, numRows} from "../logic/constants";
@@ -81,10 +81,12 @@ export function BuilderContextProvider({
     useState<boolean>(false);
   useEffect(() => {
     if (!builderState.isValid) {
+      // eslint-disable-next-line no-console
       console.log("Builder is invalid. Won't calculate builder paths.");
       return;
     }
 
+    // eslint-disable-next-line no-console
     console.log("CALCULATING builder paths");
 
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentionally tracking that the worker is starting
@@ -111,12 +113,19 @@ export function BuilderContextProvider({
     ): void => {
       setAllBuilderPaths(event.data);
       setCalculatingBuilderPaths(false);
+      // eslint-disable-next-line no-console
       console.log(
         `DONE CALCULATING builder paths. Found ${String(event.data.length)} paths.`,
       );
     };
 
+    worker.onerror = (event): void => {
+      console.error("Builder path worker failed", event);
+      setCalculatingBuilderPaths(false);
+    };
+
     return (): void => {
+      // eslint-disable-next-line no-console
       console.log("terminating builder path calculation");
       setCalculatingBuilderPaths(false);
       worker.terminate();
@@ -138,45 +147,52 @@ export function BuilderContextProvider({
       // Update the saved builds based on the new state
       // (Doing like this instead of in a separate useEffect hook since calling setState in a useEffect hook is disallowed)
       // The builderState gets initialized in this parent so that I can pass the dispatcher to various children, but the initialized state isn't actually used.
-      // To prevent the blank initialized state from appearing in the list of saved puzzles, ignore updates where indexToUpdate is not defined.
-      // This feels sloppy to me, but I haven't thought of a better solution yet.
-      if (updatedState.customIndex != null) {
-        const encodedPuzzle = convertPuzzleToString(
-          updatedState.puzzleWithCivilians,
-        );
+      const encodedPuzzle = convertPuzzleToString(
+        updatedState.puzzleWithCivilians,
+      );
 
-        setSavedCustomBuilds((oldSavedBuilds) => {
-          const newSavedBuilds = oldSavedBuilds.slice();
+      setSavedCustomBuilds((oldSavedBuilds) => {
+        const newSavedBuilds = oldSavedBuilds.slice();
 
-          newSavedBuilds.splice(updatedState.customIndex, 1, [
-            updatedState.roomName,
-            encodedPuzzle,
-            updatedState.isValid,
-            allBuilderPaths.length > 0,
-          ]);
-          return newSavedBuilds;
-        });
-      }
+        newSavedBuilds.splice(updatedState.customIndex, 1, [
+          updatedState.roomName,
+          encodedPuzzle,
+          updatedState.isValid,
+          allBuilderPaths.length > 0,
+        ]);
+        return newSavedBuilds;
+      });
     },
     [builderState, allBuilderPaths],
   );
 
+  const value = useMemo(
+    () => ({
+      builderState,
+      dispatchBuilderState,
+      savedCustomBuilds,
+      setSavedCustomBuilds,
+      allBuilderPaths,
+      calculatingBuilderPaths,
+      maxPathsToFind,
+      customBuildIndexToDelete,
+      setCustomBuildIndexToDelete,
+    }),
+    [
+      builderState,
+      dispatchBuilderState,
+      savedCustomBuilds,
+      setSavedCustomBuilds,
+      allBuilderPaths,
+      calculatingBuilderPaths,
+      maxPathsToFind,
+      customBuildIndexToDelete,
+      setCustomBuildIndexToDelete,
+    ],
+  );
+
   return (
-    <BuilderContext.Provider
-      value={{
-        builderState,
-        dispatchBuilderState,
-        savedCustomBuilds,
-        setSavedCustomBuilds,
-        allBuilderPaths,
-        calculatingBuilderPaths,
-        maxPathsToFind,
-        customBuildIndexToDelete,
-        setCustomBuildIndexToDelete,
-      }}
-    >
-      {children}
-    </BuilderContext.Provider>
+    <BuilderContext.Provider value={value}>{children}</BuilderContext.Provider>
   );
 }
 

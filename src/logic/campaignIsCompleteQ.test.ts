@@ -1,13 +1,12 @@
 import {campaignIsCompleteQ} from "./campaignIsCompleteQ";
-import type {PuzzleId} from "./puzzles";
-import {firstPuzzleId} from "./puzzles";
+import {allPuzzleIds, firstPuzzleId} from "./puzzles";
 import {puzzles} from "./puzzles";
 
-const allCampaignLevels = (Object.keys(puzzles) as PuzzleId[]).filter(
+const allCampaignLevels = allPuzzleIds.filter(
   (key) => puzzles[key].type === "Campaign",
 );
 
-const allBonusLevels = (Object.keys(puzzles) as PuzzleId[]).filter(
+const allBonusLevels = allPuzzleIds.filter(
   (key) => puzzles[key].type === "Bonus",
 );
 

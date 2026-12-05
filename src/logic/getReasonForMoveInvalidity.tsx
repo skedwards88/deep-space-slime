@@ -15,27 +15,41 @@ export function getReasonForMoveInvalidity({
   currentGameState: GameState;
 }): ReactNode {
   const path = currentGameState.path;
-  const lastIndexInPath = path[path.length - 1];
+  const lastIndexInPath = path.at(-1);
+
+  // should never get hit but required for TS
+  if (lastIndexInPath == null) {
+    throw new Error("empty path");
+  }
 
   const puzzle = currentGameState.puzzle;
 
+  const featureAtCurrentIndex = puzzle[index];
+
+  const featureAtLastIndex = puzzle[lastIndexInPath];
+
+  // should never get hit but required for TS
+  if (featureAtCurrentIndex == null || featureAtLastIndex == null) {
+    throw new Error("index out of range");
+  }
+
   // Return with no message if the player is at the exit
   // (because players often swipe past the exit and would miss the end text if an error showed instead)
-  if (puzzle[lastIndexInPath] === features.exit) {
+  if (featureAtLastIndex === features.exit) {
     return;
   }
 
   let message: ReactNode = "";
 
   // The space is an 'outer' space
-  if (puzzle[index] === features.outer) {
+  if (featureAtCurrentIndex === features.outer) {
     message =
       "Unlike a computer, your inferior human body does not let you survive in outer space. I suggest you stay inside the station.";
     return message;
   }
 
   // The space is a 'pod' space
-  if (puzzle[index] === features.pod) {
+  if (featureAtCurrentIndex === features.pod) {
     message =
       "I'm sure you would love to escape, but pods are for civilians only. Push every civilian onto a pod, and then make your way to the exit.";
     return message;
@@ -56,7 +70,10 @@ export function getReasonForMoveInvalidity({
   }
 
   // The index is a door and you don't have a key
-  if (puzzle[index] === features.door && currentGameState.keyCount <= 0) {
+  if (
+    featureAtCurrentIndex === features.door &&
+    currentGameState.keyCount <= 0
+  ) {
     message = (
       <p>
         You need a <span id="keyIcon" className="smallInfoIcon" /> for that!
@@ -67,7 +84,7 @@ export function getReasonForMoveInvalidity({
 
   // The space is the exit and you haven't visited all numbers
   if (
-    puzzle[index] === features.exit &&
+    featureAtCurrentIndex === features.exit &&
     currentGameState.numberCount !== currentGameState.maxNumber
   ) {
     message =
@@ -76,12 +93,9 @@ export function getReasonForMoveInvalidity({
   }
 
   // The space is the exit and you have not rescued all civilians
-  const currentCivilians =
-    currentGameState.civilianHistory[
-      currentGameState.civilianHistory.length - 1
-    ];
+  const currentCivilians = currentGameState.civilianHistory.at(-1) ?? [];
   if (
-    puzzle[index] === features.exit &&
+    featureAtCurrentIndex === features.exit &&
     !allCiviliansOnPodsQ(puzzle, currentCivilians)
   ) {
     message =
@@ -91,7 +105,7 @@ export function getReasonForMoveInvalidity({
 
   // The space is the exit and you haven't gotten all power cells
   if (
-    puzzle[index] === features.exit &&
+    featureAtCurrentIndex === features.exit &&
     currentGameState.powerCount !== getMaxPowerCount(puzzle)
   ) {
     message =
@@ -100,7 +114,7 @@ export function getReasonForMoveInvalidity({
   }
 
   // The space is a number and you haven't visited the previous numbers
-  const parsedNumber = Number.parseInt(puzzle[index]);
+  const parsedNumber = Number.parseInt(featureAtCurrentIndex);
   const spaceIsNumber = Number.isInteger(parsedNumber);
   if (spaceIsNumber && parsedNumber - 1 !== currentGameState.numberCount) {
     message =
@@ -109,7 +123,7 @@ export function getReasonForMoveInvalidity({
   }
 
   let numberPortalsVisited = 0;
-  if (puzzle[lastIndexInPath] === features.portal) {
+  if (featureAtLastIndex === features.portal) {
     path.forEach((index) => {
       const feature = puzzle[index];
       if (feature === features.portal) {
@@ -120,8 +134,8 @@ export function getReasonForMoveInvalidity({
 
   // The last index was a portal and you have visited an odd number of portals, and this space isn't a portal
   if (
-    puzzle[lastIndexInPath] === features.portal &&
-    puzzle[index] !== features.portal &&
+    featureAtLastIndex === features.portal &&
+    featureAtCurrentIndex !== features.portal &&
     numberPortalsVisited % 2 !== 0
   ) {
     message =
@@ -140,8 +154,8 @@ export function getReasonForMoveInvalidity({
   // Trying to jump to a portal after exiting a portal
   if (
     !isAdjacent &&
-    puzzle[lastIndexInPath] === features.portal &&
-    puzzle[index] === features.portal &&
+    featureAtLastIndex === features.portal &&
+    featureAtCurrentIndex === features.portal &&
     numberPortalsVisited % 2 === 0
   ) {
     message =

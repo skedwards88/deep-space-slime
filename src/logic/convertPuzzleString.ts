@@ -53,10 +53,11 @@ export function convertStringToPuzzle(puzzleString: string): PuzzleArray {
       );
     } else {
       const feature = letterToFeatureLookup[symbol];
-      if (!feature) {
+      if (feature == null) {
         throw new Error(`Letter ${symbol} not found in featureToLetterLookup`);
       }
-      puzzle.push(feature as FeatureValue); // the alternative to type casting here seems to be a bunch of convoluted hoops that don't add much value beyond just getting rid of TS errors
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- the alternative to type casting here seems to be a bunch of convoluted hoops that don't add much value beyond just getting rid of TS errors
+      puzzle.push(feature as FeatureValue);
     }
   }
   return puzzle;

@@ -1,5 +1,5 @@
 import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
-import type {PuzzleId, PuzzleMetadata} from "./puzzles";
+import type {PuzzleId} from "./puzzles";
 import {puzzles} from "./puzzles";
 import type {FeatureValue} from "./features";
 import {features} from "./features";
@@ -43,7 +43,7 @@ jest.mock("./puzzles", () => ({
       nextPuzzle: "campaign/quarantine/entry",
       type: "Campaign",
     },
-  } as Record<PuzzleId, PuzzleMetadata>,
+  },
 }));
 
 describe("savedStateValidQ", () => {
@@ -51,6 +51,7 @@ describe("savedStateValidQ", () => {
     jest.clearAllMocks();
   });
 
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
   const puzzleID = "mockedNoCivilians" as PuzzleId;
 
   const puzzleStringWithCivilians = puzzles[puzzleID].puzzleStringWithCivilians;
@@ -76,6 +77,7 @@ describe("savedStateValidQ", () => {
     path: [0, 1, 2, 18],
     mouseIsActive: false,
     civilianHistory: [[], [], [], []],
+    fullyInitialized: true,
   };
 
   const validCustomState: GameState = {
@@ -98,12 +100,15 @@ describe("savedStateValidQ", () => {
     path: [0, 1, 2],
     mouseIsActive: false,
     civilianHistory: [[], [], []],
+    fullyInitialized: true,
   };
 
   const validNonCustomStateWithCivilians = {
     ...validNonCustomState,
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
     puzzleID: "mockedCivilians" as PuzzleId,
     puzzle: convertStringToPuzzle(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
       puzzles["mockedCivilians" as PuzzleId].puzzleStringWithCivilians,
     ),
     civilianHistory: [[2], [1]],
@@ -177,6 +182,7 @@ describe("savedStateValidQ", () => {
     const state = {
       ...validNonCustomState,
       puzzle: convertStringToPuzzle(
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
         puzzles["mocked2" as PuzzleId].puzzleStringWithCivilians,
       ),
     };
@@ -186,6 +192,7 @@ describe("savedStateValidQ", () => {
   test("returns false for puzzle with invalid feature (custom)", () => {
     const newPuzzle = [...validCustomState.puzzle];
     // casting to bypass the TS error so can test invalid input
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
     newPuzzle[1] = "desk" as unknown as FeatureValue;
     const state = {...validCustomState, puzzle: newPuzzle};
     expect(savedStateValidQ(state)).toBe(false);

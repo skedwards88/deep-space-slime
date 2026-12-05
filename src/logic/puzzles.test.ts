@@ -3,12 +3,12 @@ import {
   convertStringToPuzzle,
   convertPuzzleToPuzzleAndCivilians,
 } from "./convertPuzzleString";
-import type {PuzzleId} from "./puzzles";
 import {
   puzzles,
   firstPuzzleId,
   mapTypes,
   lastCampaignPuzzleId,
+  allPuzzleIds,
 } from "./puzzles";
 import {numColumns, numRows} from "./constants";
 import {features} from "./features";
@@ -26,25 +26,32 @@ describe("puzzle validation", () => {
   });
 
   test("every puzzle is pointed to exactly once, except for the first puzzle", () => {
-    const allPuzzleIDs = Object.keys(puzzles) as PuzzleId[];
-    const pointedPuzzleIDs = allPuzzleIDs.map((id) => puzzles[id].nextPuzzle);
+    const pointedPuzzleIDs = allPuzzleIds.map((id) => puzzles[id].nextPuzzle);
 
     expect([...pointedPuzzleIDs, firstPuzzleId]).toStrictEqual(
-      expect.arrayContaining(allPuzzleIDs),
+      expect.arrayContaining(allPuzzleIds),
     );
     expect(pointedPuzzleIDs).not.toContain(firstPuzzleId);
     expect(pointedPuzzleIDs.filter((i) => i == null)).toHaveLength(1);
-    expect(allPuzzleIDs).toHaveLength(pointedPuzzleIDs.length);
+    expect(allPuzzleIds).toHaveLength(pointedPuzzleIDs.length);
   });
 
   test("first puzzle exists", () => {
-    const allPuzzleIDs = Object.keys(puzzles);
-    expect(allPuzzleIDs).toContain(firstPuzzleId);
+    expect(allPuzzleIds).toContain(firstPuzzleId);
   });
 
   test("last campaign puzzle ID type is campaign, and next puzzle type is bonus", () => {
     expect(puzzles[lastCampaignPuzzleId].type).toBe(mapTypes.campaign);
-    const nextPuzzleID = puzzles[lastCampaignPuzzleId].nextPuzzle!;
+
+    const nextPuzzleID = puzzles[lastCampaignPuzzleId].nextPuzzle;
+
+    expect(nextPuzzleID).not.toBe(undefined);
+
+    // redundant with the previous expect, but required for ts
+    if (nextPuzzleID === undefined) {
+      throw new Error("Expected nextPuzzleID to be defined");
+    }
+
     expect(puzzles[nextPuzzleID].type).toBe(mapTypes.bonus);
   });
 
@@ -118,24 +125,19 @@ describe("puzzle validation", () => {
       expect(numberTerminal3s).toBeLessThanOrEqual(1);
       expect(numberTerminal4s).toBeLessThanOrEqual(1);
 
-      // If terminal 1, must have terminal 2
-      if (numberTerminal1s === 1) {
-        expect(numberTerminal2s).toBe(1);
-      }
+      const validTerminalCounts: [number, number, number, number][] = [
+        [0, 0, 0, 0], // No terminals
+        [1, 1, 0, 0], // If terminal 1, must have terminal 2
+        [1, 1, 1, 0], // Terminals must be sequential
+        [1, 1, 1, 1], //
+      ];
 
-      // Terminals must be sequential
-      if (numberTerminal4s === 1) {
-        expect(numberTerminal3s).toBe(1);
-        expect(numberTerminal2s).toBe(1);
-        expect(numberTerminal1s).toBe(1);
-      }
-      if (numberTerminal3s === 1) {
-        expect(numberTerminal2s).toBe(1);
-        expect(numberTerminal1s).toBe(1);
-      }
-      if (numberTerminal2s === 1) {
-        expect(numberTerminal1s).toBe(1);
-      }
+      expect(validTerminalCounts).toContainEqual([
+        numberTerminal1s,
+        numberTerminal2s,
+        numberTerminal3s,
+        numberTerminal4s,
+      ]);
     },
   );
 

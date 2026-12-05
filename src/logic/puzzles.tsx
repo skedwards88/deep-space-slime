@@ -2672,3 +2672,6 @@ export const puzzles: Record<
   PuzzleId,
   PuzzleMetadata<PuzzleId>
 > = puzzlesDefined;
+
+// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+export const allPuzzleIds = Object.keys(puzzles) as PuzzleId[];

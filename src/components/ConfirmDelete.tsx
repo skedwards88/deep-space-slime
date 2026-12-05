@@ -13,6 +13,11 @@ export default function ConfirmDelete({
     setCustomBuildIndexToDelete,
   } = useBuilderContext();
 
+  // shouldn't get hit but required for TS
+  if (customBuildIndexToDelete == null) {
+    throw new Error("no index to delete");
+  }
+
   return (
     <div className="App info">
       <p className="infoText">Are you sure you want to delete this puzzle?</p>
@@ -21,7 +26,7 @@ export default function ConfirmDelete({
           className="textButton"
           onClick={() => {
             const newSavedBuilds = savedCustomBuilds.slice();
-            newSavedBuilds.splice(customBuildIndexToDelete!, 1);
+            newSavedBuilds.splice(customBuildIndexToDelete, 1);
             setSavedCustomBuilds(newSavedBuilds);
             setCustomBuildIndexToDelete(null);
             setDisplay("builderOverview");

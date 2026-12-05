@@ -3,12 +3,7 @@ import {gameInit} from "./gameInit";
 import {updateStateWithBacktrack} from "./updateStateWithBacktrack";
 import {updateStateWithExtension} from "./updateStateWithExtension";
 import {getValidNextIndexes} from "./getValidNextIndexes";
-import {
-  customRobotMood,
-  customStartingText,
-  numColumns,
-  numRows,
-} from "./constants";
+import {customStartingText, numColumns, numRows} from "./constants";
 import {features} from "./features";
 import type {ReactNode} from "react";
 import type {PuzzleId, RobotMood} from "./puzzles";
@@ -46,7 +41,7 @@ export function gameReducer(
           numColumns,
           numRows,
           maxNumber: currentGameState.maxNumber,
-          currentCivilians: currentGameState.civilianHistory[0],
+          currentCivilians: currentGameState.civilianHistory[0] ?? [],
           powerCount: 0,
         });
         return {
@@ -57,7 +52,7 @@ export function gameReducer(
           keyCount: 0,
           numberCount: 0,
           blasterCount: 0,
-          civilianHistory: [currentGameState.civilianHistory[0]],
+          civilianHistory: [currentGameState.civilianHistory[0] ?? []],
         };
       }
 
@@ -80,9 +75,7 @@ export function gameReducer(
           numberCount: stateWithBacktrackedPath.numberCount,
           maxNumber: currentGameState.maxNumber,
           currentCivilians:
-            stateWithBacktrackedPath.civilianHistory[
-              stateWithBacktrackedPath.civilianHistory.length - 1
-            ],
+            stateWithBacktrackedPath.civilianHistory.at(-1) ?? [],
           powerCount: stateWithBacktrackedPath.powerCount,
           allowStart: true,
         });
@@ -110,10 +103,7 @@ export function gameReducer(
         hasBlaster: stateWithExtendedPath.blasterCount > 0,
         numberCount: stateWithExtendedPath.numberCount,
         maxNumber: currentGameState.maxNumber,
-        currentCivilians:
-          stateWithExtendedPath.civilianHistory[
-            stateWithExtendedPath.civilianHistory.length - 1
-          ],
+        currentCivilians: stateWithExtendedPath.civilianHistory.at(-1) ?? [],
         powerCount: stateWithExtendedPath.powerCount,
         allowStart: true,
       });
@@ -131,7 +121,7 @@ export function gameReducer(
         numColumns,
         numRows,
         maxNumber: currentGameState.maxNumber,
-        currentCivilians: currentGameState.civilianHistory[0],
+        currentCivilians: currentGameState.civilianHistory[0] ?? [],
         powerCount: 0,
       });
       return {
@@ -142,17 +132,22 @@ export function gameReducer(
         keyCount: 0,
         numberCount: 0,
         blasterCount: 0,
-        civilianHistory: [currentGameState.civilianHistory[0]],
+        civilianHistory: [currentGameState.civilianHistory[0] ?? []],
       };
     }
     case "overwritePath": {
       const puzzle = currentGameState.puzzle;
       const newPath = payload.newPath;
 
+      // shouldn't get hit but required for TS
+      if (newPath[0] == null) {
+        throw new Error("empty path");
+      }
+
       // Iteratively update the state with the new path so that the inventory matches
       const startingValidNextIndexes = getValidNextIndexes({
         path: [newPath[0]],
-        currentCivilians: currentGameState.civilianHistory[0],
+        currentCivilians: currentGameState.civilianHistory[0] ?? [],
         puzzle: currentGameState.puzzle,
         numColumns,
         numRows,
@@ -171,9 +166,9 @@ export function gameReducer(
         blasterCount: 0,
       };
 
-      for (let index = 1; index < newPath.length; index++) {
+      for (const pathIndex of newPath) {
         updatedState = updateStateWithExtension({
-          index: newPath[index],
+          index: pathIndex,
           currentGameState: {...updatedState},
           puzzle,
         });
@@ -187,10 +182,7 @@ export function gameReducer(
           hasBlaster: updatedState.blasterCount > 0,
           numberCount: updatedState.numberCount,
           maxNumber: currentGameState.maxNumber,
-          currentCivilians:
-            updatedState.civilianHistory[
-              updatedState.civilianHistory.length - 1
-            ],
+          currentCivilians: updatedState.civilianHistory.at(-1) ?? [],
           powerCount: updatedState.powerCount,
           allowStart: true,
         });
@@ -223,7 +215,7 @@ export function gameReducer(
       return {
         ...currentGameState,
         startingText: payload.startingText ?? customStartingText,
-        robotStartMood: payload.robotStartMood || customRobotMood,
+        robotStartMood: payload.robotStartMood,
       };
     }
     default: {

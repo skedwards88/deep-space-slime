@@ -4,8 +4,10 @@ import {
   useReducer,
   useState,
   useEffect,
+  useMemo,
+  useEffectEvent,
+  useRef,
 } from "react";
-import React from "react";
 import type {GameState} from "../logic/gameInit";
 import {gameInit} from "../logic/gameInit";
 import {gameReducer} from "../logic/gameReducer";
@@ -57,16 +59,17 @@ export function GameContextProvider({
     gameInit,
   );
 
-  React.useEffect(() => {
+  useEffect(() => {
     saveToStorage("deepSpaceSlimeSavedState", gameState);
   }, [gameState]);
 
   const maxPathsToFind = 100;
-  const [allGamePaths, setAllGamePaths] = React.useState<number[][]>([]);
+  const [allGamePaths, setAllGamePaths] = useState<number[][]>([]);
   const [gamePathCalculationStatus, setGamePathCalculationStatus] =
-    React.useState<GamePathCalculationStatusType>("idle");
+    useState<GamePathCalculationStatusType>("idle");
 
-  const onCalculatePaths = React.useEffectEvent(() => {
+  const onCalculatePaths = useEffectEvent(() => {
+    // eslint-disable-next-line no-console
     console.log("CALCULATING game paths");
 
     setGamePathCalculationStatus("calculating");
@@ -89,19 +92,25 @@ export function GameContextProvider({
     ): void => {
       setAllGamePaths(event.data);
       setGamePathCalculationStatus("done");
+      // eslint-disable-next-line no-console
       console.log(
         `DONE CALCULATING game paths. Found ${String(event.data.length)} paths.`,
       );
     };
 
+    worker.onerror = (event): void => {
+      console.error("Builder path worker failed", event);
+    };
+
     return worker;
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentionally tracking that the worker is starting
     const worker = onCalculatePaths();
 
     return (): void => {
+      // eslint-disable-next-line no-console
       console.log("terminating game path calculation");
       setGamePathCalculationStatus("done");
       worker.terminate();
@@ -120,7 +129,7 @@ export function GameContextProvider({
   );
 
   // Store the previous state so that we can infer which analytics events to send
-  const previousCompletedLevelsRef = React.useRef(completedLevels);
+  const previousCompletedLevelsRef = useRef(completedLevels);
 
   useEffect(() => {
     // Send analytics about any newly completed levels
@@ -166,20 +175,26 @@ export function GameContextProvider({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gameState.puzzleID]);
 
-  return (
-    <GameContext.Provider
-      value={{
-        gameState,
-        dispatchGameState,
-        completedLevels,
-        setCompletedLevels,
-        allGamePaths,
-        gamePathCalculationStatus,
-      }}
-    >
-      {children}
-    </GameContext.Provider>
+  const value = useMemo(
+    () => ({
+      gameState,
+      dispatchGameState,
+      completedLevels,
+      setCompletedLevels,
+      allGamePaths,
+      gamePathCalculationStatus,
+    }),
+    [
+      gameState,
+      dispatchGameState,
+      completedLevels,
+      setCompletedLevels,
+      allGamePaths,
+      gamePathCalculationStatus,
+    ],
   );
+
+  return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }
 
 export function useGameContext(): GameContextType {

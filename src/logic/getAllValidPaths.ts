@@ -40,7 +40,12 @@ export function getAllValidPaths({
       return;
     }
 
-    const currentPathState = pathStateHistory[pathStateHistory.length - 1];
+    const currentPathState = pathStateHistory.at(-1);
+
+    // should never get hit but required for TS
+    if (currentPathState == null) {
+      throw new Error("no path state");
+    }
 
     const validNextIndexes = getValidNextIndexes({
       path: currentPathState.path,
@@ -48,10 +53,7 @@ export function getAllValidPaths({
       hasKey: currentPathState.keyCount > 0,
       hasBlaster: currentPathState.blasterCount > 0,
       numberCount: currentPathState.numberCount,
-      currentCivilians:
-        currentPathState.civilianHistory[
-          currentPathState.civilianHistory.length - 1
-        ],
+      currentCivilians: currentPathState.civilianHistory.at(-1) ?? [],
       // These are constant every time
       puzzle,
       maxNumber,

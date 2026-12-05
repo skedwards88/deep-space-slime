@@ -1,17 +1,21 @@
 import {useGameContext} from "./GameContextProvider";
+import type {PuzzleId} from "../logic/puzzles";
 import {puzzles} from "../logic/puzzles";
 import {firstPuzzleId, mapTypes} from "../logic/puzzles";
 import type {DisplayState} from "./App";
 
 function getNumberOfCampaignLevels(): number {
   let reachedEndOfCampaign = false;
-  let currentPuzzle = firstPuzzleId;
+  let currentPuzzle: PuzzleId | undefined = firstPuzzleId;
   let totalPuzzleCount = 0;
 
-  while (!reachedEndOfCampaign) {
+  while (!reachedEndOfCampaign && currentPuzzle != null) {
+    // nextPuzzle is only undefined for the very last bonus puzzle but still need to guard against it
     totalPuzzleCount++;
-    currentPuzzle = puzzles[currentPuzzle].nextPuzzle!; // nextPuzzle is only undefined for the very last bonus puzzle
-    reachedEndOfCampaign = puzzles[currentPuzzle].type !== mapTypes.campaign;
+    currentPuzzle = puzzles[currentPuzzle].nextPuzzle;
+    reachedEndOfCampaign =
+      currentPuzzle == null ||
+      puzzles[currentPuzzle].type !== mapTypes.campaign;
   }
 
   return totalPuzzleCount;

@@ -61,6 +61,7 @@ type PersistedState = Omit<
 
 const gameStateValidators: Validators<PersistedState> = {
   isCustom: (input): input is boolean => typeof input === "boolean",
+  fullyInitialized: (input) => input === true,
   station: (input): input is string => typeof input === "string",
   roomName: (input): input is string => typeof input === "string",
   powerCount: isNonNegativeInteger,
@@ -87,8 +88,14 @@ function civiliansValidQ(
   }
 
   // false if civilians added or removed during history
+  const startingCivilians = civilianHistory[0];
+
+  if (startingCivilians == null) {
+    return false;
+  }
+
   for (const civilians of civilianHistory) {
-    if (civilians.length !== civilianHistory[0].length) {
+    if (civilians.length !== startingCivilians.length) {
       return false;
     }
   }
@@ -96,17 +103,28 @@ function civiliansValidQ(
   for (let index = 0; index < civilianHistory.length; index++) {
     const civilians = civilianHistory[index];
 
+    if (civilians == null) {
+      return false;
+    }
+
     // civilian out of range
-    if (civilians.some((entry) => entry >= puzzle.length || entry < 0)) {
+    if (
+      civilians.some(
+        (civilianPosition) =>
+          civilianPosition >= puzzle.length || civilianPosition < 0,
+      )
+    ) {
       return false;
     }
 
     // civilian on forbidden feature
     if (
-      civilians.some((entry) =>
-        (civilianForbiddenFeatures as readonly FeatureValue[]).includes(
-          puzzle[entry],
-        ),
+      civilians.some(
+        (civilianPosition) =>
+          puzzle[civilianPosition] != null && // this should always be true based on the earlier checks but is required by TS
+          (civilianForbiddenFeatures as readonly FeatureValue[]).includes(
+            puzzle[civilianPosition],
+          ),
       )
     ) {
       return false;
@@ -114,7 +132,11 @@ function civiliansValidQ(
 
     // civilian on slime
     const pathAtPoint = path.slice(0, index + 1);
-    if (civilians.some((entry) => pathAtPoint.includes(entry))) {
+    if (
+      civilians.some((civilianPosition) =>
+        pathAtPoint.includes(civilianPosition),
+      )
+    ) {
       return false;
     }
   }
@@ -154,9 +176,16 @@ function nonCustomValidQ(input: PersistedState): boolean {
   const [, expectedStartingCivilians] = convertStringToPuzzleAndCivilians(
     puzzles[input.puzzleID].puzzleStringWithCivilians,
   );
+
+  const startingCivilians = input.civilianHistory[0];
+
+  if (startingCivilians == null) {
+    return false;
+  }
+
   const civiliansMatch = arraysMatchQ(
     expectedStartingCivilians,
-    input.civilianHistory[0],
+    startingCivilians,
   );
 
   // starting civilians not matching expected
@@ -169,7 +198,7 @@ function nonCustomValidQ(input: PersistedState): boolean {
   );
   const actualPuzzle = convertPuzzleAndCiviliansToPuzzle(
     input.puzzle,
-    input.civilianHistory[0],
+    startingCivilians,
   );
   const puzzlesMatch = arraysMatchQ(expectedPuzzle, actualPuzzle);
 

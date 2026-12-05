@@ -53,29 +53,38 @@ export function updateStateWithExtension({
   puzzle: PuzzleArray;
 }): GameState | PathState {
   const path = currentGameState.path;
-  const lastIndexInPath = path[path.length - 1];
+  const lastIndexInPath = path.at(-1);
+
+  // shouldn't get hit but required for TS
+  if (lastIndexInPath == null) {
+    throw new Error("empty path");
+  }
+
+  const currentFeature = puzzle[index];
+
+  // shouldn't get hit but required for TS
+  if (currentFeature == null) {
+    throw new Error("index out of range");
+  }
 
   const newPath = [...currentGameState.path, index];
 
   const newCivilians = pushCivilians({
     pushedFrom: lastIndexInPath,
     pushedCivilian: index,
-    civilians:
-      currentGameState.civilianHistory[
-        currentGameState.civilianHistory.length - 1
-      ],
+    civilians: currentGameState.civilianHistory.at(-1) ?? [],
   });
 
   let newKeyCount = currentGameState.keyCount;
-  if (puzzle[index] === features.key) {
+  if (currentFeature === features.key) {
     newKeyCount++;
   }
-  if (puzzle[index] === features.door) {
+  if (currentFeature === features.door) {
     newKeyCount--;
   }
 
   let newBlasterCount = currentGameState.blasterCount;
-  if (puzzle[index] === features.blaster) {
+  if (currentFeature === features.blaster) {
     newBlasterCount++;
   }
   // Assume that moving with a blaster if not moving to an adjacent index
@@ -87,29 +96,29 @@ export function updateStateWithExtension({
   });
   if (!adjacentIndexes.includes(index)) {
     let numberPortalsVisited = 0;
-    if (puzzle[index] === features.portal) {
-      newPath.forEach((index) => {
-        const feature = puzzle[index];
+    if (currentFeature === features.portal) {
+      newPath.forEach((newPathIndex) => {
+        const feature = puzzle[newPathIndex];
         if (feature === features.portal) {
           numberPortalsVisited++;
         }
       });
     }
     const isPortalTravel =
-      puzzle[index] === features.portal && numberPortalsVisited % 2 === 0;
+      currentFeature === features.portal && numberPortalsVisited % 2 === 0;
     if (!isPortalTravel) {
       newBlasterCount--;
     }
   }
 
-  const parsedNumber = Number.parseInt(puzzle[index]);
+  const parsedNumber = Number.parseInt(currentFeature);
   const spaceIsNumber = Number.isInteger(parsedNumber);
   const newNumberCount = spaceIsNumber
     ? parsedNumber
     : currentGameState.numberCount;
 
   const newPowerCount =
-    puzzle[index] === features.power
+    currentFeature === features.power
       ? currentGameState.powerCount + 1
       : currentGameState.powerCount;
 

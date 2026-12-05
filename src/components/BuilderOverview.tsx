@@ -43,9 +43,14 @@ function BuilderEntry({
         className="controlButton"
         disabled={savedCustomBuilds.length >= 400}
         onClick={() => {
-          const newSavedBuilds = savedCustomBuilds.slice();
-          newSavedBuilds.splice(index, 0, savedCustomBuilds[index]);
-          setSavedCustomBuilds(newSavedBuilds);
+          const copied = structuredClone(savedCustomBuilds[index]);
+
+          // shouldn't get hit but is required for TS
+          if (copied === undefined) {
+            throw new Error("nonexistent build");
+          }
+
+          setSavedCustomBuilds(savedCustomBuilds.toSpliced(index, 0, copied));
         }}
       />
 

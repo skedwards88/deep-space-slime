@@ -21,6 +21,7 @@ import {features} from "./features";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
 
 type PreInitGameState = {
+  fullyInitialized: false;
   isCustom: boolean;
   customIndex?: number | undefined;
   puzzleID: PuzzleId | "custom";
@@ -34,7 +35,8 @@ type PreInitGameState = {
   civilianHistory: number[][];
 };
 
-export type GameState = PreInitGameState & {
+export type GameState = Omit<PreInitGameState, "fullyInitialized"> & {
+  fullyInitialized: true;
   powerCount: number;
   keyCount: number;
   blasterCount: number;
@@ -83,8 +85,15 @@ function customInit({
     if (!resolvedCustomSeed.startsWith("custom-")) {
       throw new Error("Custom seed did not start with 'custom-'");
     }
+
     resolvedCustomSeed = resolvedCustomSeed.substring("custom-".length);
+
     [customName, customEncodedPuzzle] = resolvedCustomSeed.split("_");
+
+    if (customName == null || customEncodedPuzzle == null) {
+      throw new Error("couldn't resolve custom name or encoding");
+    }
+
     customName = customName.replaceAll("+", " ");
     [puzzle, startingCivilians] =
       convertStringToPuzzleAndCivilians(customEncodedPuzzle);
@@ -121,6 +130,7 @@ function customInit({
   }
 
   return {
+    fullyInitialized: false,
     isCustom: true,
     customIndex,
     puzzleID: "custom",
@@ -193,6 +203,7 @@ function nonCustomInit({
     puzzleData.puzzleStringWithCivilians,
   );
   return {
+    fullyInitialized: false,
     isCustom: false,
     puzzleID: resolvedPuzzleID,
     station: puzzleData.station,
@@ -257,10 +268,8 @@ export function gameInit({
       ? customInit({useSaved, customSeed, customIndex})
       : nonCustomInit({useSaved, puzzleID});
 
-  // Use this as a proxy to see if using the saved state and can return here
-  // (powerCount is only populated after this point for brand new games)
-  if ("powerCount" in baseState) {
-    return baseState as GameState;
+  if (baseState.fullyInitialized) {
+    return baseState;
   }
 
   const puzzle = baseState.puzzle;
@@ -277,12 +286,13 @@ export function gameInit({
     numColumns,
     numRows,
     maxNumber,
-    currentCivilians: baseState.civilianHistory[0],
+    currentCivilians: baseState.civilianHistory[0] ?? [],
     powerCount: 0,
   });
 
   return {
     ...baseState,
+    fullyInitialized: true,
     powerCount: 0,
     keyCount: 0,
     blasterCount: 0,

@@ -30,7 +30,7 @@ export function indexesAdjacentQ({
   const columnA = indexA % numColumns;
   const rowA = Math.floor(indexA / numColumns);
 
-  const rowColDiffs = [
+  const rowColDiffs: [number, number][] = [
     [1, 0],
     [-1, 0],
     [0, 1],

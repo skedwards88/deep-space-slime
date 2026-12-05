@@ -23,7 +23,20 @@ export function updateStateWithBacktrack({
   puzzle: PuzzleArray;
 }): GameState {
   const path = currentGameState.path;
-  const lastIndexInPath = path[path.length - 1];
+  const lastIndexInPath = path.at(-1);
+
+  // shouldn't get hit but required for TS
+  if (lastIndexInPath == null) {
+    throw new Error("empty path");
+  }
+
+  const lastFeatureInPath = puzzle[lastIndexInPath];
+
+  // shouldn't get hit but required for TS
+  if (lastFeatureInPath == null) {
+    throw new Error("index out of range");
+  }
+
   const newPath = path.slice(0, path.length - 1);
   const newCivilianHistory = currentGameState.civilianHistory.slice(
     0,
@@ -31,15 +44,15 @@ export function updateStateWithBacktrack({
   );
 
   let newKeyCount = currentGameState.keyCount;
-  if (puzzle[lastIndexInPath] === features.key) {
+  if (lastFeatureInPath === features.key) {
     newKeyCount--;
   }
-  if (puzzle[lastIndexInPath] === features.door) {
+  if (lastFeatureInPath === features.door) {
     newKeyCount++;
   }
 
   let newBlasterCount = currentGameState.blasterCount;
-  if (puzzle[lastIndexInPath] === features.blaster) {
+  if (lastFeatureInPath === features.blaster) {
     newBlasterCount--;
   }
 
@@ -53,8 +66,8 @@ export function updateStateWithBacktrack({
   if (!adjacentIndexes.includes(index)) {
     let numberPortalsVisited = 0;
     if (puzzle[index] === features.portal) {
-      newPath.forEach((index) => {
-        const feature = puzzle[index];
+      newPath.forEach((newPathIndex) => {
+        const feature = puzzle[newPathIndex];
         if (feature === features.portal) {
           numberPortalsVisited++;
         }
@@ -67,14 +80,12 @@ export function updateStateWithBacktrack({
     }
   }
 
-  const newNumberCount = Number.isInteger(
-    Number.parseInt(puzzle[lastIndexInPath]),
-  )
+  const newNumberCount = Number.isInteger(Number.parseInt(lastFeatureInPath))
     ? currentGameState.numberCount - 1
     : currentGameState.numberCount;
 
   const newPowerCount =
-    puzzle[lastIndexInPath] === features.power
+    lastFeatureInPath === features.power
       ? currentGameState.powerCount - 1
       : currentGameState.powerCount;
 

@@ -25,7 +25,7 @@ describe("isValidSavedCustomBuild", () => {
   test.each(["test!", "test_1", true, null, undefined])(
     "invalid room name fails: %p",
     (input) => {
-      const updatedInput = [...basicValid];
+      const updatedInput: unknown[] = [...basicValid];
       updatedInput[0] = input;
       expect(isValidSavedCustomBuild(updatedInput)).toBe(false);
     },
@@ -50,7 +50,7 @@ describe("isValidSavedCustomBuild", () => {
   test.each(["1BJQBF", true, null, undefined])(
     "invalid puzzle string fails: %p",
     (input) => {
-      const updatedInput = [...basicValid];
+      const updatedInput: unknown[] = [...basicValid];
       updatedInput[1] = input;
       expect(isValidSavedCustomBuild(updatedInput)).toBe(false);
     },
@@ -71,7 +71,7 @@ describe("isValidSavedCustomBuild", () => {
   test.each(["true", 1, null, undefined])(
     "invalid isValid fails: %p",
     (input) => {
-      const updatedInput = [...basicValid];
+      const updatedInput: unknown[] = [...basicValid];
       updatedInput[2] = input;
       expect(isValidSavedCustomBuild(updatedInput)).toBe(false);
     },
@@ -86,7 +86,7 @@ describe("isValidSavedCustomBuild", () => {
   test.each(["true", 1, null, undefined])(
     "invalid hasSolutions fails: %p",
     (input) => {
-      const updatedInput = [...basicValid];
+      const updatedInput: unknown[] = [...basicValid];
       updatedInput[3] = input;
       expect(isValidSavedCustomBuild(updatedInput)).toBe(false);
     },

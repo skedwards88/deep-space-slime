@@ -54,12 +54,14 @@ export function getSlimeDirectionForStart(
   path: number[],
   numColumns: number,
 ): `center-${CardinalDirections}` | null {
+  const [firstIndex, secondIndex] = path;
+
   // If the player hasn't moved from start, no direction
-  if (path.length <= 1) {
+  if (firstIndex == null || secondIndex == null) {
     return null;
   }
 
-  const exitDirection = getDirection(path[0], path[1], numColumns);
+  const exitDirection = getDirection(firstIndex, secondIndex, numColumns);
   return `center-${exitDirection}`;
 }
 
@@ -209,8 +211,14 @@ export function getSlimeDirections({
   }
 
   for (const blastedSquare of blastedSquares) {
+    // shouldn't get hit but required for TS
+    if (directions[blastedSquare] == null) {
+      continue;
+    }
+
     directions[blastedSquare] =
-      `${directions[blastedSquare]}-blaster` as AllDirections; // need to type cast since TS otherwise assumes could be blasted twice
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- need to type cast since TS otherwise assumes could be blasted twice
+      `${directions[blastedSquare]}-blaster` as AllDirections;
   }
 
   return directions;
