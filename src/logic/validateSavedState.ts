@@ -14,6 +14,8 @@ import {
   isArrayOf,
   isArrayOfArrayOf,
   isNonNegativeInteger,
+  isString,
+  optional,
   validateObject,
 } from "@skedwards88/shared-components/src/logic/validators";
 import type {GameState} from "./gameInit";
@@ -42,15 +44,8 @@ export function hasIsCustom(input: unknown): input is {isCustom: boolean} {
   );
 }
 
-function optional<T>(
-  input: unknown,
-  guard: (input: unknown) => input is T,
-): input is T | undefined {
-  return input === undefined || guard(input);
-}
-
 // Not validating these fields so that they can change without losing player progress
-type PersistedState = Omit<
+export type PersistedState = Omit<
   GameState,
   | "robotStartMood"
   | "robotEndMood"
@@ -62,8 +57,8 @@ type PersistedState = Omit<
 const gameStateValidators: Validators<PersistedState> = {
   isCustom: (input): input is boolean => typeof input === "boolean",
   fullyInitialized: (input) => input === true,
-  station: (input): input is string => typeof input === "string",
-  roomName: (input): input is string => typeof input === "string",
+  station: isString,
+  roomName: isString,
   powerCount: isNonNegativeInteger,
   keyCount: isNonNegativeInteger,
   blasterCount: isNonNegativeInteger,
@@ -218,4 +213,8 @@ export function savedStateValidQ(input: unknown): input is PersistedState {
       (!input.isCustom && nonCustomValidQ(input))) &&
     civiliansValidQ(input.civilianHistory, input.path, input.puzzle)
   );
+}
+
+export function parseSavedState(input: unknown): PersistedState | undefined {
+  return savedStateValidQ(input) ? input : undefined;
 }

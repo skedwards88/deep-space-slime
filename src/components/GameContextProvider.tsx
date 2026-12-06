@@ -21,7 +21,6 @@ import {
   saveToStorage,
 } from "@skedwards88/shared-components/src/logic/safeStorage";
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
-import {isArrayOf} from "@skedwards88/shared-components/src/logic/validators";
 import {isPuzzleId} from "../logic/validateSavedState";
 import type {PuzzleId} from "../logic/puzzles";
 
@@ -119,9 +118,10 @@ export function GameContextProvider({
 
   const savedCompletedLevels = getFromStorage(
     "deepSpaceSlimeSavedCompletedLevels",
-    (input) => isArrayOf(input, isPuzzleId, true),
-    (input) =>
-      Array.isArray(input) ? input.filter((entry) => isPuzzleId(entry)) : input,
+    (input): PuzzleId[] | undefined =>
+      Array.isArray(input)
+        ? input.filter((entry) => isPuzzleId(entry))
+        : undefined,
   );
 
   const [completedLevels, setCompletedLevels] = useState<PuzzleId[]>(

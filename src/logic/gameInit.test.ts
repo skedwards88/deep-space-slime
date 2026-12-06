@@ -13,8 +13,6 @@ import * as getValidNextIndexes from "./getValidNextIndexes";
 import * as getAllValidPaths from "./getAllValidPaths";
 import * as validateSavedStateModule from "./validateSavedState";
 
-const validateSpy = jest.spyOn(validateSavedStateModule, "savedStateValidQ");
-
 describe("gameInit saved state usage", () => {
   beforeEach(() => {
     localStorage.clear();
@@ -22,17 +20,22 @@ describe("gameInit saved state usage", () => {
   });
 
   test("returns saved state (except sets mouseIsActive to false and overwrites some fields) if useSaved is true and saved state is valid", () => {
+    jest.spyOn(validateSavedStateModule, "parseSavedState").mockImplementation(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+      (input) => input as validateSavedStateModule.PersistedState,
+    );
+
     const savedState = {
       puzzleID: "campaign/quarantine/entry" as PuzzleId,
       isCustom: false,
       powerCount: 5,
       fullyInitialized: true,
     };
+
     localStorage.setItem(
       "deepSpaceSlimeSavedState",
       JSON.stringify(savedState),
     );
-    validateSpy.mockReturnValue(true);
 
     const result = gameInit({
       useSaved: true,
@@ -50,16 +53,18 @@ describe("gameInit saved state usage", () => {
       robotEndMood: puzzles[savedState.puzzleID].robotEndMood,
       fullyInitialized: true,
     });
-    expect(validateSpy).toHaveBeenCalledWith(savedState);
   });
 
   test("ignores saved state if useSaved is true but saved state is invalid", () => {
+    jest
+      .spyOn(validateSavedStateModule, "parseSavedState")
+      .mockImplementation(() => undefined);
+
     const savedState = {some: "state"};
     localStorage.setItem(
       "deepSpaceSlimeSavedState",
       JSON.stringify(savedState),
     );
-    validateSpy.mockReturnValue(false);
 
     const result = gameInit({
       useSaved: true,
@@ -67,17 +72,19 @@ describe("gameInit saved state usage", () => {
     });
 
     expect(result).not.toStrictEqual(savedState);
-    expect(validateSpy).toHaveBeenCalledWith(savedState);
   });
 
   test("uses the saved ID if useSaved is true and the saved puzzle is not custom but the saved state is invalid", () => {
+    jest
+      .spyOn(validateSavedStateModule, "parseSavedState")
+      .mockImplementation(() => undefined);
+
     const savedID = "campaign/quarantine/entry";
     const savedState = {isCustom: false, puzzleID: savedID, some: "state"};
     localStorage.setItem(
       "deepSpaceSlimeSavedState",
       JSON.stringify(savedState),
     );
-    validateSpy.mockReturnValue(false);
 
     const result = gameInit({
       useSaved: true,
@@ -86,10 +93,14 @@ describe("gameInit saved state usage", () => {
 
     expect(result).not.toStrictEqual(savedState);
     expect(result.puzzleID).toBe(savedID);
-    expect(validateSpy).toHaveBeenCalledWith(savedState);
   });
 
   test("ignores saved state if useSaved is false", () => {
+    jest.spyOn(validateSavedStateModule, "parseSavedState").mockImplementation(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+      (input) => input as validateSavedStateModule.PersistedState,
+    );
+
     const savedState = {some: "state"};
     localStorage.setItem(
       "deepSpaceSlimeSavedState",
@@ -101,7 +112,6 @@ describe("gameInit saved state usage", () => {
       puzzleID: "campaign/quarantine/entry",
     });
 
-    expect(validateSpy).not.toHaveBeenCalled();
     expect(result).toHaveProperty("puzzleID", "campaign/quarantine/entry");
   });
 

@@ -13,6 +13,7 @@ import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStora
 import {
   isNonNegativeInteger,
   isYYYYMMDDString,
+  parseFromGuard,
 } from "@skedwards88/shared-components/src/logic/validators";
 
 type ShareContextType = {
@@ -43,7 +44,7 @@ export function ShareContextProvider({
 
   const savedHintsLastReset = getFromStorage(
     "deepSpaceSlimeSavedHintsLastReset",
-    isYYYYMMDDString,
+    (input) => parseFromGuard(input, isYYYYMMDDString),
   );
   const today = getSeedFromDate();
 
@@ -60,7 +61,7 @@ export function ShareContextProvider({
 
   const savedHintsRemaining = getFromStorage(
     "deepSpaceSlimeSavedHintsRemaining",
-    isNonNegativeInteger,
+    (input) => parseFromGuard(input, isNonNegativeInteger),
   );
 
   const [hintsRemaining, setHintsRemaining] = useState<number>(

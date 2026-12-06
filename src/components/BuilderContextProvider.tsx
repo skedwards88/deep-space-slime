@@ -19,8 +19,7 @@ import {
   saveToStorage,
 } from "@skedwards88/shared-components/src/logic/safeStorage";
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
-import {isArrayOf} from "@skedwards88/shared-components/src/logic/validators";
-import {isValidSavedCustomBuild} from "../logic/isValidSavedCustomBuild";
+import {parseSavedCustomBuilds} from "../logic/isValidSavedCustomBuild";
 import type {BuilderState} from "../logic/builderInit";
 
 export type SavedCustomBuildType = [
@@ -55,7 +54,7 @@ export function BuilderContextProvider({
 }): React.JSX.Element {
   const presavedCustomBuilds = getFromStorage(
     "deepSpaceSlimeSavedCustomBuilds",
-    (input) => isArrayOf(input, isValidSavedCustomBuild, true),
+    parseSavedCustomBuilds,
   );
 
   const [savedCustomBuilds, setSavedCustomBuilds] = useState<

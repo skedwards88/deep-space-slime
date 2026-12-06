@@ -1,5 +1,9 @@
 import React from "react";
 import {getFromStorage} from "@skedwards88/shared-components/src/logic/safeStorage";
+import {
+  isBoolean,
+  parseFromGuard,
+} from "@skedwards88/shared-components/src/logic/validators";
 
 function handlePlayPause(
   isPlaying: boolean,
@@ -26,9 +30,8 @@ export default function Audio({
 }: {
   audioRef: React.RefObject<HTMLAudioElement | null>;
 }): React.JSX.Element {
-  const savedIsPlaying = getFromStorage(
-    "deepSpaceSlimeSavedAudio",
-    (input) => typeof input === "boolean",
+  const savedIsPlaying = getFromStorage("deepSpaceSlimeSavedAudio", (input) =>
+    parseFromGuard(input, isBoolean),
   );
 
   const [isPlaying, setIsPlaying] = React.useState<boolean>(
