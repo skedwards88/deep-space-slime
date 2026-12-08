@@ -383,19 +383,21 @@ function PuzzleSquare({
 
 function NonCustomPuzzleSolvedButtons({
   puzzleID,
-  dispatchGameState,
   setHintWaitIsOver,
   setMessageOverride,
   setRobotMoodOverride,
   setDisplay,
 }: {
   puzzleID: PuzzleId;
-  dispatchGameState: React.Dispatch<GamePayload>;
   setHintWaitIsOver: React.Dispatch<React.SetStateAction<boolean>>;
   setMessageOverride: React.Dispatch<React.SetStateAction<ReactNode>>;
   setRobotMoodOverride: React.Dispatch<React.SetStateAction<RobotMood | null>>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
+    const {
+    dispatchGameState,
+  } = useGameContext();
+
   const nextPuzzleID = puzzles[puzzleID].nextPuzzle;
 
   let nextLevelButton;
@@ -786,7 +788,6 @@ function Game({
       return (
         <NonCustomPuzzleSolvedButtons
           puzzleID={gameState.puzzleID}
-          dispatchGameState={dispatchGameState}
           setHintWaitIsOver={setHintWaitIsOver}
           setMessageOverride={setMessageOverride}
           setRobotMoodOverride={setRobotMoodOverride}

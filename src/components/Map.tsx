@@ -6,7 +6,6 @@ import {getLowestIncompletePuzzle} from "../logic/getLowestIncompletePuzzle";
 import {campaignIsCompleteQ} from "../logic/campaignIsCompleteQ";
 import {firstPuzzleId, lastCampaignPuzzleId, mapTypes} from "../logic/puzzles";
 import type {DisplayState} from "./App";
-import type {GamePayload} from "../logic/gameReducer";
 import {isPuzzleId} from "../logic/validateSavedState";
 
 function assembleMap(
@@ -49,8 +48,6 @@ function TopLevelMapEntry({
   typeOnDisplay,
   setTypeOnDisplay,
   setDisplay,
-  dispatchGameState,
-  completedLevels,
   campaignIsComplete,
   lowestUnsolvedCampaignRoom,
 }: {
@@ -67,8 +64,6 @@ function TopLevelMapEntry({
   typeOnDisplay: PuzzleType | null;
   setTypeOnDisplay: React.Dispatch<React.SetStateAction<PuzzleType | null>>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
-  dispatchGameState: React.Dispatch<GamePayload>;
-  completedLevels: PuzzleId[];
   campaignIsComplete: boolean;
   lowestUnsolvedCampaignRoom: PuzzleId | undefined;
 }): React.JSX.Element {
@@ -84,8 +79,6 @@ function TopLevelMapEntry({
           stationOnDisplay={stationOnDisplay}
           setStationOnDisplay={setStationOnDisplay}
           setDisplay={setDisplay}
-          dispatchGameState={dispatchGameState}
-          completedLevels={completedLevels}
           campaignIsComplete={campaignIsComplete}
           lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
         />,
@@ -124,8 +117,6 @@ function StationLevelMapEntry({
   stationOnDisplay,
   setStationOnDisplay,
   setDisplay,
-  dispatchGameState,
-  completedLevels,
   campaignIsComplete,
   lowestUnsolvedCampaignRoom,
 }: {
@@ -137,11 +128,11 @@ function StationLevelMapEntry({
   stationOnDisplay: string | null;
   setStationOnDisplay: React.Dispatch<React.SetStateAction<string | null>>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
-  dispatchGameState: React.Dispatch<GamePayload>;
-  completedLevels: PuzzleId[];
   campaignIsComplete: boolean;
   lowestUnsolvedCampaignRoom: PuzzleId | undefined;
 }): React.JSX.Element {
+    const { completedLevels} = useGameContext();
+
   let roomElements: React.JSX.Element[] = [];
   if (stationOnDisplay === stationName) {
     const lowestUnsolvedIndex = roomDatas.findIndex(
@@ -154,8 +145,6 @@ function StationLevelMapEntry({
         roomName={roomData.roomName}
         puzzleID={roomData.puzzleID}
         setDisplay={setDisplay}
-        dispatchGameState={dispatchGameState}
-        completedLevels={completedLevels}
         campaignIsComplete={campaignIsComplete}
         lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
         isLowestUnsolvedOrLower={index <= lowestUnsolvedIndex}
@@ -219,8 +208,6 @@ function RoomLevelMapEntry({
   roomName,
   puzzleID,
   setDisplay,
-  dispatchGameState,
-  completedLevels,
   campaignIsComplete,
   lowestUnsolvedCampaignRoom,
   isLowestUnsolvedOrLower,
@@ -228,13 +215,13 @@ function RoomLevelMapEntry({
   roomName: string;
   puzzleID: PuzzleId;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
-  dispatchGameState: React.Dispatch<GamePayload>;
-  completedLevels: PuzzleId[];
   campaignIsComplete: boolean;
 
   lowestUnsolvedCampaignRoom: PuzzleId | undefined;
   isLowestUnsolvedOrLower: boolean;
 }): React.JSX.Element {
+    const {dispatchGameState, completedLevels} = useGameContext();
+
   // The room is available if:
   // - you previously solved it (i.e. it is in the completedLevels list)
   // - the campaign is not complete AND this is the lowest unsolved level in the campaign
@@ -309,8 +296,6 @@ export default function GameMap({
         typeOnDisplay={typeOnDisplay}
         setTypeOnDisplay={setTypeOnDisplay}
         setDisplay={setDisplay}
-        dispatchGameState={dispatchGameState}
-        completedLevels={completedLevels}
         campaignIsComplete={campaignIsComplete}
         lowestUnsolvedCampaignRoom={lowestUnsolvedCampaignRoom}
       />,
