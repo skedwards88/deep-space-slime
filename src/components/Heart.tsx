@@ -1,6 +1,8 @@
 import Share from "./Share";
 import packageJson from "../../package.json";
 import type {DisplayState} from "./App";
+import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
+import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 
 export default function Heart({
   setDisplay,
@@ -15,6 +17,8 @@ export default function Heart({
   repoName: string;
   url: string;
 }): React.JSX.Element {
+  const {userId, sessionId} = useMetadataContext();
+
   return (
     <div className="App info">
       <h1>{appName}</h1>
@@ -31,7 +35,21 @@ export default function Heart({
         <hr />
         <p>
           Join our{" "}
-          <a href="https://www.patreon.com/TwistedTrailGames">
+          <a
+            href="https://www.patreon.com/TwistedTrailGames"
+            onClick={() => {
+              sendAnalyticsCF({
+                userId,
+                sessionId,
+                analyticsToLog: [
+                  {
+                    eventName: "click_patreon_link",
+                    eventInfo: {origin: "heart"},
+                  },
+                ],
+              });
+            }}
+          >
             <strong>FREE</strong> Patreon
           </a>{" "}
           to learn about new releases.
@@ -39,7 +57,24 @@ export default function Heart({
         <hr />
         <p>
           Want more games? See all of our puzzle games at{" "}
-          <a href="https://twistedtrailgames.com/">TwistedTrailGames.com</a>.
+          <a
+            href="https://twistedtrailgames.com/"
+            onClick={() => {
+              sendAnalyticsCF({
+                userId,
+                sessionId,
+                analyticsToLog: [
+                  {
+                    eventName: "click_ttg_link",
+                    eventInfo: {origin: "heart"},
+                  },
+                ],
+              });
+            }}
+          >
+            TwistedTrailGames.com
+          </a>
+          .
         </p>
         <hr />
         <p>Thanks to our playtesters!</p>

@@ -3,6 +3,8 @@ import Share from "./Share";
 import ControlBar from "./ControlBar";
 import {useGameContext} from "./GameContextProvider";
 import type {DisplayState} from "./App";
+import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
+import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 
 export default function CampaignOver({
   setDisplay,
@@ -11,6 +13,8 @@ export default function CampaignOver({
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
   audioRef: React.RefObject<HTMLAudioElement | null>;
 }): React.JSX.Element {
+  const {userId, sessionId} = useMetadataContext();
+
   // There is a weird edge case where if the user taps (instead of drags on the)
   // exit AND the exit overlaps with a button on this component, then the app
   // registers a click event on this newly rendered button.
@@ -73,6 +77,18 @@ export default function CampaignOver({
               className="textButton"
               id="buttonLink"
               href="https://www.patreon.com/TwistedTrailGames"
+              onClick={() => {
+                sendAnalyticsCF({
+                  userId,
+                  sessionId,
+                  analyticsToLog: [
+                    {
+                      eventName: "click_patreon_link",
+                      eventInfo: {origin: "campaign_over"},
+                    },
+                  ],
+                });
+              }}
             >
               Follow
             </a>

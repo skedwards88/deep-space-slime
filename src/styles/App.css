@@ -841,6 +841,10 @@ Putting the svg and gradient animation on separate pseudo elements works.
   padding: 10px;
 }
 
+#message a {
+  color: rgb(0 162 255);
+}
+
 #custom-message-buttons {
   display: flex;
   flex-direction: row;
