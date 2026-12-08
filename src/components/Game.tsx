@@ -30,7 +30,6 @@ import {stationIntros} from "../logic/stationIntros";
 import {sendAnalyticsCF} from "@skedwards88/shared-components/src/logic/sendAnalyticsCF";
 import {useMetadataContext} from "@skedwards88/shared-components/src/components/MetadataContextProvider";
 import type {GamePayload} from "../logic/gameReducer";
-import type {BuilderPayload} from "../logic/builderReducer";
 import type {GameState} from "../logic/gameInit";
 import type {DisplayState} from "./App";
 import {isPuzzleId} from "../logic/validateSavedState";
@@ -470,16 +469,16 @@ function CustomPuzzleSolvedButtons({
   startingCivilians,
   setDisplay,
   roomName,
-  dispatchBuilderState,
   id,
 }: {
   puzzle: PuzzleArray;
   startingCivilians: number[];
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
   roomName: string;
-  dispatchBuilderState: React.Dispatch<BuilderPayload>;
   id: string;
 }): React.JSX.Element {
+  const {dispatchBuilderState} = useBuilderContext();
+
   const returnToMapButton = (
     <button
       className="textButton"
@@ -550,8 +549,6 @@ function Game({
   } = useGameContext();
 
   const {hintsRemaining, setHintsRemaining} = useShareContext();
-
-  const {dispatchBuilderState} = useBuilderContext();
 
   const {userId, sessionId} = useMetadataContext();
 
@@ -780,7 +777,6 @@ function Game({
           startingCivilians={gameState.civilianHistory[0] ?? []}
           setDisplay={setDisplay}
           roomName={gameState.roomName}
-          dispatchBuilderState={dispatchBuilderState}
           id={gameState.puzzleID}
         />
       );

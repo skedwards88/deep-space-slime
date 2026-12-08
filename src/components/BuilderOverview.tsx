@@ -1,9 +1,7 @@
-import type {ComboPayload} from "../logic/builderReducer";
 import {convertStringToPuzzle} from "../logic/convertPuzzleString";
 import {generateSeed} from "../logic/generateSeed";
 import type {DisplayState} from "./App";
 import {useBuilderContext} from "./BuilderContextProvider";
-import type {SavedCustomBuild} from "./BuilderContextProvider";
 import {useShareContext} from "./ShareContextProvider";
 
 function BuilderEntry({
@@ -12,21 +10,19 @@ function BuilderEntry({
   isValid,
   hasSolutions,
   id,
-  dispatchBuilderState,
   setDisplay,
-  savedCustomBuilds,
-  setCustomBuildIdToDelete,
+  isMaxedOut,
 }: {
   encodedPuzzle: string;
   roomName: string;
   isValid: boolean;
   hasSolutions: boolean;
   id: string;
-  dispatchBuilderState: React.Dispatch<ComboPayload>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
-  savedCustomBuilds: SavedCustomBuild[];
-  setCustomBuildIdToDelete: React.Dispatch<React.SetStateAction<string | null>>;
+  isMaxedOut: boolean;
 }): React.JSX.Element {
+  const {dispatchBuilderState, setCustomBuildIdToDelete} = useBuilderContext();
+
   const {shareAndCapHints} = useShareContext();
 
   return (
@@ -51,7 +47,7 @@ function BuilderEntry({
       <button
         id="copyIcon"
         className="controlButton"
-        disabled={savedCustomBuilds.length >= 400}
+        disabled={isMaxedOut}
         onClick={() => {
           dispatchBuilderState({action: "copyCustomBuild", id});
         }}
@@ -118,8 +114,9 @@ export default function BuilderOverview({
 }: {
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
-  const {dispatchBuilderState, savedCustomBuilds, setCustomBuildIdToDelete} =
-    useBuilderContext();
+  const {dispatchBuilderState, savedCustomBuilds} = useBuilderContext();
+
+  const isMaxedOut = savedCustomBuilds.length >= 400;
 
   const entryElements = savedCustomBuilds.map(
     ({roomName, encodedPuzzle, isValid, hasSolutions, id}) => (
@@ -130,10 +127,8 @@ export default function BuilderOverview({
         hasSolutions={hasSolutions}
         key={id}
         id={id}
-        dispatchBuilderState={dispatchBuilderState}
         setDisplay={setDisplay}
-        savedCustomBuilds={savedCustomBuilds}
-        setCustomBuildIdToDelete={setCustomBuildIdToDelete}
+        isMaxedOut={isMaxedOut}
       />
     ),
   );
@@ -150,7 +145,7 @@ export default function BuilderOverview({
       </div>
       <button
         className="textButton"
-        disabled={savedCustomBuilds.length >= 400}
+        disabled={isMaxedOut}
         onClick={() => {
           dispatchBuilderState({
             action: "newCustom",

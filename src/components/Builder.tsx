@@ -64,12 +64,12 @@ function handlePointerEnter({
 function BuilderSquare({
   feature,
   index,
-  dispatchBuilderState,
 }: {
   feature: FeatureValue;
   index: number;
-  dispatchBuilderState: React.Dispatch<BuilderPayload>;
 }): React.JSX.Element {
+  const {dispatchBuilderState} = useBuilderContext();
+
   let featureClass;
   if (Number.isInteger(Number.parseInt(feature))) {
     featureClass = `numbered number${feature}`;
@@ -137,7 +137,6 @@ export default function Builder({
       key={`${String(index)}-${feature}`}
       feature={feature}
       index={index}
-      dispatchBuilderState={dispatchBuilderState}
     />
   ));
 

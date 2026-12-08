@@ -28,7 +28,7 @@ export type BuilderPayload =
       id: string;
     };
 
-export type SavedBuildsPayload =
+type SavedBuildsPayload =
   | {action: "deleteCustomBuild"; id: string}
   | {action: "copyCustomBuild"; id: string}
   | {action: "markCustomBuildAsSolved"; id: string};
