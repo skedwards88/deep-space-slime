@@ -28,11 +28,11 @@ export function getNextAdjacentIndex({
     );
   }
 
-  const row1 = indexToRow(index, numColumns);
-  const col1 = indexToColumn(index, numColumns);
+  const row1 = indexToRow(index, numColumns, numRows);
+  const col1 = indexToColumn(index, numColumns, numRows);
 
-  const row2 = indexToRow(adjacentIndex, numColumns);
-  const col2 = indexToColumn(adjacentIndex, numColumns);
+  const row2 = indexToRow(adjacentIndex, numColumns, numRows);
+  const col2 = indexToColumn(adjacentIndex, numColumns, numRows);
 
   const rowDiff = row2 - row1;
   const colDiff = col2 - col1;

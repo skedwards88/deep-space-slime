@@ -18,8 +18,8 @@ export function getAdjacentIndexes({
       `Input index ${String(index)} exceeds the array size ${String(numColumns * numRows)}`,
     );
   }
-  const column = indexToColumn(index, numColumns);
-  const row = indexToRow(index, numColumns);
+  const column = indexToColumn(index, numColumns, numRows);
+  const row = indexToRow(index, numColumns, numRows);
 
   const rowColDiffs: [number, number][] = [
     [1, 0],

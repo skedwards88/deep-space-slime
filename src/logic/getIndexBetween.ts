@@ -30,11 +30,11 @@ export function getIndexBetween({
     throw new Error("Input indexes must be non-negative.");
   }
 
-  const rowA = indexToRow(indexA, numColumns);
-  const columnA = indexToColumn(indexA, numColumns);
+  const rowA = indexToRow(indexA, numColumns, numRows);
+  const columnA = indexToColumn(indexA, numColumns, numRows);
 
-  const rowB = indexToRow(indexB, numColumns);
-  const columnB = indexToColumn(indexB, numColumns);
+  const rowB = indexToRow(indexB, numColumns, numRows);
+  const columnB = indexToColumn(indexB, numColumns, numRows);
 
   const rowDiff = Math.abs(rowA - rowB);
   const columnDiff = Math.abs(columnA - columnB);
