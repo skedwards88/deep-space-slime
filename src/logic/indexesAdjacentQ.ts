@@ -1,4 +1,7 @@
 // Given two indexes in a flat array and the dimensions describing a 2D representation of the array,
+
+import {indexToColumn, indexToRow} from "@skedwards88/word_logic";
+
 // return a boolean indicating whether the indexes are adjacent (top/down/left/right) in the 2D grid
 export function indexesAdjacentQ({
   indexA,
@@ -27,8 +30,8 @@ export function indexesAdjacentQ({
     );
   }
 
-  const columnA = indexA % numColumns;
-  const rowA = Math.floor(indexA / numColumns);
+  const columnA = indexToColumn(indexA, numColumns);
+  const rowA = indexToRow(indexA, numColumns);
 
   const rowColDiffs: [number, number][] = [
     [1, 0],

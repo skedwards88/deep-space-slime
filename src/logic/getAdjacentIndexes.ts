@@ -1,4 +1,7 @@
 // Given an index in a flat array and the dimensions describing a 2D representation of the array,
+
+import {indexToColumn, indexToRow} from "@skedwards88/word_logic";
+
 // return the indexes that are adjacent to the input index (top/down/left/right, no diagonals).
 export function getAdjacentIndexes({
   index,
@@ -15,8 +18,8 @@ export function getAdjacentIndexes({
       `Input index ${String(index)} exceeds the array size ${String(numColumns * numRows)}`,
     );
   }
-  const column = index % numColumns;
-  const row = Math.floor(index / numColumns);
+  const column = indexToColumn(index, numColumns);
+  const row = indexToRow(index, numColumns);
 
   const rowColDiffs: [number, number][] = [
     [1, 0],

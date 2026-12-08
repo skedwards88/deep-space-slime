@@ -1,4 +1,7 @@
 // Given an index and an adjacent index in a flat array and the dimensions describing a 2D representation of the array,
+
+import {indexToColumn, indexToRow} from "@skedwards88/word_logic";
+
 // return the next adjacent index in the input line of adjacency. If one does not exist, returns undefined.
 export function getNextAdjacentIndex({
   index,
@@ -25,11 +28,11 @@ export function getNextAdjacentIndex({
     );
   }
 
-  const row1 = Math.floor(index / numColumns);
-  const col1 = index % numColumns;
+  const row1 = indexToRow(index, numColumns);
+  const col1 = indexToColumn(index, numColumns);
 
-  const row2 = Math.floor(adjacentIndex / numColumns);
-  const col2 = adjacentIndex % numColumns;
+  const row2 = indexToRow(adjacentIndex, numColumns);
+  const col2 = indexToColumn(adjacentIndex, numColumns);
 
   const rowDiff = row2 - row1;
   const colDiff = col2 - col1;

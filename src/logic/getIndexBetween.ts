@@ -1,4 +1,7 @@
 // Given two indexes in a flat array and the dimensions describing a 2D representation of the array,
+
+import {indexToColumn, indexToRow} from "@skedwards88/word_logic";
+
 // return the index between the two indexes. If the indexes are not separated by exactly one index vertically or diagonally, error.
 export function getIndexBetween({
   indexA,
@@ -27,11 +30,11 @@ export function getIndexBetween({
     throw new Error("Input indexes must be non-negative.");
   }
 
-  const rowA = Math.floor(indexA / numColumns);
-  const columnA = indexA % numColumns;
+  const rowA = indexToRow(indexA, numColumns);
+  const columnA = indexToColumn(indexA, numColumns);
 
-  const rowB = Math.floor(indexB / numColumns);
-  const columnB = indexB % numColumns;
+  const rowB = indexToRow(indexB, numColumns);
+  const columnB = indexToColumn(indexB, numColumns);
 
   const rowDiff = Math.abs(rowA - rowB);
   const columnDiff = Math.abs(columnA - columnB);
