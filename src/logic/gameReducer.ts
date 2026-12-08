@@ -13,7 +13,7 @@ export type GamePayload =
   | {action: "resetPuzzle"}
   | {action: "overwritePath"; newPath: number[]}
   | {action: "newGame"; puzzleID: PuzzleId}
-  | {action: "playtestCustom"; customSeed: string; customIndex: number}
+  | {action: "playtestCustom"; customSeed: string; puzzleID: string}
   | {action: "setMouseIsActive"; mouseIsActive: boolean}
   | {
       action: "updateStartingTextAndMood";
@@ -202,7 +202,7 @@ export function gameReducer(
         useSaved: false,
         isCustom: true,
         customSeed: payload.customSeed,
-        customIndex: payload.customIndex,
+        puzzleID: payload.puzzleID,
       });
     }
     case "setMouseIsActive": {

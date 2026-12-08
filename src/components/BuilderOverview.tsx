@@ -1,9 +1,9 @@
-import type {BuilderPayload} from "../logic/builderReducer";
+import type {ComboPayload} from "../logic/builderReducer";
 import {convertStringToPuzzle} from "../logic/convertPuzzleString";
 import {generateSeed} from "../logic/generateSeed";
 import type {DisplayState} from "./App";
 import {useBuilderContext} from "./BuilderContextProvider";
-import type {SavedCustomBuildType} from "./BuilderContextProvider";
+import type {SavedCustomBuild} from "./BuilderContextProvider";
 import {useShareContext} from "./ShareContextProvider";
 
 function BuilderEntry({
@@ -11,27 +11,21 @@ function BuilderEntry({
   roomName,
   isValid,
   hasSolutions,
-  index,
+  id,
   dispatchBuilderState,
   setDisplay,
-  setSavedCustomBuilds,
   savedCustomBuilds,
-  setCustomBuildIndexToDelete,
+  setCustomBuildIdToDelete,
 }: {
   encodedPuzzle: string;
   roomName: string;
   isValid: boolean;
   hasSolutions: boolean;
-  index: number;
-  dispatchBuilderState: React.Dispatch<BuilderPayload>;
+  id: string;
+  dispatchBuilderState: React.Dispatch<ComboPayload>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
-  setSavedCustomBuilds: React.Dispatch<
-    React.SetStateAction<SavedCustomBuildType[]>
-  >;
-  savedCustomBuilds: SavedCustomBuildType[];
-  setCustomBuildIndexToDelete: React.Dispatch<
-    React.SetStateAction<number | null>
-  >;
+  savedCustomBuilds: SavedCustomBuild[];
+  setCustomBuildIdToDelete: React.Dispatch<React.SetStateAction<string | null>>;
 }): React.JSX.Element {
   const {shareAndCapHints} = useShareContext();
 
@@ -43,14 +37,7 @@ function BuilderEntry({
         className="controlButton"
         disabled={savedCustomBuilds.length >= 400}
         onClick={() => {
-          const copied = structuredClone(savedCustomBuilds[index]);
-
-          // shouldn't get hit but is required for TS
-          if (copied === undefined) {
-            throw new Error("nonexistent build");
-          }
-
-          setSavedCustomBuilds(savedCustomBuilds.toSpliced(index, 0, copied));
+          dispatchBuilderState({action: "copyCustomBuild", id});
         }}
       />
 
@@ -63,7 +50,7 @@ function BuilderEntry({
             action: "editCustom",
             puzzleWithCivilians,
             roomName,
-            customIndex: index,
+            id,
           });
           setDisplay("builder");
         }}
@@ -88,7 +75,7 @@ function BuilderEntry({
                 action: "editCustom",
                 puzzleWithCivilians,
                 roomName,
-                customIndex: index,
+                id,
               });
               setDisplay("customShare");
             }
@@ -104,7 +91,7 @@ function BuilderEntry({
               action: "editCustom",
               puzzleWithCivilians,
               roomName,
-              customIndex: index,
+              id,
             });
             dispatchBuilderState({action: "validate"});
             setDisplay("builder");
@@ -116,7 +103,7 @@ function BuilderEntry({
         id="trashIcon"
         className="controlButton"
         onClick={() => {
-          setCustomBuildIndexToDelete(index);
+          setCustomBuildIdToDelete(id);
           setDisplay("confirmDelete");
         }}
       />
@@ -129,27 +116,22 @@ export default function BuilderOverview({
 }: {
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
-  const {
-    dispatchBuilderState,
-    savedCustomBuilds,
-    setSavedCustomBuilds,
-    setCustomBuildIndexToDelete,
-  } = useBuilderContext();
+  const {dispatchBuilderState, savedCustomBuilds, setCustomBuildIdToDelete} =
+    useBuilderContext();
 
   const entryElements = savedCustomBuilds.map(
-    ([roomName, encodedPuzzle, isValid, hasSolutions], index) => (
+    ({roomName, encodedPuzzle, isValid, hasSolutions, id}) => (
       <BuilderEntry
         encodedPuzzle={encodedPuzzle}
         roomName={roomName}
         isValid={isValid}
         hasSolutions={hasSolutions}
-        index={index}
-        key={index}
+        key={id}
+        id={id}
         dispatchBuilderState={dispatchBuilderState}
         setDisplay={setDisplay}
-        setSavedCustomBuilds={setSavedCustomBuilds}
         savedCustomBuilds={savedCustomBuilds}
-        setCustomBuildIndexToDelete={setCustomBuildIndexToDelete}
+        setCustomBuildIdToDelete={setCustomBuildIdToDelete}
       />
     ),
   );
@@ -170,7 +152,6 @@ export default function BuilderOverview({
         onClick={() => {
           dispatchBuilderState({
             action: "newCustom",
-            customIndex: savedCustomBuilds.length,
           });
           setDisplay("builder");
         }}

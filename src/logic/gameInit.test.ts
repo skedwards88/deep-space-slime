@@ -182,8 +182,6 @@ describe("gameInit saved state usage", () => {
     const maxNumber = numbers.length ? Math.max(...numbers) : 0;
     const validNextIndexes = [1, 2, 3]; // Mocked value
 
-    const customIndex = 4;
-
     const getValidNextIndexesSpy = jest
       .spyOn(getValidNextIndexes, "getValidNextIndexes")
       .mockReturnValue(validNextIndexes);
@@ -192,13 +190,12 @@ describe("gameInit saved state usage", () => {
     const result = gameInit({
       useSaved: false,
       isCustom: true,
-      customIndex,
+      puzzleID: "custom-test",
       customSeed: `custom-Test+custom+room_${encodedPuzzle}`,
     });
 
     expect(result).toStrictEqual({
       isCustom: true,
-      customIndex,
       station: "Custom Simulation",
       roomName: "Test custom room",
       startingText: "This is a custom puzzle built by a human subject.",
@@ -215,7 +212,7 @@ describe("gameInit saved state usage", () => {
       validNextIndexes,
       path,
       mouseIsActive: false,
-      puzzleID: "custom",
+      puzzleID: "custom-test",
       civilianHistory: [[]],
       fullyInitialized: true,
     });

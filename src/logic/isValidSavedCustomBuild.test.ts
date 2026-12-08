@@ -1,4 +1,4 @@
-import type {SavedCustomBuildType} from "../components/BuilderContextProvider";
+import type {SavedCustomBuild} from "../components/BuilderContextProvider";
 import {parseSavedCustomBuilds} from "./isValidSavedCustomBuild";
 
 describe("parseSavedCustomBuilds", () => {
@@ -69,7 +69,7 @@ describe("parseSavedCustomBuilds", () => {
   );
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
-  test.each(Object.keys(validCustomBuild1) as (keyof SavedCustomBuildType)[])(
+  test.each(Object.keys(validCustomBuild1) as (keyof SavedCustomBuild)[])(
     "build with missing key is omitted: %s",
     (key) => {
       const clone = structuredClone(validCustomBuild1);

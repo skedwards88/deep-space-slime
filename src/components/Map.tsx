@@ -7,6 +7,7 @@ import {campaignIsCompleteQ} from "../logic/campaignIsCompleteQ";
 import {firstPuzzleId, lastCampaignPuzzleId, mapTypes} from "../logic/puzzles";
 import type {DisplayState} from "./App";
 import type {GamePayload} from "../logic/gameReducer";
+import {isPuzzleId} from "../logic/validateSavedState";
 
 function assembleMap(
   puzzleId: PuzzleId,
@@ -273,8 +274,9 @@ export default function GameMap({
 
   // If current station is custom, then the map will be fully collapsed
   const currentStation = gameState.station;
-  const currentStationType =
-    gameState.puzzleID === "custom" ? null : puzzles[gameState.puzzleID].type;
+  const currentStationType = isPuzzleId(gameState.puzzleID)
+    ? puzzles[gameState.puzzleID].type
+    : null;
 
   const [stationOnDisplay, setStationOnDisplay] = React.useState<string | null>(
     currentStation,

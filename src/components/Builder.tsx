@@ -253,7 +253,7 @@ export default function Builder({
             dispatchGameState({
               action: "playtestCustom",
               customSeed: generateSeed(builderState.roomName, encodedPuzzle),
-              customIndex: builderState.customIndex,
+              puzzleID: builderState.id,
             });
             setDisplay("game");
           }}

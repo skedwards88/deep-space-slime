@@ -6,22 +6,22 @@ import {features, limitedFeatures} from "./features";
 export type BuilderState = {
   puzzleWithCivilians: PuzzleArray;
   roomName: string;
-  customIndex: number;
   activeFeature: FeatureValue;
   remainingLimitedFeatures: FeatureValue[];
   message: ReactNode;
   isValid: boolean;
   mouseIsActive: boolean;
+  id: string;
 };
 
 export function builderInit({
   puzzleWithCivilians,
   roomName = "Unnamed",
-  customIndex,
+  id = crypto.randomUUID(),
 }: {
   puzzleWithCivilians?: PuzzleArray;
   roomName?: string;
-  customIndex: number;
+  id?: string;
 }): BuilderState {
   const startingPuzzle =
     puzzleWithCivilians ??
@@ -34,7 +34,7 @@ export function builderInit({
   return {
     puzzleWithCivilians: startingPuzzle,
     roomName,
-    customIndex,
+    id,
     activeFeature: features.basic,
     remainingLimitedFeatures,
     message: defaultBuilderMessage,

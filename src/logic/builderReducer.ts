@@ -4,6 +4,9 @@ import {validateCustomPuzzle} from "./validateCustomPuzzle";
 import {defaultBuilderMessage} from "./constants";
 import type {FeatureValue, PuzzleArray} from "./features";
 import {limitedFeatures, features} from "./features";
+import type {SavedCustomBuild} from "../components/BuilderContextProvider";
+import {convertPuzzleToString} from "./convertPuzzleString";
+import {arraysMatchQ} from "@skedwards88/word_logic";
 
 export type BuilderPayload =
   | {action: "selectFeature"; newFeature: FeatureValue}
@@ -17,15 +20,99 @@ export type BuilderPayload =
   | {action: "validate"}
   | {action: "cancelValidation"}
   | {action: "editName"; roomName: string}
-  | {action: "newCustom"; customIndex: number}
+  | {action: "newCustom"}
   | {
       action: "editCustom";
       puzzleWithCivilians: PuzzleArray;
       roomName: string;
-      customIndex: number;
+      id: string;
     };
 
+export type SavedBuildsPayload =
+  | {action: "deleteCustomBuild"; id: string}
+  | {action: "copyCustomBuild"; id: string}
+  | {action: "markCustomBuildAsSolved"; id: string};
+
+export type ComboPayload = BuilderPayload | SavedBuildsPayload;
+
+type ComboState = {
+  builderState: BuilderState;
+  savedCustomBuilds: SavedCustomBuild[];
+};
+
 export function builderReducer(
+  comboState: ComboState,
+  payload: ComboPayload,
+): ComboState {
+  const oldSavedCustomBuilds = comboState.savedCustomBuilds;
+
+  if (
+    payload.action === "deleteCustomBuild" ||
+    payload.action === "copyCustomBuild" ||
+    payload.action === "markCustomBuildAsSolved"
+  ) {
+    return {
+      ...comboState,
+      savedCustomBuilds: underlyingSavedBuildsReducer(
+        oldSavedCustomBuilds,
+        payload,
+      ),
+    };
+  }
+
+  const oldBuilderState = comboState.builderState;
+
+  const newBuilderState = underlyingBuilderReducer(oldBuilderState, payload);
+
+  if (
+    oldBuilderState.isValid === newBuilderState.isValid &&
+    oldBuilderState.roomName === newBuilderState.roomName &&
+    arraysMatchQ(
+      oldBuilderState.puzzleWithCivilians,
+      newBuilderState.puzzleWithCivilians,
+    )
+  ) {
+    return {...comboState, builderState: newBuilderState};
+  }
+
+  const indexToUpdate = oldSavedCustomBuilds.findIndex(
+    (entry) => entry.id === newBuilderState.id,
+  );
+
+  const newSavedCustomBuilds =
+    indexToUpdate === -1
+      ? [
+          ...oldSavedCustomBuilds,
+          {
+            id: newBuilderState.id,
+            roomName: newBuilderState.roomName,
+            encodedPuzzle: convertPuzzleToString(
+              newBuilderState.puzzleWithCivilians,
+            ),
+            isValid: newBuilderState.isValid,
+            hasSolutions: false,
+          },
+        ]
+      : oldSavedCustomBuilds.map((entry) =>
+          entry.id === newBuilderState.id
+            ? {
+                ...entry,
+                roomName: newBuilderState.roomName,
+                encodedPuzzle: convertPuzzleToString(
+                  newBuilderState.puzzleWithCivilians,
+                ),
+                isValid: newBuilderState.isValid,
+              }
+            : entry,
+        );
+
+  return {
+    builderState: newBuilderState,
+    savedCustomBuilds: newSavedCustomBuilds,
+  };
+}
+
+function underlyingBuilderReducer(
   currentBuilderState: BuilderState,
   payload: BuilderPayload,
 ): BuilderState {
@@ -103,13 +190,13 @@ export function builderReducer(
       return {...currentBuilderState, roomName: payload.roomName};
     }
     case "newCustom": {
-      return builderInit({customIndex: payload.customIndex});
+      return builderInit({});
     }
     case "editCustom": {
       return builderInit({
         puzzleWithCivilians: payload.puzzleWithCivilians,
         roomName: payload.roomName,
-        customIndex: payload.customIndex,
+        id: payload.id,
       });
     }
 
@@ -119,6 +206,59 @@ export function builderReducer(
         `unknown action: ${(unknownAction as {action: string}).action}`,
       );
       return currentBuilderState;
+    }
+  }
+}
+
+function underlyingSavedBuildsReducer(
+  savedCustomBuilds: SavedCustomBuild[],
+  payload: SavedBuildsPayload,
+): SavedCustomBuild[] {
+  switch (payload.action) {
+    case "deleteCustomBuild": {
+      const newSavedBuilds = savedCustomBuilds.filter(
+        (entry) => entry.id !== payload.id,
+      );
+
+      return newSavedBuilds;
+    }
+
+    case "copyCustomBuild": {
+      const indexToCopy = savedCustomBuilds.findIndex(
+        (entry) => entry.id === payload.id,
+      );
+
+      const entryToCopy = savedCustomBuilds[indexToCopy];
+
+      if (entryToCopy === undefined) {
+        return savedCustomBuilds;
+      }
+
+      const copied = {...structuredClone(entryToCopy), id: crypto.randomUUID()};
+
+      const newSavedBuilds = savedCustomBuilds.toSpliced(
+        indexToCopy,
+        0,
+        copied,
+      );
+
+      return newSavedBuilds;
+    }
+
+    case "markCustomBuildAsSolved": {
+      const newSavedCustomBuilds = savedCustomBuilds.map((entry) =>
+        entry.id === payload.id ? {...entry, hasSolutions: true} : entry,
+      );
+
+      return newSavedCustomBuilds;
+    }
+
+    default: {
+      const unknownAction: never = payload;
+      console.warn(
+        `unknown action: ${(unknownAction as {action: string}).action}`,
+      );
+      return savedCustomBuilds;
     }
   }
 }

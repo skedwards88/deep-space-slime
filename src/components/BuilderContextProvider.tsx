@@ -4,45 +4,37 @@ import {
   useReducer,
   useState,
   useEffect,
-  useCallback,
   useMemo,
 } from "react";
 import {builderReducer} from "../logic/builderReducer";
-import type {BuilderPayload} from "../logic/builderReducer";
+import type {ComboPayload} from "../logic/builderReducer";
 import {numColumns, numRows} from "../logic/constants";
-import {
-  convertPuzzleToString,
-  convertPuzzleToPuzzleAndCivilians,
-} from "../logic/convertPuzzleString";
+import {convertPuzzleToPuzzleAndCivilians} from "../logic/convertPuzzleString";
 import {
   getFromStorage,
   saveToStorage,
 } from "@skedwards88/shared-components/src/logic/safeStorage";
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
 import {parseSavedCustomBuilds} from "../logic/isValidSavedCustomBuild";
-import type {BuilderState} from "../logic/builderInit";
+import {builderInit, type BuilderState} from "../logic/builderInit";
 
-export type SavedCustomBuildType = [
-  roomName: string,
-  encodedPuzzle: string,
-  isValid: boolean,
-  hasSolutions: boolean,
-];
+export type SavedCustomBuild = {
+  roomName: string;
+  encodedPuzzle: string;
+  isValid: boolean;
+  hasSolutions: boolean;
+  id: string;
+};
 
 type BuilderContextType = {
   builderState: BuilderState;
-  dispatchBuilderState: React.Dispatch<BuilderPayload>;
-  savedCustomBuilds: SavedCustomBuildType[];
-  setSavedCustomBuilds: React.Dispatch<
-    React.SetStateAction<SavedCustomBuildType[]>
-  >;
+  savedCustomBuilds: SavedCustomBuild[];
+  dispatchBuilderState: React.Dispatch<ComboPayload>;
   allBuilderPaths: number[][];
   calculatingBuilderPaths: boolean;
   maxPathsToFind: number;
-  customBuildIndexToDelete: number | null;
-  setCustomBuildIndexToDelete: React.Dispatch<
-    React.SetStateAction<number | null>
-  >;
+  customBuildIdToDelete: string | null;
+  setCustomBuildIdToDelete: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 const BuilderContext = createContext<BuilderContextType | undefined>(undefined);
@@ -57,21 +49,17 @@ export function BuilderContextProvider({
     parseSavedCustomBuilds,
   );
 
-  const [savedCustomBuilds, setSavedCustomBuilds] = useState<
-    SavedCustomBuildType[]
-  >(presavedCustomBuilds ?? []);
-
-  const [customBuildIndexToDelete, setCustomBuildIndexToDelete] = useState<
-    number | null
+  const [customBuildIdToDelete, setCustomBuildIdToDelete] = useState<
+    string | null
   >(null);
 
-  const [builderState, underlyingDispatchBuilderState] = useReducer(
+  const [{builderState, savedCustomBuilds}, dispatchBuilderState] = useReducer(
     builderReducer,
-    // Don't bother initializing the builderState to anything useful yet.
-    // We need the dispatcher to pass to other components, but we won't ever use this initial state.
-    // This feels sloppy to me, but I haven't thought of a better solution yet.
-    // @ts-expect-error see preceding comment
-    {},
+    undefined,
+    () => ({
+      builderState: builderInit({}),
+      savedCustomBuilds: presavedCustomBuilds ?? [],
+    }),
   );
 
   const maxPathsToFind = 100;
@@ -111,6 +99,10 @@ export function BuilderContextProvider({
       event: MessageEvent<ReturnType<typeof getAllValidPaths>>,
     ): void => {
       setAllBuilderPaths(event.data);
+      dispatchBuilderState({
+        action: "markCustomBuildAsSolved",
+        id: builderState.id,
+      });
       setCalculatingBuilderPaths(false);
       // eslint-disable-next-line no-console
       console.log(
@@ -129,64 +121,32 @@ export function BuilderContextProvider({
       setCalculatingBuilderPaths(false);
       worker.terminate();
     };
-  }, [builderState.puzzleWithCivilians, builderState.isValid]);
+  }, [builderState.puzzleWithCivilians, builderState.isValid, builderState.id]);
 
   useEffect(() => {
     saveToStorage("deepSpaceSlimeSavedCustomBuilds", savedCustomBuilds);
   }, [savedCustomBuilds]);
 
-  const dispatchBuilderState = useCallback(
-    (payload: BuilderPayload) => {
-      // Call the reducer to get what the updated state will be
-      const updatedState = builderReducer(builderState, payload);
-
-      // Actually trigger the reducer
-      underlyingDispatchBuilderState(payload);
-
-      // Update the saved builds based on the new state
-      // (Doing like this instead of in a separate useEffect hook since calling setState in a useEffect hook is disallowed)
-      // The builderState gets initialized in this parent so that I can pass the dispatcher to various children, but the initialized state isn't actually used.
-      const encodedPuzzle = convertPuzzleToString(
-        updatedState.puzzleWithCivilians,
-      );
-
-      setSavedCustomBuilds((oldSavedBuilds) => {
-        const newSavedBuilds = oldSavedBuilds.slice();
-
-        newSavedBuilds.splice(updatedState.customIndex, 1, [
-          updatedState.roomName,
-          encodedPuzzle,
-          updatedState.isValid,
-          allBuilderPaths.length > 0,
-        ]);
-        return newSavedBuilds;
-      });
-    },
-    [builderState, allBuilderPaths],
-  );
-
   const value = useMemo(
     () => ({
       builderState,
-      dispatchBuilderState,
       savedCustomBuilds,
-      setSavedCustomBuilds,
+      dispatchBuilderState,
       allBuilderPaths,
       calculatingBuilderPaths,
       maxPathsToFind,
-      customBuildIndexToDelete,
-      setCustomBuildIndexToDelete,
+      customBuildIdToDelete,
+      setCustomBuildIdToDelete,
     }),
     [
       builderState,
-      dispatchBuilderState,
       savedCustomBuilds,
-      setSavedCustomBuilds,
+      dispatchBuilderState,
       allBuilderPaths,
       calculatingBuilderPaths,
       maxPathsToFind,
-      customBuildIndexToDelete,
-      setCustomBuildIndexToDelete,
+      customBuildIdToDelete,
+      setCustomBuildIdToDelete,
     ],
   );
 

@@ -1,6 +1,6 @@
 import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
 import type {PuzzleId} from "./puzzles";
-import {puzzles} from "./puzzles";
+import {firstPuzzleId, puzzles} from "./puzzles";
 import type {FeatureValue} from "./features";
 import {features} from "./features";
 import {convertStringToPuzzle} from "./convertPuzzleString";
@@ -59,7 +59,6 @@ describe("savedStateValidQ", () => {
 
   const validNonCustomState: GameState = {
     isCustom: false,
-    customIndex: undefined,
     puzzleID,
     puzzle,
     station: "test",
@@ -82,8 +81,7 @@ describe("savedStateValidQ", () => {
 
   const validCustomState: GameState = {
     isCustom: true,
-    customIndex: 5,
-    puzzleID: "custom",
+    puzzleID: "custom-test",
     puzzle,
     station: "test",
     roomName: "test",
@@ -153,28 +151,13 @@ describe("savedStateValidQ", () => {
     expect(savedStateValidQ(state)).toBe(false);
   });
 
-  test("returns false for custom without customIndex", () => {
-    const state = {...validCustomState, customIndex: undefined};
-    expect(savedStateValidQ(state)).toBe(false);
-  });
-
-  test("returns false for custom with invalid customIndex", () => {
-    const state = {...validCustomState, customIndex: -4};
-    expect(savedStateValidQ(state)).toBe(false);
-  });
-
-  test("returns false for non custom with customIndex", () => {
-    const state = {...validNonCustomState, customIndex: 4};
-    expect(savedStateValidQ(state)).toBe(false);
-  });
-
-  test("returns false for invalid puzzleID", () => {
+  test("returns false for invalid puzzleID (for non-custom)", () => {
     const state = {...validNonCustomState, puzzleID: "does/not/exist"};
     expect(savedStateValidQ(state)).toBe(false);
   });
 
   test("returns false for invalid puzzleID (for custom)", () => {
-    const state = {...validCustomState, puzzleID: "not-custom"};
+    const state = {...validCustomState, puzzleID: firstPuzzleId};
     expect(savedStateValidQ(state)).toBe(false);
   });
 
@@ -349,7 +332,7 @@ describe("hasPuzzleID", () => {
   });
 
   test("false for custom", () => {
-    expect(hasPuzzleID({puzzleID: "custom"})).toBe(false);
+    expect(hasPuzzleID({puzzleID: "custom-test"})).toBe(false);
   });
 });
 

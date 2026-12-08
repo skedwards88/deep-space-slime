@@ -7,14 +7,13 @@ export default function ConfirmDelete({
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
   const {
-    savedCustomBuilds,
-    setSavedCustomBuilds,
-    customBuildIndexToDelete,
-    setCustomBuildIndexToDelete,
+    dispatchBuilderState,
+    customBuildIdToDelete,
+    setCustomBuildIdToDelete,
   } = useBuilderContext();
 
   // shouldn't get hit but required for TS
-  if (customBuildIndexToDelete == null) {
+  if (customBuildIdToDelete == null) {
     throw new Error("no index to delete");
   }
 
@@ -25,10 +24,11 @@ export default function ConfirmDelete({
         <button
           className="textButton"
           onClick={() => {
-            const newSavedBuilds = savedCustomBuilds.slice();
-            newSavedBuilds.splice(customBuildIndexToDelete, 1);
-            setSavedCustomBuilds(newSavedBuilds);
-            setCustomBuildIndexToDelete(null);
+            dispatchBuilderState({
+              action: "deleteCustomBuild",
+              id: customBuildIdToDelete,
+            });
+            setCustomBuildIdToDelete(null);
             setDisplay("builderOverview");
           }}
         >

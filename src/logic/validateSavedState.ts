@@ -15,7 +15,6 @@ import {
   isArrayOfArrayOf,
   isNonNegativeInteger,
   isString,
-  optional,
   validateObject,
 } from "@skedwards88/shared-components/src/logic/validators";
 import type {GameState} from "./gameInit";
@@ -64,12 +63,11 @@ const gameStateValidators: Validators<PersistedState> = {
   blasterCount: isNonNegativeInteger,
   numberCount: isNonNegativeInteger,
   maxNumber: isNonNegativeInteger,
-  customIndex: (input) => optional(input, isNonNegativeInteger),
   path: (input) => isArrayOf(input, isNonNegativeInteger, true),
   validNextIndexes: (input) => isArrayOf(input, isNonNegativeInteger, true),
   civilianHistory: (input) =>
     isArrayOfArrayOf(input, isNonNegativeInteger, true),
-  puzzleID: (input) => input === "custom" || isPuzzleId(input),
+  puzzleID: isString,
   puzzle: (input) => isArrayOf(input, isFeature, false),
 };
 
@@ -140,11 +138,7 @@ function civiliansValidQ(
 }
 
 function customValidQ(input: PersistedState): boolean {
-  if (input.customIndex == null) {
-    return false;
-  }
-
-  if (input.puzzleID !== "custom") {
+  if (isPuzzleId(input.puzzleID)) {
     return false;
   }
 
@@ -159,12 +153,7 @@ function customValidQ(input: PersistedState): boolean {
 }
 
 function nonCustomValidQ(input: PersistedState): boolean {
-  if (input.customIndex != null) {
-    return false;
-  }
-
-  // The initial validator already narrowed down to PuzzleId or "custom", so don't need to rerun the isPuzzleId check. Just check that not "custom"
-  if (input.puzzleID === "custom") {
+  if (!isPuzzleId(input.puzzleID)) {
     return false;
   }
 

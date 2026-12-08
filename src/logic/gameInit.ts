@@ -2,7 +2,12 @@ import type {ReactNode} from "react";
 import {getValidNextIndexes} from "./getValidNextIndexes";
 import type {PuzzleId, RobotMood} from "./puzzles";
 import {puzzles, firstPuzzleId} from "./puzzles";
-import {hasIsCustom, hasPuzzleID, parseSavedState} from "./validateSavedState";
+import {
+  hasIsCustom,
+  hasPuzzleID,
+  isPuzzleId,
+  parseSavedState,
+} from "./validateSavedState";
 import {validateCustomPuzzle} from "./validateCustomPuzzle";
 import {
   convertStringToPuzzleAndCivilians,
@@ -24,8 +29,7 @@ import {parseFromGuard} from "@skedwards88/shared-components/src/logic/validator
 type PreInitGameState = {
   fullyInitialized: false;
   isCustom: boolean;
-  customIndex?: number | undefined;
-  puzzleID: PuzzleId | "custom";
+  puzzleID: string; // PuzzleId for known puzzles, uuid for custom puzzles
   station: string;
   roomName: string;
   startingText: ReactNode;
@@ -51,11 +55,11 @@ export type GameState = Omit<PreInitGameState, "fullyInitialized"> & {
 function customInit({
   useSaved,
   customSeed,
-  customIndex,
+  puzzleID,
 }: {
   useSaved: boolean;
-  customSeed: string;
-  customIndex?: number | undefined;
+  customSeed?: string | undefined | null;
+  puzzleID?: string | undefined;
 }): PreInitGameState | GameState {
   // Return the saved state if we can
   let savedState = useSaved
@@ -83,6 +87,10 @@ function customInit({
   let startingCivilians;
   let resolvedCustomSeed = customSeed;
   try {
+    if (resolvedCustomSeed == null) {
+      throw new Error("No custom seed");
+    }
+
     if (!resolvedCustomSeed.startsWith("custom-")) {
       throw new Error("Custom seed did not start with 'custom-'");
     }
@@ -118,13 +126,8 @@ function customInit({
     if (!useSaved) {
       savedState = getFromStorage("deepSpaceSlimeSavedState", parseSavedState);
     }
-    // The !== "custom" check is redundant with the puzzleID in puzzles check but is required due to TS limitations
     let puzzleID: PuzzleId = firstPuzzleId;
-    if (
-      savedState?.puzzleID &&
-      savedState.puzzleID !== "custom" &&
-      savedState.puzzleID in puzzles
-    ) {
+    if (savedState && isPuzzleId(savedState.puzzleID)) {
       puzzleID = savedState.puzzleID;
     }
     return nonCustomInit({useSaved, puzzleID});
@@ -133,8 +136,7 @@ function customInit({
   return {
     fullyInitialized: false,
     isCustom: true,
-    customIndex,
-    puzzleID: "custom",
+    puzzleID: puzzleID ?? crypto.randomUUID(),
     station: customStationName,
     roomName: customName,
     startingText: customStartingText,
@@ -151,22 +153,14 @@ function nonCustomInit({
   puzzleID,
 }: {
   useSaved: boolean;
-  puzzleID?: PuzzleId | undefined;
+  puzzleID?: string | undefined;
 }): PreInitGameState | GameState {
-  let resolvedPuzzleID = puzzleID;
-
-  if (resolvedPuzzleID == null || !(resolvedPuzzleID in puzzles)) {
-    resolvedPuzzleID = firstPuzzleId;
-  }
-
-  let puzzleData = puzzles[resolvedPuzzleID];
-
   // Return the saved state if we can
   const savedState = useSaved
     ? getFromStorage("deepSpaceSlimeSavedState", parseSavedState)
     : undefined;
 
-  if (savedState != null && savedState.puzzleID !== "custom") {
+  if (savedState != null && isPuzzleId(savedState.puzzleID)) {
     return {
       ...savedState,
       mouseIsActive: false,
@@ -180,6 +174,10 @@ function nonCustomInit({
       robotEndMood: puzzles[savedState.puzzleID].robotEndMood,
     };
   }
+
+  let resolvedPuzzleID = isPuzzleId(puzzleID) ? puzzleID : firstPuzzleId;
+
+  let puzzleData = puzzles[resolvedPuzzleID];
 
   // If the saved state wasn't valid but we were instructed to use the saved state,
   // use the puzzleID from the saved state if possible
@@ -202,6 +200,7 @@ function nonCustomInit({
   const [puzzle, startingCivilians] = convertStringToPuzzleAndCivilians(
     puzzleData.puzzleStringWithCivilians,
   );
+
   return {
     fullyInitialized: false,
     isCustom: false,
@@ -222,40 +221,35 @@ export function gameInit({
   puzzleID,
   isCustom = false,
   customSeed,
-  customIndex,
 }:
-  // If isCustom is false/unspecified and useSaved is false, optionally need puzzleID
+  // If isCustom is false/unspecified and useSaved is false
   | {
       isCustom?: false;
       useSaved: false;
-      puzzleID?: PuzzleId;
+      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
       customSeed?: string | null;
-      customIndex?: number;
     }
-  // If isCustom is true, need customSeed and optionally customIndex
+  // If isCustom is true, need customSeed
   | {
       isCustom: true;
       customSeed: string;
-      customIndex?: number;
       useSaved?: boolean;
-      puzzleID?: PuzzleId;
+      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
     }
   // If isCustom is false/unspecified and useSaved is true/unspecified:
   // - If saved puzzle is not custom, optionally need puzzleID
-  // - If saved puzzle is custom, need customSeed and optionally customIndex
+  // - If saved puzzle is custom, need customSeed
   | {
       isCustom?: false;
       useSaved?: true;
-      puzzleID?: PuzzleId;
+      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
       customSeed?: string | null;
-      customIndex?: number;
     }
   | {
       isCustom?: false;
       useSaved?: true;
       customSeed: string;
-      customIndex?: number;
-      puzzleID?: PuzzleId;
+      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
     }): GameState {
   // only validating the isCustom field since that's all that I'm using here
   const savedIsCustom = useSaved
@@ -265,8 +259,8 @@ export function gameInit({
     : false;
 
   const baseState =
-    (isCustom || savedIsCustom) && customSeed != null
-      ? customInit({useSaved, customSeed, customIndex})
+    isCustom || savedIsCustom
+      ? customInit({useSaved, customSeed, puzzleID})
       : nonCustomInit({useSaved, puzzleID});
 
   if (baseState.fullyInitialized) {

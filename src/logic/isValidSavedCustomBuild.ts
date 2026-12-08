@@ -1,6 +1,6 @@
 import type {Validators} from "@skedwards88/shared-components/src/logic/validators";
 import {validateObject} from "@skedwards88/shared-components/src/logic/validators";
-import type {SavedCustomBuildType} from "../components/BuilderContextProvider";
+import type {SavedCustomBuild} from "../components/BuilderContextProvider";
 import {convertStringToPuzzle} from "./convertPuzzleString";
 
 export const ROOM_NAME_REGEX = /^[a-zA-Z0-9- ]*$/;
@@ -23,7 +23,7 @@ function isValidEncodedPuzzle(input: unknown): input is string {
   return true;
 }
 
-const customBuildValidators: Validators<SavedCustomBuildType> = {
+const customBuildValidators: Validators<SavedCustomBuild> = {
   id: (input): input is string => typeof input === "string",
   hasSolutions: (input): input is boolean => typeof input === "boolean",
   isValid: (input): input is boolean => typeof input === "boolean",
@@ -33,7 +33,7 @@ const customBuildValidators: Validators<SavedCustomBuildType> = {
 
 export function parseSavedCustomBuilds(
   input: unknown,
-): SavedCustomBuildType[] | undefined {
+): SavedCustomBuild[] | undefined {
   if (!Array.isArray(input)) {
     return undefined;
   }
@@ -45,9 +45,7 @@ export function parseSavedCustomBuilds(
 
 // Converts old builds from array to object and adds id
 // Drops any invalid builds
-function parseCustomBuild(
-  customBuild: unknown,
-): SavedCustomBuildType | undefined {
+function parseCustomBuild(customBuild: unknown): SavedCustomBuild | undefined {
   // Old format was [roomName, encodedPuzzle, isValid, hasSolutions]
   if (Array.isArray(customBuild)) {
     if (customBuild.length !== 4) {

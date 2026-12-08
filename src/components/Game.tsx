@@ -33,6 +33,7 @@ import type {GamePayload} from "../logic/gameReducer";
 import type {BuilderPayload} from "../logic/builderReducer";
 import type {GameState} from "../logic/gameInit";
 import type {DisplayState} from "./App";
+import {isPuzzleId} from "../logic/validateSavedState";
 
 function isAtEndOfCampaign(puzzleID: PuzzleId): boolean {
   const nextPuzzleID = puzzles[puzzleID].nextPuzzle;
@@ -81,7 +82,7 @@ function handleMovement({
       gameState.puzzle[index] === features.exit ||
       gameState.puzzle[index] === features.ship;
 
-    if (isMovingToExit && gameState.puzzleID !== "custom") {
+    if (isMovingToExit && isPuzzleId(gameState.puzzleID)) {
       const newCompletedLevels = [...completedLevels];
       newCompletedLevels.push(gameState.puzzleID);
       setCompletedLevels(newCompletedLevels);
@@ -109,7 +110,7 @@ function handleMovement({
     if (
       isMovingToExit &&
       !gameState.isCustom &&
-      gameState.puzzleID !== "custom" && // this is redundant with the isCustom check but it feels safer than type casting
+      isPuzzleId(gameState.puzzleID) &&
       isAtEndOfCampaign(gameState.puzzleID)
     ) {
       setDisplay("campaignOver");
@@ -470,14 +471,14 @@ function CustomPuzzleSolvedButtons({
   setDisplay,
   roomName,
   dispatchBuilderState,
-  customIndex,
+  id,
 }: {
   puzzle: PuzzleArray;
   startingCivilians: number[];
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
   roomName: string;
   dispatchBuilderState: React.Dispatch<BuilderPayload>;
-  customIndex: number;
+  id: string;
 }): React.JSX.Element {
   const returnToMapButton = (
     <button
@@ -501,7 +502,7 @@ function CustomPuzzleSolvedButtons({
             startingCivilians,
           ),
           roomName,
-          customIndex,
+          id,
         });
         setDisplay("builder");
       }}
@@ -550,7 +551,7 @@ function Game({
 
   const {hintsRemaining, setHintsRemaining} = useShareContext();
 
-  const {savedCustomBuilds, dispatchBuilderState} = useBuilderContext();
+  const {dispatchBuilderState} = useBuilderContext();
 
   const {userId, sessionId} = useMetadataContext();
 
@@ -780,13 +781,12 @@ function Game({
           setDisplay={setDisplay}
           roomName={gameState.roomName}
           dispatchBuilderState={dispatchBuilderState}
-          customIndex={gameState.customIndex ?? savedCustomBuilds.length}
+          id={gameState.puzzleID}
         />
       );
     }
 
-    if (isAtExit && gameState.puzzleID !== "custom") {
-      // this is redundant with the isCustom check but it feels safer than type casting
+    if (isAtExit && isPuzzleId(gameState.puzzleID)) {
       return (
         <NonCustomPuzzleSolvedButtons
           puzzleID={gameState.puzzleID}
