@@ -990,7 +990,7 @@ const puzzlesDefined = definePuzzles({
     station: "Chest station",
     roomName: "Level 1",
     startingText:
-      "WWWW By beating the main storyline, you've unlocked new thematic slime-infested stations like this one! Yo ho ho and a bottle of slime!",
+      "By beating the main storyline, you've unlocked new thematic slime-infested stations like this one! Yo ho ho and a bottle of slime!",
     winText: <PatreonGenericWinText />,
     robotStartMood: "happy",
     robotEndMood: "happy",
