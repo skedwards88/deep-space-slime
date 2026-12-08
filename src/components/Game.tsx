@@ -394,9 +394,7 @@ function NonCustomPuzzleSolvedButtons({
   setRobotMoodOverride: React.Dispatch<React.SetStateAction<RobotMood | null>>;
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
 }): React.JSX.Element {
-    const {
-    dispatchGameState,
-  } = useGameContext();
+  const {dispatchGameState} = useGameContext();
 
   const nextPuzzleID = puzzles[puzzleID].nextPuzzle;
 

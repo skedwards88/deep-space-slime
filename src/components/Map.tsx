@@ -131,7 +131,7 @@ function StationLevelMapEntry({
   campaignIsComplete: boolean;
   lowestUnsolvedCampaignRoom: PuzzleId | undefined;
 }): React.JSX.Element {
-    const { completedLevels} = useGameContext();
+  const {completedLevels} = useGameContext();
 
   let roomElements: React.JSX.Element[] = [];
   if (stationOnDisplay === stationName) {
@@ -220,7 +220,7 @@ function RoomLevelMapEntry({
   lowestUnsolvedCampaignRoom: PuzzleId | undefined;
   isLowestUnsolvedOrLower: boolean;
 }): React.JSX.Element {
-    const {dispatchGameState, completedLevels} = useGameContext();
+  const {dispatchGameState, completedLevels} = useGameContext();
 
   // The room is available if:
   // - you previously solved it (i.e. it is in the completedLevels list)
