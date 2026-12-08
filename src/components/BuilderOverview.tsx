@@ -32,14 +32,6 @@ function BuilderEntry({
   return (
     <div className="builderEntry">
       <div id="customName">{roomName}</div>
-      <button
-        id="copyIcon"
-        className="controlButton"
-        disabled={savedCustomBuilds.length >= 400}
-        onClick={() => {
-          dispatchBuilderState({action: "copyCustomBuild", id});
-        }}
-      />
 
       <button
         id="editIcon"
@@ -55,6 +47,16 @@ function BuilderEntry({
           setDisplay("builder");
         }}
       />
+
+      <button
+        id="copyIcon"
+        className="controlButton"
+        disabled={savedCustomBuilds.length >= 400}
+        onClick={() => {
+          dispatchBuilderState({action: "copyCustomBuild", id});
+        }}
+      />
+
       {isValid && hasSolutions ? (
         <button
           id="shareIcon"
