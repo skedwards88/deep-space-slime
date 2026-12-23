@@ -126,23 +126,23 @@ function underlyingBuilderReducer(
         return currentBuilderState;
       }
 
+      const activeFeature = currentBuilderState.activeFeature;
+
       const newPuzzle = [...currentBuilderState.puzzleWithCivilians];
-      newPuzzle[payload.index] = currentBuilderState.activeFeature;
+      newPuzzle[payload.index] = activeFeature;
 
       // If a limited feature is being added, remove the feature from the options and change the active feature to basic
-      let newRemainingLimitedFeatures =
-        currentBuilderState.remainingLimitedFeatures;
-      let newActiveFeature = currentBuilderState.activeFeature;
 
-      if (
-        currentBuilderState.remainingLimitedFeatures.includes(
-          currentBuilderState.activeFeature,
-        )
-      ) {
-        newRemainingLimitedFeatures =
-          currentBuilderState.remainingLimitedFeatures.filter(
-            (feature) => feature !== currentBuilderState.activeFeature,
-          );
+      let newRemainingLimitedFeatures = [
+        ...currentBuilderState.remainingLimitedFeatures,
+      ];
+
+      let newActiveFeature = activeFeature;
+
+      if (newRemainingLimitedFeatures.includes(activeFeature)) {
+        newRemainingLimitedFeatures = newRemainingLimitedFeatures.filter(
+          (feature) => feature !== activeFeature,
+        );
         newActiveFeature = features.basic;
       }
 
