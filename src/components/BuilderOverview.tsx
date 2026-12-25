@@ -69,6 +69,7 @@ function BuilderEntry({
                 origin: "builder overview",
               });
             } else {
+              // the custom share component pulls the info from the builder context, so set the puzzle as the currently edited puzzle first
               dispatchBuilderState({
                 action: "editCustom",
                 puzzleWithCivilians,
@@ -85,6 +86,7 @@ function BuilderEntry({
           className="controlButton"
           onClick={() => {
             const puzzleWithCivilians = convertStringToPuzzle(encodedPuzzle);
+            // for validation, open the editor to display the validation info
             dispatchBuilderState({
               action: "editCustom",
               puzzleWithCivilians,
