@@ -17,6 +17,11 @@ import {
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
 import {parseSavedCustomBuilds} from "../logic/isValidSavedCustomBuild";
 import {builderInit, type BuilderState} from "../logic/builderInit";
+import type {PuzzleArray} from "../logic/features";
+import {arraysMatchQ} from "@skedwards88/word_logic";
+
+// Declaring a const for an empty array so that a new array isn't created every render, which would retrigger the useMemo hook
+const EMPTY_ARRAY: never[] = [];
 
 export type SavedCustomBuild = {
   roomName: string;
@@ -63,9 +68,29 @@ export function BuilderContextProvider({
   );
 
   const maxPathsToFind = 100;
-  const [allBuilderPaths, setAllBuilderPaths] = useState<number[][]>([]);
-  const [calculatingBuilderPaths, setCalculatingBuilderPaths] =
-    useState<boolean>(false);
+
+  const [builderPathfinderResult, setBuilderPathfinderResult] = useState<{
+    puzzle: PuzzleArray;
+    id: string;
+    paths: number[][];
+  } | null>(null);
+
+  const builderPathfinderResultIsCurrent =
+    builderPathfinderResult !== null &&
+    builderPathfinderResult.id === builderState.id &&
+    arraysMatchQ(
+      builderPathfinderResult.puzzle,
+      builderState.puzzleWithCivilians,
+    );
+
+  const allBuilderPaths =
+    builderState.isValid && builderPathfinderResultIsCurrent
+      ? builderPathfinderResult.paths
+      : EMPTY_ARRAY;
+
+  const calculatingBuilderPaths =
+    builderState.isValid && !builderPathfinderResultIsCurrent;
+
   useEffect(() => {
     if (!builderState.isValid) {
       // eslint-disable-next-line no-console
@@ -75,9 +100,6 @@ export function BuilderContextProvider({
 
     // eslint-disable-next-line no-console
     console.log("CALCULATING builder paths");
-
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentionally tracking that the worker is starting
-    setCalculatingBuilderPaths(true);
 
     // Use a worker instead of async to make sure that this isn't blocking
     const worker = new Worker(
@@ -98,12 +120,17 @@ export function BuilderContextProvider({
     worker.onmessage = (
       event: MessageEvent<ReturnType<typeof getAllValidPaths>>,
     ): void => {
-      setAllBuilderPaths(event.data);
+      setBuilderPathfinderResult({
+        puzzle: builderState.puzzleWithCivilians,
+        id: builderState.id,
+        paths: event.data,
+      });
+
       dispatchBuilderState({
         action: "markCustomBuildAsSolved",
         id: builderState.id,
       });
-      setCalculatingBuilderPaths(false);
+
       // eslint-disable-next-line no-console
       console.log(
         `DONE CALCULATING builder paths. Found ${String(event.data.length)} paths.`,
@@ -112,13 +139,18 @@ export function BuilderContextProvider({
 
     worker.onerror = (event): void => {
       console.error("Builder path worker failed", event);
-      setCalculatingBuilderPaths(false);
+
+      setBuilderPathfinderResult({
+        puzzle: builderState.puzzleWithCivilians,
+        id: builderState.id,
+        paths: [],
+      });
     };
 
     return (): void => {
       // eslint-disable-next-line no-console
       console.log("terminating builder path calculation");
-      setCalculatingBuilderPaths(false);
+
       worker.terminate();
     };
   }, [builderState.puzzleWithCivilians, builderState.isValid, builderState.id]);

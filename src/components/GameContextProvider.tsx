@@ -5,7 +5,6 @@ import {
   useState,
   useEffect,
   useMemo,
-  useEffectEvent,
   useRef,
 } from "react";
 import type {GameState} from "../logic/gameInit";
@@ -23,8 +22,11 @@ import {
 import type {getAllValidPaths} from "../logic/getAllValidPaths";
 import {isPuzzleId} from "../logic/validateSavedState";
 import type {PuzzleId} from "../logic/puzzles";
+import type {PuzzleArray} from "../logic/features";
+import {arraysMatchQ} from "@skedwards88/word_logic";
 
-type GamePathCalculationStatusType = "idle" | "calculating" | "done";
+// Declaring a const for an empty array so that a new array isn't created every render, which would retrigger the useMemo hook
+const EMPTY_ARRAY: never[] = [];
 
 type GameContextType = {
   gameState: GameState;
@@ -32,7 +34,7 @@ type GameContextType = {
   completedLevels: PuzzleId[];
   setCompletedLevels: React.Dispatch<React.SetStateAction<PuzzleId[]>>;
   allGamePaths: number[][];
-  gamePathCalculationStatus: GamePathCalculationStatusType;
+  calculatingGamePaths: boolean;
 };
 
 const GameContext = createContext<GameContextType | undefined>(undefined);
@@ -63,15 +65,28 @@ export function GameContextProvider({
   }, [gameState]);
 
   const maxPathsToFind = 100;
-  const [allGamePaths, setAllGamePaths] = useState<number[][]>([]);
-  const [gamePathCalculationStatus, setGamePathCalculationStatus] =
-    useState<GamePathCalculationStatusType>("idle");
 
-  const onCalculatePaths = useEffectEvent(() => {
+  const startingCivilians = gameState.civilianHistory[0] ?? EMPTY_ARRAY;
+
+  const [gamePathfinderResult, setGamePathfinderResult] = useState<{
+    puzzle: PuzzleArray;
+    startingCivilians: number[];
+    id: string;
+    paths: number[][];
+  } | null>(null);
+
+  const calculatingGamePaths =
+    gamePathfinderResult?.id !== gameState.puzzleID ||
+    !arraysMatchQ(gamePathfinderResult.puzzle, gameState.puzzle) ||
+    !arraysMatchQ(gamePathfinderResult.startingCivilians, startingCivilians);
+
+  const allGamePaths = calculatingGamePaths
+    ? EMPTY_ARRAY
+    : gamePathfinderResult.paths;
+
+  useEffect(() => {
     // eslint-disable-next-line no-console
     console.log("CALCULATING game paths");
-
-    setGamePathCalculationStatus("calculating");
 
     // Use a worker instead of async to make sure that this isn't blocking
     const worker = new Worker(
@@ -80,7 +95,7 @@ export function GameContextProvider({
 
     worker.postMessage({
       puzzle: gameState.puzzle,
-      startingCivilians: gameState.civilianHistory[0],
+      startingCivilians,
       numColumns,
       numRows,
       maxPathsToFind,
@@ -89,8 +104,13 @@ export function GameContextProvider({
     worker.onmessage = (
       event: MessageEvent<ReturnType<typeof getAllValidPaths>>,
     ): void => {
-      setAllGamePaths(event.data);
-      setGamePathCalculationStatus("done");
+      setGamePathfinderResult({
+        puzzle: gameState.puzzle,
+        startingCivilians,
+        id: gameState.puzzleID,
+        paths: event.data,
+      });
+
       // eslint-disable-next-line no-console
       console.log(
         `DONE CALCULATING game paths. Found ${String(event.data.length)} paths.`,
@@ -98,23 +118,23 @@ export function GameContextProvider({
     };
 
     worker.onerror = (event): void => {
-      console.error("Builder path worker failed", event);
+      console.error("Game path worker failed", event);
+
+      setGamePathfinderResult({
+        puzzle: gameState.puzzle,
+        startingCivilians,
+        id: gameState.puzzleID,
+        paths: [],
+      });
     };
-
-    return worker;
-  });
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentionally tracking that the worker is starting
-    const worker = onCalculatePaths();
 
     return (): void => {
       // eslint-disable-next-line no-console
       console.log("terminating game path calculation");
-      setGamePathCalculationStatus("done");
+
       worker.terminate();
     };
-  }, [gameState.puzzle]);
+  }, [startingCivilians, gameState.puzzle, gameState.puzzleID]);
 
   const savedCompletedLevels = getFromStorage(
     "deepSpaceSlimeSavedCompletedLevels",
@@ -182,7 +202,7 @@ export function GameContextProvider({
       completedLevels,
       setCompletedLevels,
       allGamePaths,
-      gamePathCalculationStatus,
+      calculatingGamePaths,
     }),
     [
       gameState,
@@ -190,7 +210,7 @@ export function GameContextProvider({
       completedLevels,
       setCompletedLevels,
       allGamePaths,
-      gamePathCalculationStatus,
+      calculatingGamePaths,
     ],
   );
 

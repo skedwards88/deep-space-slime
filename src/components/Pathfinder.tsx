@@ -50,7 +50,6 @@ function Pathfinder({
     allBuilderPaths,
   } = useBuilderContext();
 
-  // todo reverify that this still works with context
   // The Pathfinder component will update when the calculatingBuilderPaths and allBuilderPaths states are updated,
   // so even if the paths are still being calculated when Pathfinder is opened
   //Pathfinder will be updated once the calculation is complete.

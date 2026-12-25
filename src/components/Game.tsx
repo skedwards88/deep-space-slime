@@ -541,12 +541,8 @@ function Game({
   setDisplay: React.Dispatch<React.SetStateAction<DisplayState>>;
   audioRef: React.RefObject<HTMLAudioElement | null>;
 }): React.JSX.Element {
-  const {
-    gameState,
-    dispatchGameState,
-    allGamePaths,
-    gamePathCalculationStatus,
-  } = useGameContext();
+  const {gameState, dispatchGameState, allGamePaths, calculatingGamePaths} =
+    useGameContext();
 
   const {hintsRemaining, setHintsRemaining} = useShareContext();
 
@@ -581,46 +577,32 @@ function Game({
   React.useEffect(() => {
     if (!gameState.isCustom) return;
 
-    switch (gamePathCalculationStatus) {
-      case "idle":
-        dispatchGameState({
-          action: "updateStartingTextAndMood",
-          startingText: customStartingText,
-          robotStartMood: customRobotMood,
-        });
-        break;
+    if (calculatingGamePaths) {
+      dispatchGameState({
+        action: "updateStartingTextAndMood",
+        startingText: `I'm calculating solutions... \n\n${customStartingText}`,
+        robotStartMood: customRobotMood,
+      });
+      return;
+    }
 
-      case "calculating":
-        dispatchGameState({
-          action: "updateStartingTextAndMood",
-          startingText: `I'm calculating solutions... \n\n${customStartingText}`,
-          robotStartMood: customRobotMood,
-        });
-        break;
-
-      case "done":
-        if (allGamePaths.length === 0) {
-          dispatchGameState({
-            action: "updateStartingTextAndMood",
-            startingText: `WARNING: I don't think there is a solution to this custom puzzle. \n\n${customStartingText}`,
-            robotStartMood: "sinister",
-          });
-        } else if (allGamePaths.length > 0) {
-          dispatchGameState({
-            action: "updateStartingTextAndMood",
-            startingText: customStartingText,
-            robotStartMood: customRobotMood,
-          });
-        }
-        break;
-
-      default:
-        break;
+    if (allGamePaths.length === 0) {
+      dispatchGameState({
+        action: "updateStartingTextAndMood",
+        startingText: `WARNING: I don't think there is a solution to this human-generated puzzle. \n\n${customStartingText}`,
+        robotStartMood: "sinister",
+      });
+    } else if (allGamePaths.length > 0) {
+      dispatchGameState({
+        action: "updateStartingTextAndMood",
+        startingText: customStartingText,
+        robotStartMood: customRobotMood,
+      });
     }
   }, [
     allGamePaths.length,
     dispatchGameState,
-    gamePathCalculationStatus,
+    calculatingGamePaths,
     gameState.isCustom,
     gameState.startingText,
     gameState.robotStartMood,
@@ -712,7 +694,7 @@ function Game({
   React.useEffect(() => {
     let timeout: NodeJS.Timeout;
     if (
-      gamePathCalculationStatus === "done" &&
+      !calculatingGamePaths &&
       allGamePaths.length > 0 &&
       gameState.robotStartMood !== "gloating" &&
       !hintWaitIsOver &&
@@ -751,7 +733,7 @@ function Game({
     isAtStart,
     hintsRemaining,
     gameState.robotStartMood,
-    gamePathCalculationStatus,
+    calculatingGamePaths,
     gameState.startingText,
   ]);
 
@@ -759,7 +741,7 @@ function Game({
     gameState.robotStartMood !== "gloating" &&
     allGamePaths.length > 0 &&
     hintWaitIsOver &&
-    gamePathCalculationStatus === "done" &&
+    !calculatingGamePaths &&
     !isAtExit &&
     hintIndex === null;
 
