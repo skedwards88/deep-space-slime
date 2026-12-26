@@ -43,6 +43,15 @@ export function hasIsCustom(input: unknown): input is {isCustom: boolean} {
   );
 }
 
+function isBoardIndex(input: unknown): input is number {
+  return isNonNegativeInteger(input) && input < numColumns * numRows;
+}
+
+// Civilians are stored separately in civilianHistory, so should never be in a saved puzzle
+function isSavedPuzzleFeature(input: unknown): input is FeatureValue {
+  return isFeature(input) && input !== features.civilian;
+}
+
 // Not validating these fields so that they can change without losing player progress
 export type PersistedState = Omit<
   GameState,
@@ -63,12 +72,12 @@ const gameStateValidators: Validators<PersistedState> = {
   blasterCount: isNonNegativeInteger,
   numberCount: isNonNegativeInteger,
   maxNumber: isNonNegativeInteger,
-  path: (input) => isArrayOf(input, isNonNegativeInteger, true),
-  validNextIndexes: (input) => isArrayOf(input, isNonNegativeInteger, true),
+  path: (input) => isArrayOf(input, isBoardIndex, true),
+  validNextIndexes: (input) => isArrayOf(input, isBoardIndex, true),
   civilianHistory: (input) =>
     isArrayOfArrayOf(input, isNonNegativeInteger, true),
   puzzleID: isString,
-  puzzle: (input) => isArrayOf(input, isFeature, false),
+  puzzle: (input) => isArrayOf(input, isSavedPuzzleFeature, false),
 };
 
 function civiliansValidQ(
@@ -76,76 +85,38 @@ function civiliansValidQ(
   path: number[],
   puzzle: PuzzleArray,
 ): boolean {
-  if (civilianHistory.length !== path.length) {
-    return false;
-  }
-
-  // false if civilians added or removed during history
   const startingCivilians = civilianHistory[0];
 
-  if (startingCivilians == null) {
+  if (startingCivilians == null || civilianHistory.length !== path.length) {
     return false;
   }
 
-  for (const civilians of civilianHistory) {
-    if (civilians.length !== startingCivilians.length) {
-      return false;
-    }
-  }
+  return civilianHistory.every((civilians, index) => {
+    const currentPath = path.slice(0, index + 1);
 
-  for (let index = 0; index < civilianHistory.length; index++) {
-    const civilians = civilianHistory[index];
+    return (
+      // civilians added or removed during history
+      civilians.length === startingCivilians.length &&
+      civilians.every((position) => {
+        const feature = puzzle[position];
 
-    if (civilians == null) {
-      return false;
-    }
-
-    // civilian out of range
-    if (
-      civilians.some(
-        (civilianPosition) =>
-          civilianPosition >= puzzle.length || civilianPosition < 0,
-      )
-    ) {
-      return false;
-    }
-
-    // civilian on forbidden feature
-    if (
-      civilians.some(
-        (civilianPosition) =>
-          puzzle[civilianPosition] != null && // this should always be true based on the earlier checks but is required by TS
-          (civilianForbiddenFeatures as readonly FeatureValue[]).includes(
-            puzzle[civilianPosition],
-          ),
-      )
-    ) {
-      return false;
-    }
-
-    // civilian on slime
-    const pathAtPoint = path.slice(0, index + 1);
-    if (
-      civilians.some((civilianPosition) =>
-        pathAtPoint.includes(civilianPosition),
-      )
-    ) {
-      return false;
-    }
-  }
-
-  return true;
+        return (
+          // civilian out of range
+          feature != null &&
+          // civilian on forbidden feature
+          !(civilianForbiddenFeatures as readonly FeatureValue[]).includes(
+            feature,
+          ) &&
+          // civilian on slime
+          !currentPath.includes(position)
+        );
+      })
+    );
+  });
 }
 
 function customValidQ(input: PersistedState): boolean {
   if (isPuzzleId(input.puzzleID)) {
-    return false;
-  }
-
-  const allowedFeatures = Object.keys(features);
-  if (
-    input.puzzle.filter((feature) => !allowedFeatures.includes(feature)).length
-  ) {
     return false;
   }
 
@@ -198,8 +169,7 @@ export function savedStateValidQ(input: unknown): input is PersistedState {
   return (
     validateObject(input, gameStateValidators) &&
     input.puzzle.length === numColumns * numRows &&
-    ((input.isCustom && customValidQ(input)) ||
-      (!input.isCustom && nonCustomValidQ(input))) &&
+    (input.isCustom ? customValidQ(input) : nonCustomValidQ(input)) &&
     civiliansValidQ(input.civilianHistory, input.path, input.puzzle)
   );
 }

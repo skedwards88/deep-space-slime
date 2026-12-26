@@ -3,7 +3,10 @@ import type {PuzzleId} from "./puzzles";
 import {firstPuzzleId, puzzles} from "./puzzles";
 import type {FeatureValue} from "./features";
 import {features} from "./features";
-import {convertStringToPuzzle} from "./convertPuzzleString";
+import {
+  convertStringToPuzzle,
+  convertStringToPuzzleAndCivilians,
+} from "./convertPuzzleString";
 import type {GameState} from "./gameInit";
 
 jest.mock("./puzzles", () => ({
@@ -47,10 +50,6 @@ jest.mock("./puzzles", () => ({
 }));
 
 describe("savedStateValidQ", () => {
-  afterEach(() => {
-    jest.clearAllMocks();
-  });
-
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
   const puzzleID = "mockedNoCivilians" as PuzzleId;
 
@@ -105,10 +104,10 @@ describe("savedStateValidQ", () => {
     ...validNonCustomState,
     // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
     puzzleID: "mockedCivilians" as PuzzleId,
-    puzzle: convertStringToPuzzle(
+    puzzle: convertStringToPuzzleAndCivilians(
       // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
       puzzles["mockedCivilians" as PuzzleId].puzzleStringWithCivilians,
-    ),
+    )[0],
     civilianHistory: [[2], [1]],
     path: [0, 18],
   };
@@ -121,9 +120,42 @@ describe("savedStateValidQ", () => {
     expect(savedStateValidQ(validCustomState)).toBe(true);
   });
 
-  test("returns true for a valid custom saved state with civilians", () => {
+  test("returns true for a valid non-custom saved state with civilians", () => {
     expect(savedStateValidQ(validNonCustomStateWithCivilians)).toBe(true);
   });
+
+  test("returns true for a valid custom saved state with civilians", () => {
+    const state = {
+      ...validCustomState,
+      civilianHistory: [[3], [3], [3]],
+      puzzle: convertStringToPuzzle("17EBB4B1B4BBF4B6S17"),
+      path: [0, 1, 2],
+    };
+    state.puzzle[3] = features.basic;
+    expect(savedStateValidQ(state)).toBe(true);
+  });
+
+  test("returns true for a custom saved state with terminals", () => {
+    const newPuzzle = [...validCustomState.puzzle];
+    newPuzzle[3] = features.terminal1;
+    const state = {...validCustomState, puzzle: newPuzzle};
+    expect(savedStateValidQ(state)).toBe(true);
+  });
+
+  test("returns false for a civilian feature left in the puzzle", () => {
+    const newPuzzle = [...validCustomState.puzzle];
+    newPuzzle[3] = features.civilian;
+    const state = {...validCustomState, puzzle: newPuzzle};
+    expect(savedStateValidQ(state)).toBe(false);
+  });
+
+  test.each(["path", "validNextIndexes"])(
+    "returns false for an off-board index in %s",
+    (field) => {
+      const state = {...validCustomState, [field]: [0, 1, 63]};
+      expect(savedStateValidQ(state)).toBe(false);
+    },
+  );
 
   test("returns false for null saved state", () => {
     expect(savedStateValidQ(null)).toBe(false);
@@ -232,7 +264,10 @@ describe("savedStateValidQ", () => {
   });
 
   test("returns false for invalid civilians in civilianHistory (non-array)", () => {
-    const state = {...validNonCustomStateWithCivilians, civilianHistory: [20]};
+    const state = {
+      ...validNonCustomStateWithCivilians,
+      civilianHistory: [[2], 20],
+    };
     expect(savedStateValidQ(state)).toBe(false);
   });
 
