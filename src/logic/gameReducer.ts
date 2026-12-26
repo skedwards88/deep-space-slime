@@ -195,7 +195,7 @@ export function gameReducer(
     case "newGame": {
       const puzzleID = payload.puzzleID;
 
-      return gameInit({puzzleID, useSaved: false});
+      return gameInit({puzzleID, useSaved: false, isCustom: false});
     }
     case "playtestCustom": {
       return gameInit({

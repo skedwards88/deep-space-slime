@@ -62,11 +62,11 @@ function customInit({
   puzzleID?: string | undefined;
 }): PreInitGameState | GameState {
   // Return the saved state if we can
-  let savedState = useSaved
+  const savedState = useSaved
     ? getFromStorage("deepSpaceSlimeSavedState", parseSavedState)
     : undefined;
 
-  if (savedState != null) {
+  if (savedState) {
     return {
       ...savedState,
       mouseIsActive: false,
@@ -123,14 +123,7 @@ function customInit({
       `Error generating custom puzzle from query: ${String(error)}`,
     );
     // If couldn't generate a puzzle, use the non-custom init instead
-    if (!useSaved) {
-      savedState = getFromStorage("deepSpaceSlimeSavedState", parseSavedState);
-    }
-    let puzzleID: PuzzleId = firstPuzzleId;
-    if (savedState && isPuzzleId(savedState.puzzleID)) {
-      puzzleID = savedState.puzzleID;
-    }
-    return nonCustomInit({useSaved, puzzleID});
+    return nonCustomInit({useSaved: true});
   }
 
   return {
@@ -160,7 +153,7 @@ function nonCustomInit({
     ? getFromStorage("deepSpaceSlimeSavedState", parseSavedState)
     : undefined;
 
-  if (savedState != null && isPuzzleId(savedState.puzzleID)) {
+  if (savedState && isPuzzleId(savedState.puzzleID)) {
     return {
       ...savedState,
       mouseIsActive: false,
@@ -188,12 +181,8 @@ function nonCustomInit({
     )?.puzzleID;
 
     if (savedId != null) {
-      try {
-        puzzleData = puzzles[savedId];
-        resolvedPuzzleID = savedId;
-      } catch (error) {
-        console.warn(error);
-      }
+      puzzleData = puzzles[savedId];
+      resolvedPuzzleID = savedId;
     }
   }
 
@@ -217,39 +206,38 @@ function nonCustomInit({
 }
 
 export function gameInit({
-  useSaved = true,
+  useSaved,
   puzzleID,
-  isCustom = false,
+  isCustom,
   customSeed,
 }:
-  // If isCustom is false/unspecified and useSaved is false
+  // fresh campaign game
   | {
-      isCustom?: false;
+      isCustom: false;
       useSaved: false;
-      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
-      customSeed?: string | null;
+      puzzleID: PuzzleId;
+      customSeed?: never;
     }
-  // If isCustom is true, need customSeed
+  // fresh custom game from builder
   | {
       isCustom: true;
+      useSaved: false;
+      puzzleID: string;
       customSeed: string;
-      useSaved?: boolean;
-      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
     }
-  // If isCustom is false/unspecified and useSaved is true/unspecified:
-  // - If saved puzzle is not custom, optionally need puzzleID
-  // - If saved puzzle is custom, need customSeed
+  // fresh custom game from context
   | {
-      isCustom?: false;
-      useSaved?: true;
-      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
-      customSeed?: string | null;
-    }
-  | {
-      isCustom?: false;
-      useSaved?: true;
+      isCustom: true;
+      useSaved: false;
+      puzzleID?: never;
       customSeed: string;
-      puzzleID?: string; // PuzzleId for known puzzles, uuid for custom puzzles
+    }
+  // resume from saved if possible
+  | {
+      isCustom: false;
+      useSaved: true;
+      puzzleID?: never;
+      customSeed?: never;
     }): GameState {
   // only validating the isCustom field since that's all that I'm using here
   const savedIsCustom = useSaved

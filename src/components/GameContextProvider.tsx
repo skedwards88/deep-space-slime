@@ -52,7 +52,7 @@ export function GameContextProvider({
   const initParameters =
     customSeed != null
       ? {customSeed, isCustom: true as const, useSaved: false as const}
-      : {isCustom: false as const};
+      : {isCustom: false as const, useSaved: true as const};
 
   const [gameState, dispatchGameState] = useReducer(
     gameReducer,

@@ -56,12 +56,16 @@ describe("hasIsCustom", () => {
 });
 
 describe("savedStateValidQ (unmocked)", () => {
-  const validState = gameInit({useSaved: false});
+  const validState = gameInit({
+    useSaved: false,
+    isCustom: false,
+    puzzleID: firstPuzzleId,
+  });
 
   test.each(allPuzzleIds)(
     "fresh state is valid for fresh non-custom puzzle: %s",
     (puzzleID) => {
-      const state = gameInit({useSaved: false, puzzleID});
+      const state = gameInit({isCustom: false, useSaved: false, puzzleID});
 
       expect(savedStateValidQ(state)).toBe(true);
     },
@@ -70,7 +74,7 @@ describe("savedStateValidQ (unmocked)", () => {
   test.each(allPuzzleIds)(
     "fresh state is valid for fresh jsonified non-custom puzzle: %s",
     (puzzleID) => {
-      const state = gameInit({useSaved: false, puzzleID});
+      const state = gameInit({isCustom: false, useSaved: false, puzzleID});
 
       expect(savedStateValidQ(JSON.parse(JSON.stringify(state)))).toBe(true);
     },

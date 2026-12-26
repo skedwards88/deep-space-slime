@@ -1,7 +1,7 @@
 import "jest-localstorage-mock";
-import {gameInit} from "./gameInit";
+import {gameInit, type GameState} from "./gameInit";
 import type {PuzzleId} from "./puzzles";
-import {firstPuzzleId, puzzles} from "./puzzles";
+import {puzzles} from "./puzzles";
 import {
   convertPuzzleToString,
   convertStringToPuzzle,
@@ -25,9 +25,16 @@ describe("gameInit saved state usage", () => {
       (input) => input as validateSavedStateModule.PersistedState,
     );
 
-    const savedState = {
-      puzzleID: "campaign/quarantine/entry" as PuzzleId,
+    const puzzleID: PuzzleId = "campaign/quarantine/entry";
+
+    const freshGame = gameInit({
       isCustom: false,
+      useSaved: false,
+      puzzleID,
+    });
+
+    const savedState: GameState = {
+      ...freshGame,
       powerCount: 5,
       fullyInitialized: true,
     };
@@ -38,19 +45,19 @@ describe("gameInit saved state usage", () => {
     );
 
     const result = gameInit({
+      isCustom: false,
       useSaved: true,
-      puzzleID: "campaign/stasis_bay/life_support",
     });
 
     expect(result).toStrictEqual({
       ...savedState,
       mouseIsActive: false,
-      station: puzzles[savedState.puzzleID].station,
-      roomName: puzzles[savedState.puzzleID].roomName,
-      startingText: puzzles[savedState.puzzleID].startingText,
-      winText: puzzles[savedState.puzzleID].winText,
-      robotStartMood: puzzles[savedState.puzzleID].robotStartMood,
-      robotEndMood: puzzles[savedState.puzzleID].robotEndMood,
+      station: puzzles[puzzleID].station,
+      roomName: puzzles[puzzleID].roomName,
+      startingText: puzzles[puzzleID].startingText,
+      winText: puzzles[puzzleID].winText,
+      robotStartMood: puzzles[puzzleID].robotStartMood,
+      robotEndMood: puzzles[puzzleID].robotEndMood,
       fullyInitialized: true,
     });
   });
@@ -68,7 +75,7 @@ describe("gameInit saved state usage", () => {
 
     const result = gameInit({
       useSaved: true,
-      puzzleID: "campaign/quarantine/entry",
+      isCustom: false,
     });
 
     expect(result).not.toStrictEqual(savedState);
@@ -87,8 +94,8 @@ describe("gameInit saved state usage", () => {
     );
 
     const result = gameInit({
+      isCustom: false,
       useSaved: true,
-      puzzleID: "campaign/quarantine/scanner",
     });
 
     expect(result).not.toStrictEqual(savedState);
@@ -109,17 +116,11 @@ describe("gameInit saved state usage", () => {
 
     const result = gameInit({
       useSaved: false,
+      isCustom: false,
       puzzleID: "campaign/quarantine/entry",
     });
 
     expect(result).toHaveProperty("puzzleID", "campaign/quarantine/entry");
-  });
-
-  test("uses default values when no arguments are provided", () => {
-    const result = gameInit({});
-
-    expect(result).toHaveProperty("puzzleID", firstPuzzleId);
-    expect(result).toHaveProperty("isCustom", false);
   });
 
   test("returns correct structure for new non-custom game", () => {
@@ -137,7 +138,7 @@ describe("gameInit saved state usage", () => {
       .spyOn(getValidNextIndexes, "getValidNextIndexes")
       .mockReturnValue(validNextIndexes);
 
-    const result = gameInit({useSaved: false, puzzleID});
+    const result = gameInit({useSaved: false, isCustom: false, puzzleID});
 
     expect(result).toStrictEqual({
       isCustom: false,
