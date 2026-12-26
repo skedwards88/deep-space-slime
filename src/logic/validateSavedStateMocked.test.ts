@@ -1,6 +1,6 @@
-import {hasIsCustom, hasPuzzleID, savedStateValidQ} from "./validateSavedState";
+import {hasPuzzleID, savedStateValidQ} from "./validateSavedState";
 import type {PuzzleId} from "./puzzles";
-import {firstPuzzleId, puzzles} from "./puzzles";
+import {puzzles} from "./puzzles";
 import type {FeatureValue} from "./features";
 import {features} from "./features";
 import {
@@ -49,7 +49,7 @@ jest.mock("./puzzles", () => ({
   },
 }));
 
-describe("savedStateValidQ", () => {
+describe("savedStateValidQ (mocked)", () => {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- test IDs aren't actual puzzle IDs
   const puzzleID = "mockedNoCivilians" as PuzzleId;
 
@@ -189,7 +189,7 @@ describe("savedStateValidQ", () => {
   });
 
   test("returns false for invalid puzzleID (for custom)", () => {
-    const state = {...validCustomState, puzzleID: firstPuzzleId};
+    const state = {...validCustomState, puzzleID: "mocked2"};
     expect(savedStateValidQ(state)).toBe(false);
   });
 
@@ -341,7 +341,7 @@ describe("savedStateValidQ", () => {
   });
 });
 
-describe("hasPuzzleID", () => {
+describe("hasPuzzleID (mocked)", () => {
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   test.each([null, undefined, 1, "test", true, [], (): void => {}])(
     "non-object input is invalid: %p",
@@ -368,32 +368,5 @@ describe("hasPuzzleID", () => {
 
   test("false for custom", () => {
     expect(hasPuzzleID({puzzleID: "custom-test"})).toBe(false);
-  });
-});
-
-describe("hasIsCustom", () => {
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
-  test.each([null, undefined, 1, "test", true, [], (): void => {}])(
-    "non-object input is invalid: %p",
-    (input) => {
-      expect(hasIsCustom(input)).toBe(false);
-    },
-  );
-
-  test("empty object is invalid", () => {
-    expect(hasIsCustom({})).toBe(false);
-  });
-
-  test("true for bool isCustom", () => {
-    expect(hasIsCustom({isCustom: true})).toBe(true);
-    expect(hasIsCustom({isCustom: false})).toBe(true);
-  });
-
-  test("extra keys are ok", () => {
-    expect(hasIsCustom({isCustom: true, extra: 1})).toBe(true);
-  });
-
-  test("false for isCustom non-bool", () => {
-    expect(hasIsCustom({isCustom: "true"})).toBe(false);
   });
 });
